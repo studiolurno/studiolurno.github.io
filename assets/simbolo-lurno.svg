@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 200" fill="none" role="img" aria-label="Símbolo Lurno Studio">
+  <title>Símbolo Lurno Studio</title>
+  <!-- Portal arquitetônico em L com degraus refinados -->
+  <path fill="#3B234A" fill-rule="evenodd" d="
+    M 18 22
+    L 84 22
+    C 94 22 103 24 110 27.5
+    C 103.5 31 98 35.5 93.5 41
+    C 89.5 38.5 85 37 79 37
+    L 34 37
+    L 34 152
+    L 116 152
+    L 116 93
+    C 122 93.5 127.5 92.5 132 90.5
+    L 132 152
+    L 146 152
+    L 146 165
+    L 158 165
+    L 158 178
+    L 168 178
+    L 168 190
+    L 18 190
+    Z
+  "/>
+
+  <!-- Três feixes fluidos de luz em Vinho Marsala -->
+  <path fill="#8E354A" d="
+    M 102 68
+    C 93 90 79 102 59 111
+    C 47 116.5 39 122 34 130
+    L 34 115
+    C 42 106 53 99.5 67 93.5
+    C 81 87.5 91 77.5 96.5 62
+    C 98 64.3 99.8 66.3 102 68
+    Z
+  "/>
+  <path fill="#8E354A" d="
+    M 114.5 76.5
+    C 103.5 101 89 115 70 126
+    C 57.5 133.2 51 141 49.5 152
+    L 36.5 152
+    C 38.5 135 48.5 123 66 113.5
+    C 83 104.2 96 92 105.5 71.5
+    C 108.2 73.6 111.3 75.3 114.5 76.5
+    Z
+  "/>
+  <path fill="#8E354A" d="
+    M 129 80.5
+    C 121.5 104 109.5 119.5 93 131
+    C 83.5 137.6 78 144.2 76.5 152
+    L 62.5 152
+    C 64.8 139.5 72.5 129.5 85.5 120.5
+    C 100.5 110 111 96.5 118.5 78.2
+    C 121.9 79.4 125.4 80.2 129 80.5
+    Z
+  "/>
+
+  <!-- Astro luminoso em Azul Meia-Noite com raios arquitetônicos esbeltos -->
+  <circle cx="127" cy="54" r="24" fill="#192841"/>
+  <g stroke="#192841" stroke-width="5.2" stroke-linecap="butt">
+    <line x1="120" y1="22" x2="117.5" y2="9"/>
+    <line x1="136.5" y1="23.5" x2="141.5" y2="11.5"/>
+    <line x1="150.5" y1="33" x2="161" y2="25"/>
+    <line x1="157.5" y1="47.5" x2="170.5" y2="45"/>
+    <line x1="156.5" y1="64" x2="169" y2="68.5"/>
+    <line x1="147.5" y1="77.5" x2="156.5" y2="87"/>
+  </g>
+</svg>

@@ -1,0 +1,1673 @@
+/* ==========================================================================
+   AURA GRANOLA — DESPENSA SOLAR & ARQUITETURA DA MANHÃ
+   Tipografia Exclusiva (Opção 01): Young Serif + DM Sans + DM Mono
+   Arquitetura Lurno: Origem (Identidade do Zero) + Portal Vivo + Site da Marca
+   ========================================================================== */
+
+:root {
+  --brand-bg: #F7F1E5;
+  --brand-surface: #FFFBF4;
+  --brand-mineral: #EDE4D4;
+  --brand-kraft: #C8A67D;
+  --brand-ink: #2B211B;
+  --brand-ink-muted: #5A4A40;
+  --brand-accent: #9C4A2D;
+  --brand-on-accent: #FFFBF4;
+  --brand-sage: #3F5E45;
+  --brand-honey: #C98A1C;
+  --brand-border: rgba(43, 33, 27, 0.14);
+  --brand-border-strong: rgba(43, 33, 27, 0.26);
+
+  --topbar-bg: rgba(247, 241, 229, 0.94);
+  --topbar-ink: #2B211B;
+  --topbar-muted: #5A4A40;
+  --switcher-track: rgba(43, 33, 27, 0.06);
+
+  --story-bg: #231A15;
+  --story-ink: #F7F1E5;
+  --story-accent: #E2B370;
+
+  --brand-display: "Young Serif", Georgia, serif;
+  --brand-sans: "DM Sans", system-ui, sans-serif;
+  --brand-mono: "DM Mono", ui-monospace, monospace;
+  --brand-hand: "Caveat", cursive;
+}
+
+/* Assinatura inline 1:1 na barra superior */
+.dual-brand-mini {
+  gap: 0.45rem;
+  color: var(--brand-ink);
+}
+
+.dual-brand-word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  line-height: 1;
+}
+
+.dual-brand-word strong {
+  font-family: var(--brand-display);
+  font-size: 1.38rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.dual-brand-word small {
+  font-family: var(--brand-sans);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  opacity: 0.78;
+}
+
+/* ==========================================================================
+   ATO 01 — HERO EDITORIAL & PALCO DOS 3 SABORES EM CAMADAS Z
+   ========================================================================== */
+.aura-hero {
+  position: relative;
+  border-block-end: 1px solid var(--brand-border);
+  background:
+    radial-gradient(56% 52% at 78% 22%, rgba(201, 138, 28, 0.12), transparent 72%),
+    var(--brand-bg);
+}
+
+.aura-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  min-block-size: min(88svh, 790px);
+}
+
+.aura-hero-copy {
+  padding: clamp(2.8rem, 5.5vw, 4.75rem) clamp(1.5rem, 4vw, 3.75rem) clamp(2.8rem, 5vw, 4.25rem) max(clamp(1.25rem, 3.2vw, 3rem), calc((100vw - 1320px) / 2));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.35rem;
+  border-inline-end: 1px solid var(--brand-border);
+}
+
+.aura-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  max-inline-size: 100%;
+  font-family: var(--brand-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-sage);
+}
+
+.aura-kicker::before {
+  content: "";
+  inline-size: 22px;
+  block-size: 1px;
+  background-color: var(--brand-accent);
+  flex: none;
+}
+
+.aura-hero-copy h1 {
+  font-family: var(--brand-display);
+  font-size: clamp(2.45rem, 4.7vw, 4.35rem);
+  font-weight: 400;
+  line-height: 1.01;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--brand-ink);
+}
+
+.aura-hero-copy h1 em {
+  font-style: normal;
+  color: var(--brand-accent);
+}
+
+.aura-hero-desc {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.66;
+  color: var(--brand-ink-muted);
+  max-inline-size: 48ch;
+}
+
+.aura-sku-switcher {
+  display: grid;
+  gap: 0.55rem;
+  padding-block-start: 0.25rem;
+}
+
+.aura-sku-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.88rem 1.15rem;
+  border: 1px solid var(--brand-border-strong);
+  background-color: transparent;
+  color: var(--brand-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.aura-sku-btn[aria-pressed="true"] {
+  background-color: var(--brand-surface);
+  border-color: var(--brand-accent);
+  border-inline-start-width: 4px;
+}
+
+.aura-sku-btn[data-sku="1"][aria-pressed="true"] {
+  border-color: var(--brand-sage);
+}
+
+.aura-sku-btn[data-sku="2"][aria-pressed="true"] {
+  border-color: var(--brand-ink);
+}
+
+.aura-sku-btn strong {
+  display: block;
+  font-family: var(--brand-display);
+  font-size: 1.18rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.aura-sku-btn small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--brand-ink-muted);
+  margin-top: 0.15rem;
+}
+
+.aura-sku-dot {
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.aura-sku-note {
+  padding: 0.82rem 1rem;
+  border-inline-start: 3px solid var(--brand-sage);
+  background-color: rgba(63, 94, 69, 0.08);
+  font-family: var(--brand-mono);
+  font-size: 0.7rem;
+  line-height: 1.55;
+  color: var(--brand-ink);
+}
+
+/* Palco em Camadas Z + Spotlight quente vanilla (Ficha 04) */
+.aura-hero-stage {
+  --stage-glow: rgba(156, 74, 45, 0.22);
+  --mx: 50%;
+  --my: 45%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 4.5vw, 3.8rem) clamp(1.25rem, 3vw, 2.5rem);
+  background:
+    radial-gradient(56% 56% at var(--mx) var(--my), var(--stage-glow), transparent 68%),
+    radial-gradient(64% 64% at 50% 50%, #FFFBF4 0%, var(--brand-mineral) 100%);
+  overflow: hidden;
+  perspective: 1100px;
+  transition: background 0.35s ease;
+}
+
+.aura-hero-stage[data-active-flavor="salgada"] {
+  --stage-glow: rgba(63, 94, 69, 0.24);
+}
+
+.aura-hero-stage[data-active-flavor="cacau"] {
+  --stage-glow: rgba(43, 33, 27, 0.24);
+}
+
+.aura-pouch-trio {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.25rem, 1vw, 0.75rem);
+  max-inline-size: 620px;
+  transform-style: preserve-3d;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .aura-pouch-trio {
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.aura-pouch-item {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  flex: 1 1 0;
+  max-inline-size: 205px;
+  transition: opacity 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aura-pouch-item {
+    transition: opacity 0.35s ease, translate 0.45s cubic-bezier(0.22, 1, 0.36, 1), scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.aura-pouch-item img {
+  inline-size: 100%;
+  max-block-size: 390px;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 26px rgba(43, 33, 27, 0.24));
+}
+
+.aura-pouch-item.is-active {
+  z-index: 3;
+  opacity: 1;
+  scale: 1.09;
+  translate: 0 -14px;
+}
+
+.aura-pouch-item.is-dimmed {
+  z-index: 1;
+  opacity: 0.62;
+  scale: 0.9;
+}
+
+.aura-seal-orbit {
+  position: absolute;
+  inset-block-start: 1.45rem;
+  inset-inline-end: 1.45rem;
+  inline-size: 112px;
+  block-size: 112px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aura-spin {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+  }
+  .aura-seal-orbit {
+    animation: aura-spin 34s linear infinite;
+  }
+  .is-motion-paused .aura-seal-orbit {
+    animation-play-state: paused;
+  }
+}
+
+.aura-stage-caption {
+  position: absolute;
+  inset-block-end: 1.25rem;
+  inset-inline: 1.5rem;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--brand-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-ink-muted);
+}
+
+.aura-stage-badge {
+  padding: 0.28rem 0.68rem;
+  border-radius: 9999px;
+  background-color: var(--brand-ink);
+  color: var(--brand-bg);
+}
+
+/* Faixa cinética de lote */
+.aura-kinetic-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.78rem clamp(1.25rem, 3.2vw, 3rem);
+  background-color: var(--brand-sage);
+  color: #F7F1E5;
+  font-family: var(--brand-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.aura-pause-btn {
+  padding: 0.28rem 0.75rem;
+  border: 1px solid rgba(247, 241, 229, 0.42);
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   ATO 03 — ACORDEÃO COLOR-BLOCK DOS 3 MOMENTOS + FICHA SENSORIAL (FICHA 02)
+   ========================================================================== */
+.aura-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-block-end: 2.25rem;
+}
+
+.aura-section-header > div {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.aura-section-header h2 {
+  font-family: var(--brand-display);
+  font-size: clamp(1.95rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.04;
+  margin: 0.45rem 0 0;
+  overflow-wrap: break-word;
+}
+
+.aura-section-header h2 em {
+  font-style: normal;
+  color: var(--brand-accent);
+}
+
+.aura-section-sub {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--brand-ink-muted);
+  max-inline-size: 46ch;
+}
+
+.aura-accordion-section {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background-color: var(--brand-surface);
+  border-block-end: 1px solid var(--brand-border);
+}
+
+.moment-accordion {
+  display: flex;
+  min-block-size: 520px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--brand-border-strong);
+}
+
+.moment-col {
+  flex: 1 1 0;
+  border: none;
+  padding: 1.75rem 1.35rem;
+  color: var(--brand-bg);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+  transition: background-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .moment-col {
+    transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), padding 0.45s ease;
+  }
+}
+
+.moment-col.is-mel { background-color: var(--brand-accent); }
+.moment-col.is-salgada { background-color: var(--brand-sage); }
+.moment-col.is-cacau { background-color: var(--brand-ink); }
+
+.moment-col.is-open {
+  flex: 3.4 1 0;
+  padding: 2rem clamp(1.5rem, 3vw, 2.75rem);
+  align-items: stretch;
+  text-align: left;
+}
+
+.moment-head-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--brand-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.86;
+}
+
+.moment-col:not(.is-open) .moment-weight {
+  display: none;
+}
+
+.moment-title {
+  font-family: var(--brand-display);
+  font-size: 1.65rem;
+  line-height: 1.05;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  margin: auto 0;
+  opacity: 0.92;
+}
+
+.moment-col.is-open .moment-title {
+  writing-mode: horizontal-tb;
+  transform: none;
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  margin: 0.55rem 0 0;
+  white-space: normal;
+  opacity: 1;
+}
+
+.moment-body {
+  display: none;
+}
+
+.moment-col.is-open .moment-body {
+  display: grid;
+  grid-template-columns: minmax(210px, 290px) minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
+  align-items: center;
+  margin-block-start: 1.5rem;
+  flex: 1;
+}
+
+.moment-arch {
+  aspect-ratio: 4 / 3.8;
+  border-radius: 999px 999px 14px 14px;
+  overflow: hidden;
+  border: 4px solid rgba(247, 241, 229, 0.85);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+}
+
+.moment-arch img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.moment-info {
+  display: grid;
+  gap: 1rem;
+}
+
+.moment-safe-pill {
+  inline-size: fit-content;
+  padding: 0.36rem 0.82rem;
+  border-radius: 9999px;
+  background-color: var(--brand-bg);
+  color: var(--brand-ink);
+  font-family: var(--brand-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.moment-info p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: rgba(247, 241, 229, 0.92);
+}
+
+.moment-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid rgba(247, 241, 229, 0.24);
+  font-family: var(--brand-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.moment-specs strong {
+  display: block;
+  color: #F3D2A2;
+  margin-bottom: 0.2rem;
+}
+
+/* ==========================================================================
+   ATO 04 — RAIO-X INTERATIVO DA EMBALAGEM OPÇÃO B + VERSO DIÁRIO DE FORNADA
+   ========================================================================== */
+.aura-raiox-section {
+  border-block-end: 1px solid var(--brand-border);
+  background-color: var(--brand-bg);
+}
+
+.aura-raiox-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.aura-raiox-canvas {
+  position: relative;
+  min-block-size: 540px;
+  overflow: hidden;
+  border-inline-end: 1px solid var(--brand-border);
+  background-color: var(--brand-mineral);
+}
+
+.raiox-stage-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transition: object-position 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.raiox-stage-img.is-focus-top {
+  object-position: 36% 18%;
+  transform: scale(1.22);
+}
+
+.raiox-stage-img.is-focus-arch {
+  object-position: 36% 62%;
+  transform: scale(1.3);
+}
+
+.raiox-stage-img.is-focus-bowl {
+  object-position: 82% 72%;
+  transform: scale(1.18);
+}
+
+.raiox-stage-img.is-focus-verso {
+  object-fit: contain;
+  transform: scale(1);
+  background-color: var(--brand-bg);
+  padding: 1.5rem;
+}
+
+.raiox-stage-tag {
+  position: absolute;
+  inset-inline-start: 1.25rem;
+  inset-block-end: 1.25rem;
+  padding: 0.45rem 0.9rem;
+  background-color: rgba(43, 33, 27, 0.86);
+  color: #F7F1E5;
+  font-family: var(--brand-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.aura-raiox-panel {
+  padding: clamp(2.25rem, 4.5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background-color: var(--brand-surface);
+}
+
+.aura-raiox-panel h2 {
+  font-family: var(--brand-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0.55rem 0 0;
+}
+
+.aura-raiox-panel h2 em {
+  font-style: normal;
+  color: var(--brand-accent);
+}
+
+.vellum-sheet {
+  padding: 1.5rem 1.7rem;
+  border: 1px solid rgba(43, 33, 27, 0.18);
+  background: linear-gradient(145deg, rgba(255, 251, 244, 0.9) 0%, rgba(237, 228, 212, 0.68) 100%);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.vellum-kicker {
+  font-family: var(--brand-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+.vellum-sheet h3 {
+  font-family: var(--brand-display);
+  font-size: 1.58rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.vellum-sheet p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--brand-ink-muted);
+}
+
+.raiox-index-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.raiox-tab-pill {
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--brand-border-strong);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--brand-ink);
+  font-family: var(--brand-mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+}
+
+.raiox-tab-pill[aria-pressed="true"] {
+  background-color: var(--brand-ink);
+  border-color: var(--brand-ink);
+  color: #FFFBF4;
+}
+
+.verso-diary-card {
+  padding: 1.15rem 1.35rem;
+  border: 1px dashed rgba(156, 74, 45, 0.45);
+  background-color: var(--brand-bg);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.verso-diary-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--brand-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-sage);
+}
+
+.verso-stamp {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--brand-accent);
+  color: var(--brand-accent);
+}
+
+.verso-diary-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--brand-ink-muted);
+}
+
+/* ==========================================================================
+   ATO 05 — FAIXA B2B DEDICADA + MATERIAIS FÍSICOS & COMERCIAIS
+   ========================================================================== */
+.aura-b2b-section {
+  border-block-end: 1px solid var(--brand-border);
+}
+
+.aura-diptych-craft {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+}
+
+.aura-still-life {
+  position: relative;
+  min-block-size: 460px;
+  overflow: hidden;
+  border-inline-end: 1px solid var(--brand-border);
+  background-color: #E7DFD1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.aura-still-life img {
+  inline-size: 100%;
+  flex: 1;
+  object-fit: cover;
+  object-position: 50% 48%;
+}
+
+.b2b-overlay-strip {
+  padding: 1.05rem 1.45rem;
+  background-color: var(--brand-ink);
+  color: #F7F1E5;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.b2b-overlay-strip span {
+  display: block;
+  font-family: var(--brand-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E2B370;
+}
+
+.b2b-overlay-strip strong {
+  display: block;
+  font-family: var(--brand-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-top: 0.15rem;
+}
+
+.aura-collateral-board {
+  padding: clamp(2.25rem, 4.5vw, 4rem);
+  background-color: var(--brand-mineral);
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+}
+
+.aura-collateral-board h2 {
+  font-family: var(--brand-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0.45rem 0 0;
+}
+
+.aura-b2b-lead {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--brand-ink-muted);
+  max-inline-size: 56ch;
+}
+
+.collateral-cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.collateral-specimen {
+  padding: 1.15rem;
+  border: 1px solid var(--brand-border-strong);
+  background-color: var(--brand-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.collateral-specimen.is-dark {
+  background-color: var(--brand-ink);
+  color: #F7F1E5;
+}
+
+.collateral-specimen span {
+  font-family: var(--brand-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.collateral-specimen h3 {
+  font-family: var(--brand-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.collateral-specimen p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  opacity: 0.86;
+}
+
+.collateral-specimen .os-btn {
+  white-space: nowrap;
+  padding-inline: 0.85rem;
+}
+
+.b2b-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+}
+
+.b2b-cross-note {
+  font-family: var(--brand-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-sage);
+}
+
+/* ==========================================================================
+   ATO 06 — GRADE 3×3 PADRÃO INSTAGRAM 4:5 + REEL ACORDEÃO + 4 STORIES 9:16
+   ========================================================================== */
+.aura-social-section {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background-color: var(--brand-bg);
+}
+
+.aura-social-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.zero-matrix-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  background-color: var(--brand-border);
+  border: 1px solid var(--brand-border);
+}
+
+/* FORMATO PADRÃO INSTAGRAM 4:5 (APROVADO PELA ZUMI) */
+.matrix-tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: none;
+  background: var(--brand-mineral);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.matrix-tile img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .matrix-tile:hover img {
+    scale: 1.035;
+  }
+}
+
+.tile-carousel-badge {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.55rem;
+  padding: 0.24rem 0.55rem;
+  border-radius: 9999px;
+  background-color: rgba(43, 33, 27, 0.86);
+  color: #F7F1E5;
+  font-family: var(--brand-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(247, 241, 229, 0.28);
+}
+
+.aura-reels-col {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.reel-shell {
+  background-color: var(--brand-ink);
+  color: var(--brand-bg);
+  padding: 1rem;
+  border-radius: 14px;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.reel-shell-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #E2B370;
+}
+
+.reel-expand-link {
+  border: 1px solid rgba(247, 241, 229, 0.3);
+  background: transparent;
+  color: var(--brand-bg);
+  font-family: inherit;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.26rem 0.6rem;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.reel-phone {
+  width: 100%;
+  aspect-ratio: 9 / 15.5;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  background: var(--brand-ink);
+  border: 3px solid rgba(247, 241, 229, 0.16);
+}
+
+.acc-col {
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+  border: 0;
+  padding: 1rem 0.45rem;
+  color: var(--brand-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  text-align: center;
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .acc-col {
+    transition: flex 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.acc-col.c-mel { background: var(--brand-accent); }
+.acc-col.c-salgada { background: var(--brand-sage); }
+.acc-col.c-cacau { background: #211813; }
+.acc-col.is-open { flex: 4.2; padding: 1.25rem 0.95rem; }
+
+.acc-vert-title {
+  font-family: var(--brand-display);
+  font-size: 1.15rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  opacity: 0.9;
+  margin: auto 0;
+}
+
+.acc-col.is-open .acc-vert-title {
+  writing-mode: horizontal-tb;
+  transform: none;
+  font-size: 1.45rem;
+  line-height: 1.06;
+  margin: 0.35rem 0 0;
+  white-space: normal;
+  opacity: 1;
+}
+
+.acc-tag {
+  font-family: var(--brand-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.acc-detail {
+  display: none;
+}
+
+.acc-col.is-open .acc-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.acc-photo-arch {
+  width: 150px;
+  height: 170px;
+  border-radius: 999px 999px 10px 10px;
+  overflow: hidden;
+  border: 3px solid rgba(247, 241, 229, 0.85);
+}
+
+.acc-photo-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.acc-copy {
+  font-size: 0.76rem;
+  line-height: 1.42;
+  color: rgba(247, 241, 229, 0.92);
+  margin: 0;
+  max-width: 24ch;
+}
+
+.acc-hint {
+  font-family: var(--brand-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(247, 241, 229, 0.38);
+}
+
+.stories-strip-card {
+  padding: 1rem;
+  border: 1px solid var(--brand-border-strong);
+  background-color: var(--brand-surface);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.stories-strip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.stories-strip-head strong {
+  font-family: var(--brand-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.stories-strip-head span {
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+.stories-strip-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.story-thumb {
+  padding: 0;
+  border: 1px solid var(--brand-border);
+  border-radius: 6px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--brand-mineral);
+}
+
+.story-thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   MODO 2 — PORTAL VIVO DA MARCA (ESPECÍFICOS AURA GRANOLA)
+   ========================================================================== */
+.marks-showcase-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--brand-border);
+}
+
+.marks-showcase-4 .mark-cell {
+  min-block-size: 255px;
+  padding: 1.65rem 1.2rem;
+  gap: 0.9rem;
+}
+
+.mark-dl-link {
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+  text-decoration: none;
+  border-block-end: 1px solid currentColor;
+}
+
+.mark-dl-link.is-light {
+  color: #F3D2A2;
+}
+
+.pack-spec-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.pack-spec-media {
+  border: 1px solid var(--brand-border-strong);
+  overflow: hidden;
+  background-color: var(--brand-mineral);
+}
+
+.pack-spec-media img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.pack-spec-list {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.pack-spec-item {
+  padding: 1.05rem 1.2rem;
+  border: 1px solid var(--brand-border);
+  background-color: var(--brand-surface);
+}
+
+.pack-spec-item strong {
+  display: block;
+  font-family: var(--brand-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+}
+
+.pack-spec-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--brand-ink-muted);
+}
+
+.aura-sku-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.aura-spec-card {
+  padding: 1.35rem;
+  border: 1px solid var(--brand-border-strong);
+  background-color: var(--brand-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.aura-spec-card.is-highlight {
+  border-color: var(--brand-sage);
+  border-block-start-width: 4px;
+}
+
+.aura-spec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.aura-spec-head img {
+  inline-size: 62px;
+  block-size: 96px;
+  object-fit: contain;
+  flex: none;
+}
+
+.aura-spec-head h4 {
+  font-family: var(--brand-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0.2rem 0 0;
+}
+
+.spec-sensory-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.spec-sensory-row span {
+  padding: 0.22rem 0.55rem;
+  background-color: var(--brand-bg);
+  border: 1px solid var(--brand-border);
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aura-spec-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.52;
+}
+
+.spec-claims {
+  color: var(--brand-ink-muted);
+}
+
+.allergen-strip {
+  margin-top: auto;
+  padding: 0.78rem 0.9rem;
+  border-inline-start: 3px solid var(--brand-accent);
+  background-color: var(--brand-mineral);
+  font-family: var(--brand-mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+/* Central de Aprovação 3×3 (4:5) no Portal Vivo */
+.approval-progress-badge {
+  padding: 0.42rem 0.9rem;
+  border-radius: 9999px;
+  background-color: var(--brand-sage);
+  color: #F7F1E5;
+  font-family: var(--brand-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.portal-approval-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.65rem;
+  align-items: start;
+}
+
+.portal-approval-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.approval-tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 2px solid transparent;
+  background: var(--brand-mineral);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.approval-tile[aria-pressed="true"] {
+  border-color: var(--brand-accent);
+  box-shadow: 0 12px 24px rgba(156, 74, 45, 0.25);
+}
+
+.approval-tile img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.approval-tile-status {
+  position: absolute;
+  inset-block-end: 0.45rem;
+  inset-inline-start: 0.45rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(43, 33, 27, 0.84);
+  color: #F7F1E5;
+  font-family: var(--brand-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.approval-tile-status.is-approved {
+  background-color: var(--brand-sage);
+}
+
+.approval-tile-status.is-adjust {
+  background-color: var(--brand-accent);
+}
+
+.portal-approval-detail {
+  padding: 1.4rem;
+  border: 1px solid var(--brand-border-strong);
+  background-color: var(--brand-surface);
+  display: grid;
+  gap: 1rem;
+}
+
+.pad-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pad-safe-pill {
+  padding: 0.24rem 0.65rem;
+  border-radius: 9999px;
+  background-color: rgba(63, 94, 69, 0.14);
+  color: var(--brand-sage);
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.portal-approval-detail h4 {
+  font-family: var(--brand-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.pad-preview-stage {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.pad-preview-stage img {
+  inline-size: 100%;
+  max-block-size: 380px;
+  object-fit: contain;
+  background-color: var(--brand-mineral);
+  border: 1px solid var(--brand-border);
+}
+
+.pad-carousel-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0.7rem;
+  background-color: var(--brand-bg);
+  border: 1px solid var(--brand-border);
+  font-family: var(--brand-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.pad-carousel-controls[hidden] {
+  display: none;
+}
+
+.pad-slide-btn {
+  padding: 0.28rem 0.7rem;
+  border: 1px solid var(--brand-border-strong);
+  background-color: var(--brand-surface);
+  color: var(--brand-ink);
+  cursor: pointer;
+  font-family: var(--brand-mono);
+}
+
+.pad-caption-box {
+  padding: 1rem;
+  background-color: var(--brand-bg);
+  border-inline-start: 3px solid var(--brand-accent);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.pad-caption-box span {
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+.pad-caption-box p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.pad-caption-box small {
+  font-size: 0.78rem;
+  color: var(--brand-ink-muted);
+}
+
+.pad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.pad-status-note {
+  font-family: var(--brand-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--brand-sage);
+  min-block-size: 1rem;
+}
+
+.canva-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.canva-tile {
+  border: 1px solid var(--brand-border-strong);
+  background-color: var(--brand-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.canva-tile-media {
+  padding: 0;
+  border: none;
+  background-color: var(--brand-mineral);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.canva-tile-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.canva-tile-body {
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.canva-tile-body h4 {
+  font-family: var(--brand-display);
+  font-size: 1.28rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.canva-tile-body p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--brand-ink-muted);
+}
+
+.guardian-disclaimer {
+  margin: 0;
+  font-family: var(--brand-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  color: var(--brand-ink-muted);
+}
+
+/* Cartão escuro de Proposta da Marca & Processo Criativo dentro do Portal */
+.portal-story-card {
+  padding: clamp(2rem, 4vw, 3.25rem);
+  background-color: var(--story-bg);
+  color: var(--story-ink);
+  border: 1px solid var(--brand-border-strong);
+}
+
+.portal-story-card h3 {
+  font-family: var(--brand-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.06;
+  margin: 0;
+  color: inherit;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (TABLET & MOBILE 375px SEM ESTOURO HORIZONTAL)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .aura-hero-grid,
+  .aura-raiox-grid,
+  .aura-diptych-craft,
+  .aura-social-grid,
+  .pack-spec-grid,
+  .aura-sku-grid-3,
+  .portal-approval-shell,
+  .canva-matrix {
+    grid-template-columns: 1fr;
+  }
+
+  .marks-showcase-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aura-hero-copy {
+    padding-inline: clamp(1.15rem, 3.5vw, 2.5rem);
+    border-inline-end: none;
+    border-block-end: 1px solid var(--brand-border);
+  }
+
+  .aura-raiox-canvas,
+  .aura-still-life {
+    border-inline-end: none;
+    border-block-end: 1px solid var(--brand-border);
+    min-block-size: 360px;
+  }
+
+  .moment-accordion {
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .moment-col {
+    flex: none;
+    align-items: flex-start;
+    text-align: left;
+    padding: 1.3rem 1.35rem;
+  }
+
+  .moment-col.is-open {
+    flex: none;
+    padding: 1.6rem 1.35rem;
+  }
+
+  .moment-title {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 1.55rem;
+    margin: 0.45rem 0 0;
+    white-space: normal;
+  }
+
+  .moment-col.is-open .moment-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .aura-section-header h2 {
+    font-size: clamp(1.5rem, 6.2vw, 1.95rem);
+  }
+
+  .aura-raiox-canvas {
+    overflow: clip;
+  }
+
+  .collateral-cards-3,
+  .marks-showcase-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .b2b-overlay-strip {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .aura-pouch-trio {
+    gap: 0.15rem;
+  }
+
+  .aura-hero-stage {
+    padding-block-end: 1.5rem;
+  }
+
+  .aura-stage-caption {
+    position: static;
+    width: 100%;
+    margin-block-start: 1.25rem;
+    padding-inline: 0.25rem;
+  }
+
+  .aura-pouch-item img {
+    max-block-size: 215px;
+  }
+
+  .aura-seal-orbit {
+    inline-size: 74px;
+    block-size: 74px;
+    inset-block-start: 0.85rem;
+    inset-inline-end: 0.85rem;
+  }
+
+  .aura-kinetic-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.62rem;
+  }
+
+  .moment-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .stories-strip-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portal-approval-grid {
+    gap: 4px;
+  }
+
+  .approval-tile-status {
+    font-size: 0.48rem;
+    padding: 0.16rem 0.36rem;
+  }
+
+  .tile-carousel-badge {
+    font-size: 0.44rem;
+    padding: 0.14rem 0.36rem;
+    inset-block-start: 0.28rem;
+    inset-inline-end: 0.28rem;
+    letter-spacing: 0.05em;
+  }
+}

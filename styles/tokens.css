@@ -1,0 +1,65 @@
+/* ==========================================================================
+   LURNO STUDIO — TOKENS OFICIAIS (CHIAROSCURO EDITORIAL)
+   Fonte Única de Tokens CSS • Identidade Visual v2
+   ========================================================================== */
+
+:root {
+  /* Galeria Clara (Alabastro & Superfícies) */
+  --bg-canvas: #F8F6F8;
+  --bg-surface-alt: #F1EEF2;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #E2DCE5;
+  --border-strong: #C9BFD0;
+
+  /* Profundidade Arquitetônica (Atos Escuros) */
+  --bg-obsidian-plum: #160D1E;
+  --bg-plum-elevated: #241530;
+  --color-brand-plum: #3B234A;
+  --bg-midnight-deep: #0F172A;
+  --accent-midnight: #192841;
+  --border-dark: rgba(248, 246, 248, 0.14);
+  --border-dark-strong: rgba(223, 200, 162, 0.34);
+
+  /* Calor Sensorial & Luz Astral */
+  --accent-marsala: #8E354A;
+  --accent-marsala-hover: #74283A;
+  --accent-marsala-tint: rgba(142, 53, 74, 0.1);
+  --accent-rose-light: #E8B4C0;
+  --accent-champagne: #DFC8A2;
+  --accent-champagne-soft: rgba(223, 200, 162, 0.16);
+
+  /* Tintas de Leitura (Alto Contraste WCAG AA+) */
+  --color-ink: #1C1917;
+  --color-ink-muted: #524B56;
+  --color-ink-soft: #6C6472;
+  --color-ink-on-dark: #F8F6F8;
+  --color-ink-on-dark-muted: rgba(248, 246, 248, 0.76);
+  --color-ink-on-dark-soft: rgba(248, 246, 248, 0.56);
+
+  /* Estados do Guardião Editorial (Sobriedade Editorial) */
+  --status-risk-bg: rgba(142, 53, 74, 0.2);
+  --status-risk-border: rgba(232, 180, 192, 0.42);
+  --status-safe-bg: rgba(24, 66, 53, 0.28);
+  --status-safe-border: rgba(167, 243, 208, 0.36);
+  --status-safe-ink: #C6F1DE;
+
+  /* Tipografia Oficial — Exclusivo Lurno Studio (Fraunces 600/700 + Plus Jakarta Sans + IBM Plex Mono) */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Ritmo, Geometria & Curvas Orgânicas */
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 3.2vw, 3rem);
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Coordenadas dinâmicas do feixe luminoso (atualizadas via lurno-light.js) */
+  --beam-x: 74%;
+  --beam-y: 26%;
+}

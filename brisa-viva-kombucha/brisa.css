@@ -1,0 +1,1746 @@
+/* ==========================================================================
+   BRISA VIVA KOMBUCHA — BOTÂNICA CONTEMPORÂNEA & TRANSLÚCIDA (V2 / T1)
+   Tipografia Exclusiva: Gloock + Instrument Serif + Instrument Sans + Spline Sans Mono
+   Serviços Lurno: Rebranding Estratégico + Portal Vivo + Site da Marca
+   ========================================================================== */
+
+:root {
+  --brand-bg: #F8FAFC;
+  --brand-surface: #FFFFFF;
+  --brand-mist: #EFF6F3;
+  --brand-ink: #022C22;
+  --brand-ink-muted: #3A574E;
+  --brand-accent: #047857;
+  --brand-on-accent: #FFFFFF;
+  --brand-border: rgba(2, 44, 34, 0.13);
+  --brand-border-strong: rgba(2, 44, 34, 0.25);
+
+  /* Tokens cromáticos dinâmicos atualizados por sabor */
+  --flavor-primary: #E11D48;
+  --flavor-ui: #BE123C;
+  --flavor-soft: #FDA4AF;
+  --flavor-tint: #FFF1F2;
+  --flavor-ink: #4C0519;
+
+  --topbar-bg: rgba(248, 250, 252, 0.94);
+  --topbar-ink: #022C22;
+  --topbar-muted: #3A574E;
+  --switcher-track: rgba(2, 44, 34, 0.06);
+
+  --story-bg: #032119;
+  --story-ink: #F2FAF6;
+  --story-accent: #6EE7B7;
+
+  --brand-display: "Gloock", Georgia, serif;
+  --brand-serif-italic: "Instrument Serif", Georgia, serif;
+  --brand-sans: "Instrument Sans", system-ui, sans-serif;
+  --brand-mono: "Spline Sans Mono", ui-monospace, monospace;
+}
+
+.brisa-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  max-inline-size: 100%;
+  font-family: var(--brand-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--flavor-ui);
+}
+
+.brisa-kicker::before {
+  content: "";
+  inline-size: 22px;
+  block-size: 2px;
+  background-color: var(--flavor-ui);
+  flex: none;
+}
+
+.portal-os-shell .brisa-kicker,
+.brisa-raiox-panel .brisa-kicker,
+.brisa-b2b-copy .brisa-kicker,
+.brisa-social-section .brisa-kicker {
+  color: var(--brand-accent);
+}
+
+.portal-os-shell .brisa-kicker::before,
+.brisa-raiox-panel .brisa-kicker::before,
+.brisa-b2b-copy .brisa-kicker::before,
+.brisa-social-section .brisa-kicker::before {
+  background-color: var(--brand-accent);
+}
+
+/* ==========================================================================
+   MODO 1 — ATO 01: PALCO CROMÁTICO FULL-BLEED + PEEK LATERAL (PUREN / GLASSHOUSE)
+   ========================================================================== */
+.brisa-hero {
+  position: relative;
+  overflow: clip;
+  border-block-end: 1px solid var(--brand-border);
+  background:
+    radial-gradient(58% 58% at 72% 44%, color-mix(in srgb, var(--flavor-soft) 56%, transparent), transparent 72%),
+    var(--flavor-tint);
+  transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brisa-watermark {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 46%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: var(--brand-display);
+  font-size: clamp(4.75rem, 15.5vw, 14.5rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.88;
+  color: color-mix(in srgb, var(--flavor-primary) 11%, transparent);
+  user-select: none;
+  pointer-events: none;
+  transition: color 0.45s ease;
+}
+
+.brisa-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  min-block-size: min(86svh, 770px);
+  align-items: center;
+}
+
+.brisa-hero-copy {
+  min-inline-size: 0;
+  padding: clamp(2.5rem, 5vw, 4.75rem) clamp(1.25rem, 4vw, 3.5rem) clamp(2.5rem, 4.8vw, 4.25rem) max(clamp(1.25rem, 3.2vw, 3rem), calc((100vw - 1320px) / 2));
+  display: grid;
+  gap: 1.25rem;
+}
+
+.brisa-hero-copy h1 {
+  font-family: var(--brand-display);
+  font-size: clamp(2.25rem, 4.6vw, 4.4rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+  margin: 0;
+  color: var(--flavor-ink);
+}
+
+.brisa-hero-copy h1 em {
+  display: block;
+  font-family: var(--brand-serif-italic);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.55rem, 5.2vw, 5.05rem);
+  line-height: 0.96;
+  color: var(--flavor-ui);
+}
+
+.brisa-hero-desc {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.64;
+  color: var(--brand-ink-muted);
+  max-inline-size: 46ch;
+}
+
+/* Barras de Perfil Sensorial Interativo */
+.sensory-meters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding: 0.95rem 1.15rem;
+  background-color: rgba(255, 255, 255, 0.78);
+  border: 1px solid color-mix(in srgb, var(--flavor-primary) 24%, transparent);
+}
+
+.meter-item {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.meter-item span {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--flavor-ink);
+}
+
+.meter-track {
+  block-size: 5px;
+  background-color: color-mix(in srgb, var(--flavor-primary) 16%, transparent);
+  overflow: hidden;
+}
+
+.meter-fill {
+  block-size: 100%;
+  background-color: var(--flavor-primary);
+  transition: inline-size 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+}
+
+.brisa-flavor-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.brisa-flavor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 0.98rem;
+  border-radius: 9999px;
+  border: 1px solid var(--brand-border-strong);
+  background-color: rgba(255, 255, 255, 0.84);
+  color: var(--brand-ink);
+  font-family: var(--brand-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.brisa-flavor-btn[aria-pressed="true"] {
+  background-color: var(--flavor-ui);
+  border-color: var(--flavor-ui);
+  color: #FFFFFF;
+}
+
+.brisa-dot {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  flex: none;
+}
+
+.brisa-flavor-note {
+  padding: 0.8rem 1rem;
+  border-inline-start: 3px solid var(--flavor-ui);
+  background-color: rgba(255, 255, 255, 0.68);
+  font-family: var(--brand-mono);
+  font-size: 0.68rem;
+  line-height: 1.55;
+  color: var(--flavor-ink);
+}
+
+/* Coluna Direita: Garrafa Ativa V2 + Spotlight + Selo Orbital */
+.brisa-stage-col {
+  --mx: 50%;
+  --my: 48%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 500px;
+  padding: 2.25rem 1.5rem 4.25rem;
+  perspective: 1000px;
+  background: radial-gradient(48% 48% at var(--mx) var(--my), color-mix(in srgb, var(--flavor-soft) 45%, transparent), transparent 72%);
+}
+
+.brisa-active-bottle {
+  position: relative;
+  z-index: 2;
+  max-block-size: 475px;
+  inline-size: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 34px rgba(2, 44, 34, 0.22));
+  transition: opacity 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brisa-active-bottle {
+    transition: opacity 0.3s ease, translate 0.45s cubic-bezier(0.22, 1, 0.36, 1), rotate 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease;
+  }
+
+  .brisa-active-bottle.is-switching {
+    opacity: 0.14;
+    translate: -18px 10px;
+    rotate: -3deg;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .brisa-active-bottle {
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+  }
+}
+
+.brisa-seal-orbit {
+  position: absolute;
+  inset-block-start: 1.5rem;
+  inset-inline-start: 1.5rem;
+  inline-size: 108px;
+  block-size: 108px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes bv-orbit {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+  }
+  .brisa-seal-orbit {
+    animation: bv-orbit 26s linear infinite;
+  }
+  .is-motion-paused .brisa-seal-orbit {
+    animation-play-state: paused;
+  }
+}
+
+.brisa-arrows-nav {
+  position: absolute;
+  inset-block-end: 1.35rem;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 3;
+}
+
+.brisa-arrow-btn {
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--brand-border-strong);
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--brand-ink);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.brisa-arrow-btn:hover {
+  background-color: var(--flavor-ui);
+  border-color: var(--flavor-ui);
+  color: #FFFFFF;
+}
+
+/* Telemetria Cinética */
+.brisa-telemetry-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem clamp(1.25rem, 3.2vw, 3rem);
+  background-color: var(--brand-ink);
+  color: #ECFDF5;
+  font-family: var(--brand-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.brisa-pause-btn {
+  padding: 0.3rem 0.78rem;
+  border: 1px solid rgba(167, 243, 208, 0.42);
+  border-radius: 9999px;
+  background: transparent;
+  color: #A7F3D0;
+  font-family: inherit;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   ATO 02 — MATRIZ ZIGUE-ZAGUE BOTÂNICA (REFERÊNCIA @simpleas.off + LÍVA + RŌY)
+   ========================================================================== */
+.brisa-ritual-section {
+  padding-block: clamp(3.75rem, 6.5vw, 5.75rem);
+  background-color: #022C22;
+  color: #ECFDF5;
+  border-block-end: 1px solid rgba(167, 243, 208, 0.16);
+}
+
+.brisa-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-block-end: 2.25rem;
+}
+
+.brisa-section-head > div {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.brisa-section-head h2 {
+  font-family: var(--brand-display);
+  font-size: clamp(1.95rem, 3.5vw, 3.05rem);
+  font-weight: 400;
+  line-height: 1.04;
+  margin: 0.45rem 0 0;
+  overflow-wrap: break-word;
+}
+
+.brisa-section-head h2 em {
+  font-family: var(--brand-serif-italic);
+  font-style: italic;
+  font-size: 1.12em;
+  color: #6EE7B7;
+}
+
+.brisa-section-sub {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  max-inline-size: 46ch;
+  opacity: 0.84;
+}
+
+.brisa-zigzag-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: stretch;
+}
+
+.zigzag-list {
+  display: grid;
+  border-block-start: 1px solid rgba(167, 243, 208, 0.24);
+}
+
+.zigzag-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.35rem 1.25rem;
+  border: none;
+  border-block-end: 1px solid rgba(167, 243, 208, 0.2);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.zigzag-row:nth-child(even) {
+  grid-template-columns: auto 1fr;
+  text-align: right;
+}
+
+.zigzag-row:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.zigzag-row[aria-pressed="true"] {
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 4px 0 0 var(--row-color, #6EE7B7);
+}
+
+.zigzag-row:nth-child(even)[aria-pressed="true"] {
+  box-shadow: inset -4px 0 0 var(--row-color, #6EE7B7);
+}
+
+.zigzag-text-col {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.zigzag-kicker {
+  font-family: var(--brand-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--row-soft, #A7F3D0);
+}
+
+.zigzag-word {
+  font-family: var(--brand-display);
+  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.06;
+  color: #FFFFFF;
+}
+
+.zigzag-word em {
+  font-family: var(--brand-serif-italic);
+  font-style: italic;
+  color: var(--row-soft, #A7F3D0);
+}
+
+.zigzag-note {
+  font-size: 0.86rem;
+  color: rgba(236, 253, 245, 0.78);
+  line-height: 1.5;
+}
+
+.zigzag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.44rem 0.92rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid var(--row-color, #6EE7B7);
+  color: #FFFFFF;
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.zigzag-pill::before {
+  content: "";
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background-color: var(--row-color, #6EE7B7);
+  flex: none;
+}
+
+.ritual-stage-card {
+  display: grid;
+  grid-template-rows: minmax(280px, 1fr) auto;
+  border: 1px solid rgba(167, 243, 208, 0.24);
+  background-color: #032119;
+  overflow: hidden;
+}
+
+.ritual-photo-frame {
+  position: relative;
+  overflow: hidden;
+  min-block-size: 310px;
+}
+
+.ritual-photo-frame img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.ritual-photo-chip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-end: 1rem;
+  padding: 0.38rem 0.78rem;
+  background-color: rgba(2, 44, 34, 0.86);
+  border: 1px solid rgba(167, 243, 208, 0.3);
+  color: #ECFDF5;
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ritual-meta-body {
+  padding: 1.4rem 1.5rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.ritual-meta-body h3 {
+  font-family: var(--brand-display);
+  font-size: 1.48rem;
+  font-weight: 400;
+  margin: 0;
+  color: #FFFFFF;
+}
+
+.ritual-meta-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: rgba(236, 253, 245, 0.84);
+}
+
+.ritual-specs-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid rgba(167, 243, 208, 0.2);
+  font-family: var(--brand-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ritual-specs-3 strong {
+  display: block;
+  color: #6EE7B7;
+  margin-bottom: 0.2rem;
+}
+
+.ritual-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-block-start: 0.25rem;
+}
+
+/* ==========================================================================
+   ATO 03 — RAIO-X DA FERMENTAÇÃO VIVA & CADEIA FRIA (TROCA VISUAL REAL)
+   ========================================================================== */
+.brisa-raiox-section {
+  border-block-end: 1px solid var(--brand-border);
+  background-color: var(--brand-bg);
+}
+
+.brisa-raiox-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+}
+
+.brisa-raiox-canvas {
+  position: relative;
+  min-block-size: 520px;
+  overflow: hidden;
+  border-inline-end: 1px solid var(--brand-border);
+  background-color: var(--brand-mist);
+}
+
+.brisa-raiox-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brisa-raiox-img.is-crop-scoby { object-position: 50% 45%; transform: scale(1.06); }
+.brisa-raiox-img.is-crop-glass { object-position: 60% 52%; transform: scale(1.08); }
+.brisa-raiox-img.is-crop-label { object-position: 50% 54%; transform: scale(1.1); }
+.brisa-raiox-img.is-crop-pour { object-position: 58% 44%; transform: scale(1.04); }
+
+.raiox-stage-tag {
+  position: absolute;
+  inset-inline-start: 1.25rem;
+  inset-block-end: 1.25rem;
+  padding: 0.45rem 0.9rem;
+  background-color: rgba(2, 44, 34, 0.88);
+  color: #ECFDF5;
+  font-family: var(--brand-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.brisa-raiox-panel {
+  padding: clamp(2.25rem, 4.5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background-color: var(--brand-surface);
+}
+
+.brisa-raiox-panel h2 {
+  font-family: var(--brand-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0.45rem 0 0;
+}
+
+.brisa-raiox-panel h2 em {
+  font-family: var(--brand-serif-italic);
+  font-style: italic;
+  font-size: 1.12em;
+  color: var(--brand-accent);
+}
+
+.raiox-index-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.raiox-tab-pill {
+  padding: 0.44rem 0.9rem;
+  border: 1px solid var(--brand-border-strong);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--brand-ink);
+  font-family: var(--brand-mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+}
+
+.raiox-tab-pill[aria-pressed="true"] {
+  background-color: var(--brand-ink);
+  border-color: var(--brand-ink);
+  color: #ECFDF5;
+}
+
+.mineral-sheet {
+  padding: 1.45rem 1.65rem;
+  border: 1px solid rgba(2, 44, 34, 0.16);
+  background: linear-gradient(145deg, #FFFFFF 0%, #EFF6F3 100%);
+  display: grid;
+  gap: 0.6rem;
+}
+
+.mineral-kicker {
+  font-family: var(--brand-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+.mineral-sheet h3 {
+  font-family: var(--brand-display);
+  font-size: 1.54rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.mineral-sheet p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--brand-ink-muted);
+}
+
+.coldchain-card {
+  padding: 1.15rem 1.35rem;
+  border: 1px dashed rgba(4, 120, 87, 0.45);
+  background-color: var(--brand-mist);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.coldchain-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--brand-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+.coldchain-stamp {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--brand-ink);
+  color: var(--brand-ink);
+}
+
+.coldchain-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--brand-ink-muted);
+}
+
+/* ==========================================================================
+   ATO 04 — B2B EMPÓRIOS, CAFÉS & BARES + LINEUP SOLAR
+   ========================================================================== */
+.brisa-b2b-section {
+  border-block-end: 1px solid var(--brand-border);
+}
+
+.brisa-b2b-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+.brisa-b2b-photo {
+  position: relative;
+  min-block-size: 460px;
+  overflow: hidden;
+  border-inline-end: 1px solid var(--brand-border);
+  background-color: #E7EFEA;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brisa-b2b-photo img {
+  inline-size: 100%;
+  flex: 1;
+  object-fit: cover;
+  object-position: 50% 48%;
+}
+
+.b2b-overlay-strip {
+  padding: 1.05rem 1.45rem;
+  background-color: var(--brand-ink);
+  color: #ECFDF5;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.b2b-overlay-strip span {
+  display: block;
+  font-family: var(--brand-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6EE7B7;
+}
+
+.b2b-overlay-strip strong {
+  display: block;
+  font-family: var(--brand-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-top: 0.15rem;
+}
+
+.brisa-b2b-copy {
+  padding: clamp(2.25rem, 4.5vw, 4rem);
+  background-color: var(--brand-mist);
+  display: grid;
+  gap: 1.45rem;
+  align-content: center;
+}
+
+.brisa-b2b-copy h2 {
+  font-family: var(--brand-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0.45rem 0 0;
+}
+
+.brisa-b2b-copy h2 em {
+  font-family: var(--brand-serif-italic);
+  font-style: italic;
+  font-size: 1.12em;
+  color: var(--brand-accent);
+}
+
+.brisa-b2b-lead {
+  margin: 0.65rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--brand-ink-muted);
+  max-inline-size: 56ch;
+}
+
+.collateral-cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.collateral-specimen {
+  padding: 1.15rem;
+  border: 1px solid var(--brand-border-strong);
+  background-color: var(--brand-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.collateral-specimen.is-dark {
+  background-color: var(--brand-ink);
+  color: #ECFDF5;
+}
+
+.collateral-specimen span {
+  font-family: var(--brand-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.74;
+}
+
+.collateral-specimen h3 {
+  font-family: var(--brand-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.collateral-specimen p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  opacity: 0.86;
+}
+
+.collateral-specimen .os-btn {
+  white-space: nowrap;
+  padding-inline: 0.85rem;
+}
+
+.b2b-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+}
+
+.b2b-cross-note {
+  font-family: var(--brand-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+/* ==========================================================================
+   ATO 05 — GRADE 3×3 4:5 (PADRÃO INSTAGRAM) + PLAYER INTERATIVO 9:16 & STORIES
+   ========================================================================== */
+.brisa-social-section {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background-color: var(--brand-bg);
+}
+
+.brisa-social-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.zero-matrix-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  background-color: var(--brand-border);
+  border: 1px solid var(--brand-border);
+}
+
+.matrix-tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: none;
+  background: var(--brand-mist);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.matrix-tile img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .matrix-tile:hover img {
+    scale: 1.035;
+  }
+}
+
+.tile-carousel-badge {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.55rem;
+  padding: 0.24rem 0.55rem;
+  border-radius: 9999px;
+  background-color: rgba(2, 44, 34, 0.88);
+  color: #ECFDF5;
+  font-family: var(--brand-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(167, 243, 208, 0.32);
+}
+
+.brisa-side-col {
+  display: grid;
+  gap: 1.35rem;
+  align-self: start;
+}
+
+/* Player Interativo de Stories/Reels 9:16 com V3 real (sem vídeo antigo V1) */
+.story-player-shell {
+  background-color: #022C22;
+  color: #ECFDF5;
+  padding: 1rem;
+  border-radius: 14px;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.story-player-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6EE7B7;
+}
+
+.story-expand-link {
+  border: 1px solid rgba(167, 243, 208, 0.34);
+  background: transparent;
+  color: #ECFDF5;
+  font-family: inherit;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.26rem 0.6rem;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.story-phone-stage {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid rgba(167, 243, 208, 0.18);
+  background-color: #032119;
+}
+
+.story-phone-stage img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.story-progress-bars {
+  position: absolute;
+  inset-block-start: 0.65rem;
+  inset-inline: 0.7rem;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+}
+
+.story-prog-seg {
+  padding: 0;
+  border: none;
+  block-size: 4px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.34);
+  cursor: pointer;
+}
+
+.story-prog-seg[aria-pressed="true"] {
+  background-color: #6EE7B7;
+}
+
+.story-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--brand-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: #A7F3D0;
+}
+
+.story-nav-btns {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.story-step-btn {
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(167, 243, 208, 0.34);
+  background: transparent;
+  color: #ECFDF5;
+  font-family: inherit;
+  font-size: 0.64rem;
+  cursor: pointer;
+}
+
+.story-pills-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.38rem;
+}
+
+.story-pill-tab {
+  padding: 0.34rem 0.35rem;
+  border-radius: 8px;
+  border: 1px solid rgba(167, 243, 208, 0.24);
+  background: rgba(255, 255, 255, 0.05);
+  color: #D1FAE5;
+  font-family: var(--brand-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.story-pill-tab:hover,
+.story-pill-tab[aria-pressed="true"] {
+  background-color: #6EE7B7;
+  border-color: #6EE7B7;
+  color: #022C22;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   MODO 2 — PORTAL DA MARCA (ZERO CADEADOS • INTERAÇÕES 100% LIBERADAS)
+   ========================================================================== */
+.portal-os-shell .portal-panel-body {
+  user-select: text;
+}
+
+.marks-showcase-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--brand-border);
+}
+
+.marks-showcase-5 .mark-cell {
+  min-block-size: 245px;
+  padding: 1.5rem 1.05rem;
+  gap: 0.85rem;
+  text-align: center;
+}
+
+.mark-dl-link {
+  font-family: var(--brand-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+  text-decoration: none;
+  border-block-end: 1px solid currentColor;
+}
+
+.mark-dl-link.is-light {
+  color: #6EE7B7;
+}
+
+/* Dossiê Exclusivo do Portal — Antes × Depois do Rebranding */
+.rebrand-dossier-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.rebrand-compare-col {
+  padding: 1.35rem;
+  border: 1px solid var(--brand-border-strong);
+  display: grid;
+  gap: 0.9rem;
+  align-content: space-between;
+}
+
+.rebrand-compare-col.is-before {
+  background-color: #F4F1EC;
+}
+
+.rebrand-compare-col.is-after {
+  background-color: #ECFDF5;
+  border-color: var(--brand-accent);
+}
+
+.rebrand-stage-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid rgba(2, 44, 34, 0.14);
+  background-color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+}
+
+.rebrand-stage-btn img {
+  block-size: 205px;
+  inline-size: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 16px rgba(2, 44, 34, 0.12));
+}
+
+.rebrand-compare-pair {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 0.85rem;
+  align-items: center;
+  inline-size: 100%;
+}
+
+.rebrand-logo-box {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+  padding: 0.75rem 0.6rem;
+  border: 1px dashed rgba(2, 44, 34, 0.18);
+  background-color: #FFFFFF;
+}
+
+.rebrand-logo-box span {
+  font-family: var(--brand-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-ink-muted);
+}
+
+.rebrand-stage-btn .rebrand-logo-box img {
+  block-size: auto;
+  max-block-size: 108px;
+  max-inline-size: 100%;
+  object-fit: contain;
+  filter: none;
+}
+
+.rebrand-stage-btn .rebrand-bottle-img {
+  block-size: 210px;
+  inline-size: auto;
+  max-inline-size: 100%;
+  object-fit: contain;
+  justify-self: center;
+}
+
+.rebrand-compare-badge {
+  padding: 0.24rem 0.65rem;
+  border-radius: 9999px;
+  background-color: #57534E;
+  color: #FFFFFF;
+  font-family: var(--brand-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rebrand-compare-badge.is-after {
+  background-color: var(--brand-accent);
+}
+
+.rebrand-compare-col ul {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  color: var(--brand-ink-muted);
+}
+
+.pack-spec-rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pack-spec-item {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--brand-border);
+  background-color: var(--brand-surface);
+}
+
+.pack-spec-item strong {
+  display: block;
+  font-family: var(--brand-display);
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin-bottom: 0.38rem;
+}
+
+.pack-spec-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--brand-ink-muted);
+}
+
+/* Provador Duplo Gloock + Instrument Serif Italic */
+.type-italic-preview {
+  padding-block-start: 0.65rem;
+  border-block-start: 1px dashed var(--brand-border);
+  font-family: var(--brand-serif-italic);
+  font-style: italic;
+  font-size: clamp(1.45rem, 2.5vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--brand-accent);
+}
+
+/* Aba 2: 4 Sabores & Cadeia Fria (Espaçamento Limpo) */
+.brisa-sku-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.brisa-spec-card {
+  padding: 1.45rem;
+  border: 1px solid var(--brand-border-strong);
+  border-block-start: 4px solid var(--sku-color, var(--brand-accent));
+  background-color: var(--brand-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.brisa-spec-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brisa-spec-head img {
+  inline-size: 62px;
+  block-size: 120px;
+  object-fit: contain;
+  flex: none;
+}
+
+.brisa-spec-head h4 {
+  font-family: var(--brand-display);
+  font-size: 1.32rem;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0.2rem 0 0;
+}
+
+.spec-sensory-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.spec-sensory-row span {
+  padding: 0.24rem 0.62rem;
+  background-color: var(--brand-bg);
+  border: 1px solid var(--brand-border);
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brisa-spec-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.54;
+}
+
+.spec-claims {
+  color: var(--brand-ink-muted);
+}
+
+.mapa-strip {
+  margin-top: auto;
+  padding: 0.78rem 0.92rem;
+  border-inline-start: 3px solid var(--sku-color, var(--brand-accent));
+  background-color: var(--brand-mist);
+  font-family: var(--brand-mono);
+  font-size: 0.66rem;
+  line-height: 1.5;
+}
+
+/* Aba 3: Central de Aprovação 3×3 (4:5) + PDFs Canva Editáveis */
+.approval-progress-badge {
+  padding: 0.42rem 0.9rem;
+  border-radius: 9999px;
+  background-color: var(--brand-ink);
+  color: #ECFDF5;
+  font-family: var(--brand-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.portal-approval-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.65rem;
+  align-items: start;
+}
+
+.portal-approval-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.approval-tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 2px solid transparent;
+  background: var(--brand-mist);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.approval-tile[aria-pressed="true"] {
+  border-color: var(--brand-accent);
+  box-shadow: 0 12px 24px rgba(2, 44, 34, 0.22);
+}
+
+.approval-tile img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.approval-tile-status {
+  position: absolute;
+  inset-block-end: 0.45rem;
+  inset-inline-start: 0.45rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(2, 44, 34, 0.84);
+  color: #ECFDF5;
+  font-family: var(--brand-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.approval-tile-status.is-approved {
+  background-color: var(--brand-accent);
+}
+
+.approval-tile-status.is-adjust {
+  background-color: #BE123C;
+}
+
+.portal-approval-detail {
+  padding: 1.4rem;
+  border: 1px solid var(--brand-border-strong);
+  background-color: var(--brand-surface);
+  display: grid;
+  gap: 1rem;
+}
+
+.pad-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pad-safe-pill {
+  padding: 0.24rem 0.65rem;
+  border-radius: 9999px;
+  background-color: rgba(4, 120, 87, 0.12);
+  color: var(--brand-accent);
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.portal-approval-detail h4 {
+  font-family: var(--brand-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.pad-preview-stage {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.pad-preview-stage img {
+  inline-size: 100%;
+  max-block-size: 380px;
+  object-fit: contain;
+  background-color: var(--brand-mist);
+  border: 1px solid var(--brand-border);
+}
+
+.pad-carousel-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0.7rem;
+  background-color: var(--brand-bg);
+  border: 1px solid var(--brand-border);
+  font-family: var(--brand-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.pad-carousel-controls[hidden] {
+  display: none;
+}
+
+.pad-slide-btn {
+  padding: 0.28rem 0.7rem;
+  border: 1px solid var(--brand-border-strong);
+  background-color: var(--brand-surface);
+  color: var(--brand-ink);
+  cursor: pointer;
+  font-family: var(--brand-mono);
+}
+
+.pad-caption-box {
+  padding: 1rem;
+  background-color: var(--brand-bg);
+  border-inline-start: 3px solid var(--brand-accent);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.pad-caption-box span {
+  font-family: var(--brand-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+.pad-caption-box p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.pad-caption-box small {
+  font-size: 0.78rem;
+  color: var(--brand-ink-muted);
+}
+
+.pad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.pad-status-note {
+  font-family: var(--brand-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--brand-accent);
+  min-block-size: 1rem;
+}
+
+.canva-pdfs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.canva-pdf-card {
+  padding: 1.15rem;
+  border: 1px solid var(--brand-border-strong);
+  background-color: var(--brand-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.canva-pdf-card span {
+  font-family: var(--brand-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+.canva-pdf-card h4 {
+  font-family: var(--brand-display);
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.canva-pdf-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--brand-ink-muted);
+}
+
+.canva-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.canva-tile {
+  border: 1px solid var(--brand-border-strong);
+  background-color: var(--brand-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.canva-tile-media {
+  padding: 0;
+  border: none;
+  background-color: var(--brand-mist);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.canva-tile-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.canva-tile-body {
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.canva-tile-body h4 {
+  font-family: var(--brand-display);
+  font-size: 1.24rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.canva-tile-body p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--brand-ink-muted);
+}
+
+.guardian-disclaimer {
+  margin: 0;
+  font-family: var(--brand-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  color: var(--brand-ink-muted);
+}
+
+.portal-story-card {
+  padding: clamp(2rem, 4vw, 3.25rem);
+  background-color: var(--story-bg);
+  color: var(--story-ink);
+  border: 1px solid var(--brand-border-strong);
+}
+
+.portal-story-card h3 {
+  font-family: var(--brand-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.06;
+  margin: 0;
+  color: inherit;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (TABLET & MOBILE 375px SEM ESTOURO HORIZONTAL)
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .brisa-hero-grid,
+  .brisa-zigzag-grid,
+  .brisa-raiox-grid,
+  .brisa-b2b-grid,
+  .brisa-social-layout,
+  .rebrand-dossier-grid,
+  .pack-spec-rules,
+  .brisa-sku-grid-2,
+  .portal-approval-shell,
+  .canva-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .marks-showcase-5,
+  .canva-pdfs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brisa-hero-copy {
+    padding-inline: clamp(1.15rem, 3.2vw, 2.5rem);
+  }
+
+  .brisa-raiox-canvas,
+  .brisa-b2b-photo {
+    border-inline-end: none;
+    border-block-end: 1px solid var(--brand-border);
+    min-block-size: 350px;
+  }
+}
+
+@media (max-width: 680px) {
+  .brisa-section-head h2 {
+    font-size: clamp(1.55rem, 6.2vw, 2rem);
+  }
+
+  .brisa-raiox-canvas {
+    overflow: clip;
+  }
+
+  .sensory-meters,
+  .ritual-specs-3,
+  .collateral-cards-3,
+  .b2b-overlay-strip,
+  .marks-showcase-5,
+  .canva-pdfs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brisa-telemetry-band {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brisa-active-bottle {
+    max-block-size: 330px;
+  }
+
+  .brisa-seal-orbit {
+    inline-size: 74px;
+    block-size: 74px;
+  }
+
+  .zigzag-row,
+  .zigzag-row:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: left;
+  }
+
+  .story-pills-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rebrand-compare-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portal-approval-grid {
+    gap: 4px;
+  }
+
+  .approval-tile-status {
+    font-size: 0.48rem;
+    padding: 0.16rem 0.36rem;
+  }
+
+  .tile-carousel-badge {
+    font-size: 0.44rem;
+    padding: 0.14rem 0.36rem;
+    inset-block-start: 0.28rem;
+    inset-inline-end: 0.28rem;
+  }
+
+  .type-tester-input {
+    font-size: min(var(--tester-size, 44px), 4.9vw);
+  }
+}

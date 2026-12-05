@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none" role="img" aria-label="Brisa Viva Kombucha — Emblema Avatar">
+  <title>Brisa Viva Kombucha — Emblema / Avatar (Curvas Puras)</title>
+  <circle cx="70" cy="70" r="65" fill="#022C22" stroke="#6EE7B7" stroke-opacity="0.32" stroke-width="1.5"/>
+  <circle cx="70" cy="70" r="56" stroke="#6EE7B7" stroke-opacity="0.16" stroke-width="1"/>
+  <g transform="translate(70, 73) scale(1.36)">
+    <!-- Emblema botânico em curvas puras (zero gradiente plástico) -->
+    <path d="M -3 25 C -26 16 -33 -7 -16 -24 C -2 -15 1 6 -3 25 Z" fill="rgba(167, 243, 208, 0.22)" stroke="#6EE7B7" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M -1 26 C -1 -2 13 -22 34 -28 C 35 -2 20 18 -1 26 Z" fill="#ECFDF5"/>
+    <path d="M 3 19 C 11 4 20 -11 28 -21" stroke="#022C22" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M -32 27 C -12 20 10 32 35 23" stroke="#6EE7B7" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="-12" cy="-29" r="3.8" fill="#FDA4AF"/>
+    <circle cx="3" cy="-35" r="3.0" fill="#FDE68A"/>
+    <circle cx="17" cy="-29" r="2.5" fill="#D9F99D"/>
+    <circle cx="-1" cy="-21" r="2.2" stroke="#A7F3D0" stroke-width="1.5" fill="none"/>
+  </g>
+</svg>

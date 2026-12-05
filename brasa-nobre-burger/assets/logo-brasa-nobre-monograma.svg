@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none" role="img" aria-label="Brasa Nobre — Emblema Octogonal">
+  <title>Brasa Nobre Burger — Emblema / Avatar (Curvas Puras)</title>
+  <rect width="140" height="140" rx="18" fill="#12100E"/>
+  <g transform="translate(70, 70) scale(1.04)">
+    <polygon points="-36,-54 36,-54 54,-36 54,36 36,54 -36,54 -54,36 -54,-36" fill="#181513" stroke="#D4A373" stroke-width="2.4"/>
+    <polygon points="-31,-47 31,-47 47,-31 47,31 31,47 -31,47 -47,31 -47,-31" stroke="#3D322C" stroke-width="1"/>
+    <line x1="-17" y1="21" x2="-17" y2="41" stroke="#3D322C" stroke-width="2.4"/>
+    <line x1="0" y1="21" x2="0" y2="41" stroke="#3D322C" stroke-width="2.4"/>
+    <line x1="17" y1="21" x2="17" y2="41" stroke="#3D322C" stroke-width="2.4"/>
+    <path d="M 1 -35 C 1 -35 20 -14 20 5 C 20 17 11 25 0 25 C -11 25 -20 17 -20 5 C -20 -4 -13 -12 -10 -20 C -7 -14 -4 -12 -4 -12 C -6 -20 1 -35 1 -35 Z" fill="#E85D04"/>
+    <polygon points="0,-9 8,8 0,18 -8,8" fill="#F4EFEA"/>
+    <line x1="-29" y1="29" x2="29" y2="29" stroke="#D4A373" stroke-width="3.2"/>
+    <line x1="-21" y1="37" x2="21" y2="37" stroke="#D4A373" stroke-width="2.4"/>
+  </g>
+</svg>

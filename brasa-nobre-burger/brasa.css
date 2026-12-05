@@ -1,0 +1,1832 @@
+/* ==========================================================================
+   BRASA NOBRE BURGER — ESTILO EXCLUSIVO (DARK EDITORIAL NOCTURNA + 5 ATOS)
+   Tipografia exclusiva: Oswald (Display) + Barlow (Corpo) + JetBrains Mono
+   Nenhum estilo herdado de Lurno Home, Aura Granola ou Brisa Viva.
+   ========================================================================== */
+
+:root {
+  --brand-bg: #12100E;
+  --brand-surface: #1C1917;
+  --brand-ink: #F4EFEA;
+  --brand-sans: "Barlow", system-ui, -apple-system, sans-serif;
+  --brand-mono: "JetBrains Mono", monospace;
+  --brand-accent: #E85D04;
+  --brand-on-accent: #12100E;
+  --brand-border: rgba(244, 239, 234, 0.14);
+  --brand-border-strong: rgba(244, 239, 234, 0.28);
+  --topbar-bg: rgba(18, 16, 14, 0.94);
+  --topbar-ink: #F4EFEA;
+  --topbar-muted: #D6CEC5;
+  --switcher-track: #1C1917;
+
+  --brasa-bg: #12100E;
+  --brasa-surface: #1C1917;
+  --brasa-surface-2: #24201C;
+  --brasa-border: rgba(244, 239, 234, 0.14);
+  --brasa-border-strong: rgba(244, 239, 234, 0.28);
+  --brasa-ink: #F4EFEA;
+  --brasa-ink-muted: #D6CEC5;
+  --brasa-ember: #E85D04;
+  --brasa-ember-text: #FF8533; /* >= 5.9:1 sobre #1C1917 e 6.6:1 sobre #12100E */
+  --brasa-copper-dark: #B84303; /* >= 5.4:1 sobre #F4EFEA */
+  --brasa-paper: #F4EFEA;
+  --brasa-paper-ink: #12100E;
+  --brasa-paper-muted: #3A312C; /* >= 10:1 sobre #F4EFEA */
+  --brasa-gold: #D4A373;
+
+  --brasa-display: "Oswald", sans-serif;
+  --brasa-body: "Barlow", system-ui, -apple-system, sans-serif;
+  --brasa-mono: "JetBrains Mono", monospace;
+
+  --tester-size: 48px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--brasa-bg);
+}
+
+body.brasa-body {
+  margin: 0;
+  font-family: var(--brasa-body);
+  background-color: var(--brasa-bg);
+  color: var(--brasa-ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.brasa-container {
+  inline-size: min(1260px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+/* Botões e links de alto contraste */
+.brasa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-block-size: 44px;
+  padding: 0.72rem 1.35rem;
+  border: 1px solid transparent;
+  font-family: var(--brasa-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.brasa-btn-ember {
+  background-color: var(--brasa-ember);
+  border-color: var(--brasa-ember);
+  color: var(--brasa-bg); /* #12100E sobre #E85D04 = 4.68:1 WCAG AA */
+}
+
+.brasa-btn-ember:hover {
+  background-color: #FF751F;
+  border-color: #FF751F;
+}
+
+.brasa-btn-outline {
+  background-color: transparent;
+  border-color: var(--brasa-border-strong);
+  color: var(--brasa-ink);
+}
+
+.brasa-btn-outline:hover {
+  border-color: var(--brasa-ember);
+  color: var(--brasa-ember-text);
+}
+
+.brasa-btn-dark-on-paper {
+  background-color: var(--brasa-paper-ink);
+  border-color: var(--brasa-paper-ink);
+  color: var(--brasa-paper);
+}
+
+.brasa-btn-dark-on-paper:hover {
+  background-color: #2A221E;
+}
+
+.brasa-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--brasa-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brasa-ember-text);
+}
+
+.brasa-kicker::before {
+  content: "";
+  inline-size: 20px;
+  block-size: 2px;
+  background-color: var(--brasa-ember);
+}
+
+.brasa-kicker.is-on-paper {
+  color: var(--brasa-copper-dark);
+}
+
+.brasa-kicker.is-on-paper::before {
+  background-color: var(--brasa-copper-dark);
+}
+
+/* Barra superior compartilhada adaptada à estética carvão Brasa Nobre */
+.dual-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+body.brasa-body .dual-arch-tag {
+  color: var(--brasa-ink-muted);
+  opacity: 0.9;
+}
+
+body.brasa-body #portal-motion-toggle {
+  min-block-size: 34px;
+  padding: 0.32rem 0.8rem;
+  font-size: 0.64rem;
+}
+
+body.brasa-body .lurno-return-link:hover {
+  background-color: var(--brasa-ember);
+  border-color: var(--brasa-ember);
+  color: var(--brasa-bg);
+}
+
+/* ==========================================================================
+   ATO 01 — HERO POSTER FULL-BLEED CINEMATOGRÁFICO (INÉDITO)
+   ========================================================================== */
+.brasa-poster-hero {
+  position: relative;
+  min-block-size: min(92svh, 820px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding-block: 1.5rem 2rem;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 48%, rgba(232, 93, 4, 0.22) 0%, rgba(232, 93, 4, 0.05) 48%, transparent 74%),
+    linear-gradient(180deg, #161310 0%, #12100E 65%, #0D0B09 100%);
+  border-block-end: 1px solid var(--brasa-border-strong);
+  overflow: hidden;
+}
+
+.poster-telemetry-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block-end: 1.1rem;
+  border-block-end: 1px solid var(--brasa-border);
+}
+
+.poster-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.poster-brand-lockup img {
+  block-size: 36px;
+  inline-size: auto;
+}
+
+.poster-telemetry-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.4rem;
+  font-family: var(--brasa-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brasa-ink-muted);
+}
+
+.poster-telemetry-specs strong {
+  color: var(--brasa-ember-text);
+}
+
+.poster-center-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.poster-headline-col {
+  position: relative;
+  z-index: 3;
+}
+
+.poster-word-top,
+.poster-word-bottom {
+  margin: 0;
+  font-family: var(--brasa-display);
+  font-weight: 700;
+  font-size: clamp(3.3rem, 7.6vw, 6.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.poster-word-top {
+  color: var(--brasa-ink);
+}
+
+.poster-word-bottom {
+  color: var(--brasa-ember-text);
+  margin-block-start: 0.12em;
+}
+
+.poster-manifesto-copy {
+  margin: 1.15rem 0 1.4rem;
+  max-inline-size: 36ch;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--brasa-ink-muted);
+}
+
+.poster-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.poster-visual-core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(270px, 34vw, 460px);
+  aspect-ratio: 1;
+}
+
+.poster-ember-halo {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 93, 4, 0.34) 0%, rgba(232, 93, 4, 0.08) 54%, transparent 72%);
+  pointer-events: none;
+}
+
+.poster-burger-frame {
+  position: relative;
+  z-index: 2;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(232, 93, 4, 0.38);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+  background-color: #161310;
+}
+
+.poster-burger-frame img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  transition: opacity 0.25s ease, scale 0.35s ease;
+}
+
+.poster-selo-orbital {
+  position: absolute;
+  inset-block-start: -0.6rem;
+  inset-inline-end: -0.6rem;
+  z-index: 4;
+  inline-size: clamp(78px, 8vw, 108px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.7));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .poster-selo-orbital {
+    animation: brasa-selo-orbit 26s linear infinite;
+  }
+
+  body.is-motion-paused .poster-selo-orbital {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes brasa-selo-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.poster-live-spec {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.2rem;
+  background-color: rgba(28, 25, 23, 0.88);
+  border: 1px solid var(--brasa-border-strong);
+  min-inline-size: 250px;
+}
+
+.poster-spec-kicker {
+  font-family: var(--brasa-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brasa-ember-text);
+}
+
+.poster-spec-title {
+  margin: 0;
+  font-family: var(--brasa-display);
+  font-size: 1.85rem;
+  line-height: 1.04;
+  text-transform: uppercase;
+  color: var(--brasa-ink);
+}
+
+.poster-spec-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--brasa-ink-muted);
+}
+
+.poster-spec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.poster-spec-chip {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--brasa-border-strong);
+  font-family: var(--brasa-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brasa-ink);
+  background-color: var(--brasa-bg);
+}
+
+/* Deck Seletor Inferior de 5 Cortes */
+.poster-deck {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding-block-start: 1.15rem;
+  border-block-start: 1px solid var(--brasa-border);
+}
+
+.poster-deck-btn {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.72rem 0.85rem;
+  text-align: left;
+  background-color: var(--brasa-surface);
+  border: 1px solid var(--brasa-border);
+  color: var(--brasa-ink-muted);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.poster-deck-btn:hover {
+  border-color: var(--brasa-border-strong);
+  color: var(--brasa-ink);
+}
+
+.poster-deck-btn[aria-pressed="true"] {
+  background-color: #261A12;
+  border-color: var(--brasa-ember);
+  color: var(--brasa-ink);
+}
+
+.poster-deck-num {
+  font-family: var(--brasa-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--brasa-ember-text);
+  letter-spacing: 0.08em;
+}
+
+.poster-deck-name {
+  font-family: var(--brasa-display);
+  font-size: 1.05rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--brasa-ink);
+}
+
+/* ==========================================================================
+   ATO 02 — FOLHA DE CARDÁPIO DA NOITE (STEAKHOUSE INTERATIVA)
+   ========================================================================== */
+.brasa-menu-section {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background-color: var(--brasa-bg);
+  border-block-end: 1px solid var(--brasa-border);
+}
+
+.section-head-split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-block-end: 2.2rem;
+}
+
+.section-head-split h2 {
+  margin: 0.45rem 0 0;
+  font-family: var(--brasa-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+.section-head-lead {
+  max-inline-size: 48ch;
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--brasa-ink-muted);
+}
+
+.menu-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 1.8rem;
+}
+
+.menu-filter-btn {
+  min-block-size: 40px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--brasa-border-strong);
+  background-color: var(--brasa-surface);
+  color: var(--brasa-ink-muted);
+  font-family: var(--brasa-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.menu-filter-btn[aria-pressed="true"] {
+  background-color: var(--brasa-ember);
+  border-color: var(--brasa-ember);
+  color: var(--brasa-bg);
+}
+
+.steakhouse-sheet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.steakhouse-ledger {
+  border-block-start: 2px solid var(--brasa-ember);
+}
+
+.ledger-row-btn {
+  inline-size: 100%;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  text-align: left;
+  padding: 1.2rem 1rem;
+  background: transparent;
+  border: none;
+  border-block-end: 1px solid var(--brasa-border);
+  color: var(--brasa-ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ledger-row-btn:hover {
+  background-color: rgba(244, 239, 234, 0.04);
+}
+
+.ledger-row-btn[aria-pressed="true"] {
+  background-color: var(--brasa-surface);
+  box-shadow: inset 4px 0 0 var(--brasa-ember);
+}
+
+.ledger-num {
+  font-family: var(--brasa-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--brasa-ember-text);
+}
+
+.ledger-title {
+  display: block;
+  font-family: var(--brasa-display);
+  font-size: 1.45rem;
+  line-height: 1.06;
+  text-transform: uppercase;
+  margin-block-end: 0.22rem;
+}
+
+.ledger-sub {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--brasa-ink-muted);
+}
+
+.ledger-weight {
+  font-family: var(--brasa-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--brasa-border-strong);
+  color: var(--brasa-gold);
+  white-space: nowrap;
+}
+
+.steakhouse-detail-card {
+  position: sticky;
+  inset-block-start: 5rem;
+  background-color: var(--brasa-surface);
+  border: 1px solid var(--brasa-border-strong);
+  overflow: hidden;
+}
+
+.detail-photo-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #0D0B09;
+}
+
+.detail-photo-wrap img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.detail-technique-tag {
+  position: absolute;
+  inset-block-end: 0.85rem;
+  inset-inline-start: 0.85rem;
+  padding: 0.36rem 0.72rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-ember);
+  font-family: var(--brasa-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brasa-ember-text);
+}
+
+.detail-card-body {
+  padding: 1.45rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.detail-card-body h3 {
+  margin: 0;
+  font-family: var(--brasa-display);
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.detail-layers {
+  display: grid;
+  gap: 0.55rem;
+  padding-block: 0.85rem;
+  border-block: 1px solid var(--brasa-border);
+}
+
+.detail-layer-item {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.detail-layer-k {
+  font-family: var(--brasa-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--brasa-ember-text);
+  text-transform: uppercase;
+}
+
+.detail-rdc-note {
+  padding: 0.85rem 1rem;
+  background-color: var(--brasa-bg);
+  border-inline-start: 3px solid var(--brasa-ember);
+  font-family: var(--brasa-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--brasa-ink-muted);
+}
+
+/* ==========================================================================
+   ATO 03 — INVERSÃO TONAL PERGAMINHO (#F4EFEA) — ENGENHARIA & EMBALAGENS
+   ========================================================================== */
+.brasa-paper-act {
+  background-color: var(--brasa-paper);
+  color: var(--brasa-paper-ink);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  border-block: 2px solid var(--brasa-paper-ink);
+}
+
+.paper-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2.2rem;
+  align-items: center;
+  margin-block-end: 2.5rem;
+}
+
+.paper-intro-grid h2 {
+  margin: 0.45rem 0 1rem;
+  font-family: var(--brasa-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  color: var(--brasa-paper-ink);
+}
+
+.paper-intro-grid p {
+  margin: 0 0 1.4rem;
+  font-size: 1rem;
+  line-height: 1.58;
+  color: var(--brasa-paper-muted);
+}
+
+.paper-proofs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.paper-proof-cell {
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(18, 16, 14, 0.2);
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.paper-proof-cell strong {
+  display: block;
+  font-family: var(--brasa-display);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  margin-block-end: 0.25rem;
+  color: var(--brasa-paper-ink);
+}
+
+.paper-proof-cell span {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.42;
+  color: var(--brasa-paper-muted);
+}
+
+.paper-parrilla-frame {
+  border: 2px solid var(--brasa-paper-ink);
+  overflow: hidden;
+  background-color: #12100E;
+}
+
+.paper-parrilla-frame img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.paper-triptych-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block-end: 0.85rem;
+  border-block-end: 2px solid var(--brasa-paper-ink);
+  margin-block-end: 1.25rem;
+}
+
+.paper-triptych-head h3 {
+  margin: 0;
+  font-family: var(--brasa-display);
+  font-size: 1.65rem;
+  text-transform: uppercase;
+}
+
+.paper-triptych-head span {
+  font-family: var(--brasa-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--brasa-copper-dark);
+}
+
+.paper-triptych-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.triptych-btn {
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(18, 16, 14, 0.24);
+  cursor: pointer;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.triptych-btn:hover {
+  border-color: var(--brasa-copper-dark);
+  transform: translateY(-2px);
+}
+
+.triptych-btn img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.triptych-cap {
+  padding: 0.9rem 1rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.triptych-cap strong {
+  font-family: var(--brasa-display);
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  color: var(--brasa-paper-ink);
+}
+
+.triptych-cap span {
+  font-size: 0.84rem;
+  color: var(--brasa-paper-muted);
+}
+
+/* ==========================================================================
+   ATO 04 — EM CARTAZ NA TEMPORADA (CURADORIA CONTÍNUA + VÍDEO REAL 9:16)
+   ========================================================================== */
+.brasa-seasonal-act {
+  background-color: var(--brasa-surface);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  border-block-end: 1px solid var(--brasa-border);
+}
+
+.seasonal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2.2rem;
+  align-items: center;
+}
+
+.seasonal-grid h2 {
+  margin: 0.45rem 0 0.85rem;
+  font-family: var(--brasa-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.seasonal-grid > div > p {
+  margin: 0 0 1.4rem;
+  font-size: 1rem;
+  color: var(--brasa-ink-muted);
+  max-inline-size: 54ch;
+}
+
+.seasonal-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-end: 1.4rem;
+}
+
+.seasonal-card {
+  padding: 1.15rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-border-strong);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.seasonal-card-k {
+  font-family: var(--brasa-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--brasa-ember-text);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.seasonal-card h3 {
+  margin: 0;
+  font-family: var(--brasa-display);
+  font-size: 1.35rem;
+  text-transform: uppercase;
+}
+
+.seasonal-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--brasa-ink-muted);
+}
+
+.seasonal-channel-strip {
+  padding: 1rem 1.15rem;
+  background-color: #241911;
+  border: 1px solid var(--brasa-ember);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.seasonal-channel-strip strong {
+  display: block;
+  font-family: var(--brasa-display);
+  font-size: 1.15rem;
+  text-transform: uppercase;
+}
+
+.seasonal-channel-strip span {
+  display: block;
+  font-family: var(--brasa-mono);
+  font-size: 0.72rem;
+  color: var(--brasa-ink-muted);
+}
+
+.reel-stage-shell {
+  max-inline-size: 360px;
+  margin-inline: auto;
+  padding: 0.9rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-border-strong);
+  display: grid;
+  gap: 0.7rem;
+}
+
+.reel-stage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--brasa-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brasa-ember-text);
+}
+
+.reel-video-box {
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 1px solid var(--brasa-border);
+  background-color: #090807;
+}
+
+.reel-video-box video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   ATO 05 — PRESENÇA SOCIAL 4:5 (3×3 ZERO-GUTTER + CARROSSÉIS) & STORIES 9:16
+   ========================================================================== */
+.brasa-social-act {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background-color: var(--brasa-bg);
+}
+
+.brasa-social-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.social-matrix-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  background-color: var(--brasa-border-strong);
+  border: 1px solid var(--brasa-border-strong);
+}
+
+.social-tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: none;
+  background-color: var(--brasa-surface);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.social-tile img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: scale 0.3s ease;
+}
+
+.social-tile:hover img {
+  scale: 1.03;
+}
+
+.tile-carousel-tag {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.55rem;
+  padding: 0.25rem 0.55rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-ember);
+  color: var(--brasa-ember-text);
+  font-family: var(--brasa-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brasa-side-rail {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.story-player-card {
+  background-color: var(--brasa-surface);
+  border: 1px solid var(--brasa-border-strong);
+  padding: 1rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.story-player-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--brasa-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--brasa-ember-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.story-expand-btn {
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--brasa-border-strong);
+  background: transparent;
+  color: var(--brasa-ink);
+  font-family: var(--brasa-mono);
+  font-size: 0.64rem;
+  cursor: pointer;
+}
+
+.story-stage {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 1px solid var(--brasa-border);
+  background-color: #0B0A08;
+}
+
+.story-stage img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.story-prog-row {
+  position: absolute;
+  inset-block-start: 0.6rem;
+  inset-inline: 0.6rem;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+}
+
+.story-prog-btn {
+  padding: 0;
+  border: none;
+  block-size: 4px;
+  background-color: rgba(244, 239, 234, 0.3);
+  cursor: pointer;
+}
+
+.story-prog-btn[aria-pressed="true"] {
+  background-color: var(--brasa-ember);
+}
+
+.story-ctrl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--brasa-mono);
+  font-size: 0.66rem;
+  color: var(--brasa-ink-muted);
+}
+
+.story-nav-group {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.story-step-btn {
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--brasa-border-strong);
+  background-color: var(--brasa-bg);
+  color: var(--brasa-ink);
+  font-family: var(--brasa-mono);
+  font-size: 0.64rem;
+  cursor: pointer;
+}
+
+.story-pills-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.story-pill-btn {
+  padding: 0.38rem 0.25rem;
+  border: 1px solid var(--brasa-border);
+  background-color: var(--brasa-bg);
+  color: var(--brasa-ink-muted);
+  font-family: var(--brasa-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.story-pill-btn[aria-pressed="true"] {
+  background-color: var(--brasa-ember);
+  border-color: var(--brasa-ember);
+  color: var(--brasa-bg);
+  font-weight: 700;
+}
+
+.portal-invite-box {
+  padding: 1.25rem;
+  background-color: var(--brasa-surface);
+  border: 1px solid var(--brasa-ember);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.portal-invite-box h3 {
+  margin: 0;
+  font-family: var(--brasa-display);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+.portal-invite-box p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--brasa-ink-muted);
+}
+
+/* ==========================================================================
+   MODO 2 — PORTAL VIVO DA MARCA (5 ABAS ACESSÍVEIS • ZERO CADEADOS)
+   ========================================================================== */
+.brasa-portal-header {
+  padding-block: 2.5rem 1.8rem;
+  background-color: var(--brasa-surface);
+  border-block-end: 1px solid var(--brasa-border);
+}
+
+.portal-header-flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.portal-header-flex h1 {
+  margin: 0.45rem 0 0.5rem;
+  font-family: var(--brasa-display);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.portal-header-flex p {
+  margin: 0;
+  max-inline-size: 62ch;
+  color: var(--brasa-ink-muted);
+}
+
+.portal-services-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.portal-service-badge {
+  padding: 0.42rem 0.78rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-ember);
+  font-family: var(--brasa-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--brasa-ember-text);
+  text-transform: uppercase;
+}
+
+body.brasa-body .portal-tabs-bar {
+  background-color: var(--brasa-bg);
+  border-block-end: 1px solid var(--brasa-border-strong);
+  position: sticky;
+  inset-block-start: 72px;
+  z-index: 20;
+}
+
+.portal-tabs-row {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.35rem;
+  padding-block: 0.6rem;
+}
+
+body.brasa-body .portal-tab {
+  min-block-size: 42px;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--brasa-border);
+  background-color: var(--brasa-surface);
+  color: var(--brasa-ink-muted);
+  font-family: var(--brasa-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+body.brasa-body .portal-tab[aria-selected="true"] {
+  background-color: var(--brasa-ember);
+  border-color: var(--brasa-ember);
+  color: var(--brasa-bg);
+}
+
+/* Regra QA: padding/border/background ficam no container interno, nunca em .portal-panel */
+.portal-panel-body {
+  padding-block: 2.5rem 4rem;
+  display: grid;
+  gap: 2.2rem;
+}
+
+.portal-block {
+  padding: 1.5rem;
+  background-color: var(--brasa-surface);
+  border: 1px solid var(--brasa-border-strong);
+  display: grid;
+  gap: 1.15rem;
+}
+
+.portal-block h2,
+.portal-block h3 {
+  margin: 0;
+  font-family: var(--brasa-display);
+  text-transform: uppercase;
+}
+
+.portal-block h2 {
+  font-size: 1.65rem;
+}
+
+/* Processo Criativo (exclusivo Aba 01) */
+.process-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.process-pillar {
+  padding: 1.1rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-border);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.process-pillar span {
+  font-family: var(--brasa-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--brasa-ember-text);
+  text-transform: uppercase;
+}
+
+.process-pillar strong {
+  font-family: var(--brasa-display);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+.process-pillar p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--brasa-ink-muted);
+}
+
+/* Família de 5 SVGs em curvas puras */
+.svg-marks-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.svg-mark-card {
+  padding: 1.1rem 0.85rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-border-strong);
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.svg-mark-card.is-light {
+  background-color: var(--brasa-paper);
+  color: var(--brasa-paper-ink);
+}
+
+.svg-mark-card img {
+  max-block-size: 86px;
+  inline-size: auto;
+  object-fit: contain;
+}
+
+.svg-mark-card strong {
+  font-family: var(--brasa-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.svg-dl-link {
+  font-family: var(--brasa-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--brasa-ember-text);
+  text-decoration: underline;
+}
+
+.svg-mark-card.is-light .svg-dl-link {
+  color: var(--brasa-copper-dark);
+}
+
+/* Paleta de 6 cores */
+.palette-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.swatch-btn {
+  padding: 0;
+  border: 1px solid var(--brasa-border-strong);
+  background-color: var(--brasa-bg);
+  color: var(--brasa-ink);
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+}
+
+.swatch-color {
+  block-size: 74px;
+}
+
+.swatch-meta {
+  padding: 0.65rem 0.7rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.swatch-meta strong {
+  font-family: var(--brasa-mono);
+  font-size: 0.72rem;
+}
+
+.swatch-meta span {
+  font-size: 0.76rem;
+  color: var(--brasa-ink-muted);
+}
+
+/* Provador Tipográfico */
+.type-tester-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 1rem;
+  align-items: end;
+}
+
+.type-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.type-field label {
+  font-family: var(--brasa-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--brasa-ember-text);
+  text-transform: uppercase;
+}
+
+.type-field input[type="text"],
+.type-field select,
+.type-field textarea {
+  padding: 0.68rem 0.85rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-border-strong);
+  color: var(--brasa-ink);
+}
+
+.type-preview-stage {
+  padding: 1.5rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-border);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.type-preview-display {
+  margin: 0;
+  font-family: var(--brasa-display);
+  font-size: var(--tester-size, 48px);
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: var(--brasa-ink);
+  word-break: break-word;
+}
+
+.type-preview-body {
+  margin: 0;
+  font-family: var(--brasa-body);
+  font-size: 1rem;
+  color: var(--brasa-ink-muted);
+}
+
+/* Aba 02: Ficha técnica dos 5 cortes */
+.portal-skus-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.portal-sku-card {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.15rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-border-strong);
+}
+
+.portal-sku-card img {
+  inline-size: 160px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--brasa-border);
+}
+
+.portal-sku-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.35rem;
+}
+
+.portal-sku-card p {
+  margin: 0 0 0.45rem;
+  font-size: 0.9rem;
+  color: var(--brasa-ink-muted);
+}
+
+.sku-rdc-tag {
+  font-family: var(--brasa-mono);
+  font-size: 0.68rem;
+  color: var(--brasa-ember-text);
+}
+
+/* Aba 03: Central de Aprovação 4:5 & PDFs Editáveis */
+.approval-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.approval-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.approval-post-card {
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-border-strong);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.approval-thumb-btn {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: #0D0B09;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.approval-thumb-btn img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.approval-post-body {
+  padding: 1rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.approval-post-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--brasa-mono);
+  font-size: 0.64rem;
+}
+
+.status-badge {
+  padding: 0.22rem 0.5rem;
+  border: 1px solid var(--brasa-border-strong);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-badge.is-approved {
+  background-color: #14532D;
+  border-color: #22C55E;
+  color: #DCFCE7;
+}
+
+.status-badge.is-review {
+  background-color: #451A03;
+  border-color: var(--brasa-ember);
+  color: #FED7AA;
+}
+
+.approval-caption-preview {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--brasa-ink-muted);
+}
+
+.approval-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-start: auto;
+}
+
+.approval-mini-btn {
+  flex: 1 1 auto;
+  min-block-size: 36px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--brasa-border-strong);
+  background-color: var(--brasa-surface);
+  color: var(--brasa-ink);
+  font-family: var(--brasa-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.approval-mini-btn:hover {
+  border-color: var(--brasa-ember);
+  color: var(--brasa-ember-text);
+}
+
+.canva-pdfs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.canva-pdf-card {
+  padding: 1.15rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-border-strong);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.canva-pdf-card strong {
+  display: block;
+  font-family: var(--brasa-display);
+  font-size: 1.15rem;
+  text-transform: uppercase;
+}
+
+.canva-pdf-card span {
+  display: block;
+  font-family: var(--brasa-mono);
+  font-size: 0.68rem;
+  color: var(--brasa-ink-muted);
+}
+
+.docs-preview-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.doc-preview-card {
+  padding: 1rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-border-strong);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.doc-preview-card img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  cursor: pointer;
+  border: 1px solid var(--brasa-border);
+}
+
+/* Aba 04: Assistente Inteligente + Guardião ao Vivo */
+.prompt-builder-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.prompt-output-box {
+  padding: 1.15rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-border-strong);
+  font-family: var(--brasa-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--brasa-ink);
+  white-space: pre-wrap;
+}
+
+.guardian-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.guardian-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.guardian-preset-btn {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--brasa-border-strong);
+  background-color: var(--brasa-bg);
+  color: var(--brasa-ink-muted);
+  font-family: var(--brasa-mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+}
+
+.guardian-preset-btn:hover {
+  border-color: var(--brasa-ember);
+  color: var(--brasa-ember-text);
+}
+
+.guardian-output {
+  padding: 1.15rem;
+  background-color: var(--brasa-bg);
+  border: 1px solid var(--brasa-border-strong);
+  min-block-size: 165px;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.guardian-status {
+  font-family: var(--brasa-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.guardian-status.status-green { color: #86EFAC; }
+.guardian-status.status-yellow { color: #FDE047; }
+.guardian-status.status-red { color: #FCA5A5; }
+
+/* Aba 05: Curadoria Contínua + 4 Campanhas Sazonais */
+.curadoria-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.seasonal-campaigns-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.brasa-footer {
+  padding-block: 2.2rem;
+  background-color: #0B0A08;
+  border-block-start: 1px solid var(--brasa-border);
+  font-family: var(--brasa-mono);
+  font-size: 0.74rem;
+  color: var(--brasa-ink-muted);
+}
+
+.brasa-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Lightbox escuro consistente com Brasa Nobre */
+body.brasa-body .portal-lightbox {
+  background-color: #12100E;
+  color: var(--brasa-ink);
+  border: 1px solid var(--brasa-ember);
+}
+
+body.brasa-body .lightbox-footer {
+  background-color: #1C1917;
+  border-color: var(--brasa-border-strong);
+}
+
+body.brasa-body .lightbox-slide-counter {
+  color: var(--brasa-ember-text);
+}
+
+body.brasa-body .portal-toast {
+  background-color: var(--brasa-ember);
+  color: var(--brasa-bg);
+  font-weight: 700;
+}
+
+/* Responsividade 980px e 640px (incluindo 375px mobile rigoroso) */
+@media (max-width: 980px) {
+  .dual-arch-tag {
+    display: none;
+  }
+
+  .poster-center-stage,
+  .steakhouse-sheet-grid,
+  .paper-intro-grid,
+  .seasonal-grid,
+  .brasa-social-grid,
+  .guardian-shell,
+  .prompt-builder-grid,
+  .docs-preview-split,
+  .type-tester-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .poster-visual-core {
+    order: -1;
+    margin-inline: auto;
+  }
+
+  .poster-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svg-marks-grid,
+  .palette-grid-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .approval-cards-grid,
+  .process-pillars,
+  .curadoria-workflow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steakhouse-detail-card {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .dual-topbar-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    padding-block: 0.65rem;
+  }
+
+  .dual-left {
+    inline-size: 100%;
+    justify-content: space-between;
+  }
+
+  .brasa-container {
+    inline-size: min(100% - 1.5rem, 1260px);
+  }
+
+  .poster-telemetry-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .poster-deck,
+  .paper-proofs,
+  .paper-triptych-grid,
+  .seasonal-cards,
+  .approval-cards-grid,
+  .canva-pdfs-grid,
+  .seasonal-campaigns-4,
+  .process-pillars,
+  .curadoria-workflow-grid,
+  .svg-marks-grid,
+  .palette-grid-6 {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-sku-card {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-sku-card img {
+    inline-size: 100%;
+  }
+
+  .ledger-row-btn {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .ledger-weight {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
