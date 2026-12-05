@@ -163,7 +163,9 @@ window.LurnoPortal = (() => {
 
       const targetBtn = e.target.closest('[data-copy-target]');
       if (targetBtn) {
-        const el = document.getElementById(targetBtn.dataset.copyTarget);
+        const rawTarget = (targetBtn.dataset.copyTarget || '').trim();
+        if (!rawTarget) return;
+        const el = document.getElementById(rawTarget.replace(/^#/, '')) || document.querySelector(rawTarget);
         if (!el) return;
         const txt = (el.value !== undefined ? el.value : el.innerText).trim();
         await copyText(txt);

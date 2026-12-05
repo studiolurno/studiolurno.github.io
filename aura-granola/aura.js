@@ -239,7 +239,7 @@
       schedule: 'Sáb • 10h00',
       safeBadge: 'Pronto para Publicar',
       status: 'pending',
-      slides: ['./canva-previews/v2/feed_09.png'],
+      slides: ['./canva-previews/v2/feed_09.png?v=20261205'],
       caption: 'Leve os três sabores juntos no Kit Trio com pacotes de 250g, garantindo café da manhã, almoço e lanche na despensa com a fornada fresca da semana. Chame pelo link da bio ou no WhatsApp.',
       rationale: 'Fecha a grade 3×3 incentivando a compra dos três pacotes juntos.'
     }

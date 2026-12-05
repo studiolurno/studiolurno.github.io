@@ -81,8 +81,8 @@
         priceLabel: `${formatBRL(PRICING.portal.price)} fixo`,
         timeLabel: `${PRICING.portal.minWeeks} semana`,
         stageTitle: 'Portal Vivo • Central da Marca + Assistente Inteligente',
-        deliverables: 'Link próprio com cores copiáveis, fotos recortadas, um kit de artes editáveis no Canva e um Assistente Inteligente ajustado à sua voz.',
-        scopeItem: 'Portal Vivo em link próprio + kit de artes editáveis + Assistente Inteligente na voz da marca'
+        deliverables: 'Link próprio com cores copiáveis em um clique, fotos recortadas, artes editáveis no Canva e um Assistente Inteligente ajustado ao seu jeito de falar.',
+        scopeItem: 'Portal Vivo em link próprio, artes editáveis no Canva e Assistente Inteligente no tom da marca'
       },
       vitrine: {
         code: 'Módulo III',
@@ -254,7 +254,7 @@
             id: 'aura-9',
             title: 'Post 09 • Kit Trio do Dia',
             schedule: 'Sáb • 10h00',
-            img: './aura-granola/canva-previews/v2/feed_09.png',
+            img: './aura-granola/canva-previews/v2/feed_09.png?v=20261205',
             alt: 'Post de oferta Kit Trio com os três sabores Aura Granola',
             status: 'pending',
             safeBadge: 'Pronto para Publicar',
