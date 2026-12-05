@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Granola — Prancha Visual de Tipografia (3 Combinações Reais)</title>
+
+  <!-- Fontes oficiais Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Gloock&family=Young+Serif&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* Fontes locais reais baixadas do catálogo UNCUT.wtf (SIL OFL 1.1) */
+    @font-face {
+      font-family: "Basteleur";
+      src: url("./assets/fonts/Basteleur-Moonlight.woff2") format("woff2"),
+           url("./assets/fonts/Basteleur-Moonlight.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Basteleur";
+      src: url("./assets/fonts/Basteleur-Bold.woff2") format("woff2"),
+           url("./assets/fonts/Basteleur-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Overused Grotesk";
+      src: url("./assets/fonts/OverusedGrotesk-VF.woff2") format("woff2");
+      font-weight: 300 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "New Heterodox Mono";
+      src: url("./assets/fonts/NewHeterodoxMono-Book.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "New Heterodox Mono";
+      src: url("./assets/fonts/NewHeterodoxMono-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --oat: #F7F1E5;
+      --paper: #FFFBF4;
+      --kraft: #C9A984;
+      --terracotta: #9C4A2D;
+      --sage: #3F5E45;
+      --cacao: #2B211B;
+      --cacao-soft: #594A40;
+      --border: #E2D6C1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #1B1512;
+      color: var(--oat);
+      font-family: "DM Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 2.5rem clamp(1.25rem, 3vw, 3rem) 4rem;
+    }
+
+    .studio-top {
+      max-width: 1400px;
+      margin: 0 auto 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(247, 241, 229, 0.16);
+      padding-bottom: 1.5rem;
+    }
+
+    .studio-kicker {
+      display: block;
+      font-family: "DM Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #D9A96A;
+      margin-bottom: 0.45rem;
+    }
+
+    .studio-top h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .studio-top p {
+      margin: 0.45rem 0 0;
+      color: rgba(247, 241, 229, 0.72);
+      max-width: 66ch;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .live-tester {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: min(100%, 360px);
+    }
+
+    .live-tester label {
+      font-family: "DM Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(247, 241, 229, 0.72);
+    }
+
+    .live-tester input {
+      background: rgba(255, 251, 244, 0.08);
+      border: 1px solid rgba(247, 241, 229, 0.25);
+      color: var(--oat);
+      padding: 0.7rem 0.9rem;
+      font: inherit;
+      font-size: 0.95rem;
+      border-radius: 6px;
+    }
+
+    .live-tester input:focus {
+      outline: 2px solid #D9A96A;
+      outline-offset: 2px;
+    }
+
+    .boards-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1120px) {
+      .boards-grid { grid-template-columns: 1fr; }
+    }
+
+    .board {
+      background: var(--oat);
+      color: var(--cacao);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .board-meta {
+      background: #251C17;
+      color: var(--oat);
+      padding: 1.15rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(247, 241, 229, 0.12);
+    }
+
+    .board-meta strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .board-meta small {
+      display: block;
+      color: rgba(247, 241, 229, 0.7);
+      font-size: 0.78rem;
+      margin-top: 0.2rem;
+    }
+
+    .board-tag {
+      font-family: "DM Mono", monospace;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid rgba(217, 169, 106, 0.45);
+      color: #F3D2A2;
+      background: rgba(217, 169, 106, 0.12);
+    }
+
+    /* Faixa simulando a Cinta da Embalagem Caminho 3 (sem horários!) */
+    .sleeve-specimen {
+      padding: 1.75rem 1.4rem 1.65rem;
+      color: var(--oat);
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .sleeve-specimen.is-terracotta { background: var(--terracotta); }
+    .sleeve-specimen.is-sage { background: var(--sage); }
+    .sleeve-specimen.is-cacao { background: var(--cacao); }
+
+    .sleeve-emblem {
+      width: 96px;
+      height: auto;
+      display: block;
+      margin-bottom: 0.1rem;
+    }
+
+    .sleeve-wordmark {
+      font-family: var(--opt-display);
+      font-size: 3.1rem;
+      line-height: 0.92;
+      letter-spacing: -0.015em;
+      font-weight: var(--opt-display-weight, 400);
+      margin: 0;
+    }
+
+    .sleeve-subbrand {
+      font-family: var(--opt-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      margin-top: 0.15rem;
+    }
+
+    .sleeve-flavor {
+      margin-top: 0.95rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(247, 241, 229, 0.24);
+      width: 100%;
+    }
+
+    .sleeve-flavor strong {
+      display: block;
+      font-family: var(--opt-display);
+      font-size: 1.12rem;
+      font-weight: var(--opt-display-weight, 400);
+      letter-spacing: -0.005em;
+    }
+
+    .sleeve-flavor span {
+      display: block;
+      font-family: var(--opt-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      opacity: 0.82;
+      margin-top: 0.25rem;
+    }
+
+    /* Bloco Editorial do Site Narrativo */
+    .editorial-specimen {
+      padding: 1.65rem 1.5rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      flex: 1;
+    }
+
+    .ed-kicker {
+      font-family: var(--opt-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .ed-headline {
+      margin: 0;
+      font-family: var(--opt-display);
+      font-size: clamp(1.75rem, 2.3vw, 2.15rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: var(--opt-display-weight, 400);
+      color: var(--cacao);
+    }
+
+    .ed-body {
+      margin: 0;
+      font-family: var(--opt-sans);
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--cacao-soft);
+    }
+
+    .ed-accent-test {
+      padding: 0.75rem 0.9rem;
+      background: var(--oat);
+      border-left: 3px solid var(--sage);
+      font-family: var(--opt-display);
+      font-size: 1.25rem;
+      line-height: 1.2;
+      color: var(--cacao);
+    }
+
+    .ed-btn-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.2rem;
+    }
+
+    .ed-btn {
+      font-family: var(--opt-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.65rem 1.05rem;
+      background: var(--terracotta);
+      color: #FFFBF4;
+      border-radius: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .ed-link {
+      font-family: var(--opt-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cacao);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Bloco Técnico / Alergênicos / Pesos (Monospace) */
+    .tech-specimen {
+      padding: 1.25rem 1.5rem 1.45rem;
+      background: var(--oat);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .tech-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-family: var(--opt-mono);
+      font-size: 0.74rem;
+      color: var(--cacao);
+      border-bottom: 1px dashed rgba(43, 33, 27, 0.2);
+      padding-bottom: 0.45rem;
+    }
+
+    .tech-allergen {
+      font-family: var(--opt-mono);
+      font-size: 0.7rem;
+      line-height: 1.5;
+      color: var(--cacao-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .glyph-strip {
+      margin-top: 0.35rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .glyph-strip span {
+      font-family: var(--opt-display);
+      font-size: 1.05rem;
+      color: var(--cacao);
+      letter-spacing: 0.02em;
+    }
+
+    .glyph-strip small {
+      font-family: "DM Mono", monospace;
+      font-size: 0.66rem;
+      color: var(--cacao-soft);
+    }
+
+    /* Definições das 3 Opções Reais */
+    .opt-1 {
+      --opt-display: "Young Serif", Georgia, serif;
+      --opt-display-weight: 400;
+      --opt-sans: "DM Sans", sans-serif;
+      --opt-mono: "DM Mono", monospace;
+    }
+
+    .opt-2 {
+      --opt-display: "Gloock", Georgia, serif;
+      --opt-display-weight: 400;
+      --opt-sans: "Overused Grotesk", "DM Sans", sans-serif;
+      --opt-mono: "DM Mono", monospace;
+    }
+
+    .opt-3 {
+      --opt-display: "Basteleur", Georgia, serif;
+      --opt-display-weight: 700;
+      --opt-sans: "Overused Grotesk", "DM Sans", sans-serif;
+      --opt-mono: "New Heterodox Mono", monospace;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="studio-top">
+    <div>
+      <span class="studio-kicker">Matheus Pimentel • Direção Visual • Aura Granola (Caminho 3)</span>
+      <h1>Comparativo Visual Real — 3 Combinações Tipográficas</h1>
+      <p>Todas as fontes abaixo estão carregadas com seus arquivos reais (Google Fonts + arquivos locais do catálogo <strong>UNCUT.wtf</strong>), aplicadas na cinta do Caminho 3 (sem horários), em manchete editorial e na ficha técnica com acentuação em português.</p>
+    </div>
+
+    <div class="live-tester">
+      <label for="phrase-input">Teste qualquer frase ao vivo nas 3 opções:</label>
+      <input id="phrase-input" type="text" value="Crocância de forno lento, sem letras miúdas.">
+    </div>
+  </header>
+
+  <main class="boards-grid">
+    <!-- OPÇÃO 1: YOUNG SERIF + DM SANS + DM MONO -->
+    <article class="board opt-1">
+      <header class="board-meta">
+        <div>
+          <strong>Opção 01 • Young Serif + DM Sans + DM Mono</strong>
+          <small>Tátil, calorosa e encorpada (peso de gravura)</small>
+        </div>
+        <span class="board-tag">Recomendada</span>
+      </header>
+
+      <div class="sleeve-specimen is-terracotta">
+        <svg class="sleeve-emblem" viewBox="0 0 180 86" fill="none" aria-hidden="true">
+          <path d="M22 76 H158" stroke="#F7F1E5" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M56 76 A34 34 0 0 1 124 76 Z" fill="#F7F1E5"/>
+          <g stroke="#F7F1E5" stroke-width="2.4" stroke-linecap="round">
+            <line x1="90" y1="8" x2="90" y2="30"/>
+            <line x1="66" y1="15" x2="76" y2="33"/>
+            <line x1="114" y1="15" x2="104" y2="33"/>
+            <line x1="44" y1="30" x2="60" y2="43"/>
+            <line x1="136" y1="30" x2="120" y2="43"/>
+            <line x1="30" y1="52" x2="49" y2="57"/>
+            <line x1="150" y1="52" x2="131" y2="57"/>
+          </g>
+        </svg>
+        <p class="sleeve-wordmark">aura</p>
+        <span class="sleeve-subbrand">Granola</span>
+        <div class="sleeve-flavor">
+          <strong>Mel &amp; Castanha-do-Pará</strong>
+          <span>250g • Pequenos lotes</span>
+        </div>
+      </div>
+
+      <div class="editorial-specimen">
+        <span class="ed-kicker">Despensa Solar • Forno Baixo</span>
+        <h2 class="ed-headline js-live-headline">Crocância de forno lento, sem letras miúdas.</h2>
+        <p class="ed-body">
+          Assada devagar para preservar castanhas-do-pará inteiras, tomate seco rubi, amendoim torrado e lascas de coco. Tudo visível pela janela em arco antes mesmo de abrir o pacote.
+        </p>
+        <div class="ed-accent-test">
+          Salgada • Tomate Seco &amp; Amendoim — Á, Ã, Ç, É, Ê, Ó
+        </div>
+        <div class="ed-btn-row">
+          <span class="ed-btn">Pedir no WhatsApp</span>
+          <span class="ed-link">Ver lâmina para empórios →</span>
+        </div>
+      </div>
+
+      <div class="tech-specimen">
+        <div class="tech-row">
+          <span>HEX #9C4A2D • TERRACOTA CACAU</span>
+          <span>250g</span>
+        </div>
+        <div class="tech-allergen">
+          ALÉRGICOS: CONTÉM AVEIA E AMENDOIM. PODE CONTER CASTANHA-DO-PARÁ E OUTRAS CASTANHAS. CONTÉM GLÚTEN.
+        </div>
+        <div class="glyph-strip">
+          <span>Aa Bb Cc Çç Ee Éé Gg Qq Rr 0123456789</span>
+          <small>Display: Young Serif (UNCUT.wtf) • Corpo: DM Sans • Mono: DM Mono</small>
+        </div>
+      </div>
+    </article>
+
+    <!-- OPÇÃO 2: GLOOCK + OVERUSED GROTESK + DM MONO -->
+    <article class="board opt-2">
+      <header class="board-meta">
+        <div>
+          <strong>Opção 02 • Gloock + Overused Grotesk + DM Mono</strong>
+          <small>Alto contraste editorial (empório boutique europeu)</small>
+        </div>
+        <span class="board-tag">Editorial</span>
+      </header>
+
+      <div class="sleeve-specimen is-sage">
+        <svg class="sleeve-emblem" viewBox="0 0 180 86" fill="none" aria-hidden="true">
+          <path d="M22 76 H158" stroke="#F7F1E5" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M56 76 A34 34 0 0 1 124 76 Z" fill="#F7F1E5"/>
+          <g stroke="#F7F1E5" stroke-width="2.4" stroke-linecap="round">
+            <line x1="90" y1="8" x2="90" y2="30"/>
+            <line x1="66" y1="15" x2="76" y2="33"/>
+            <line x1="114" y1="15" x2="104" y2="33"/>
+            <line x1="44" y1="30" x2="60" y2="43"/>
+            <line x1="136" y1="30" x2="120" y2="43"/>
+            <line x1="30" y1="52" x2="49" y2="57"/>
+            <line x1="150" y1="52" x2="131" y2="57"/>
+          </g>
+        </svg>
+        <p class="sleeve-wordmark">aura</p>
+        <span class="sleeve-subbrand">Granola</span>
+        <div class="sleeve-flavor">
+          <strong>Tomate Seco &amp; Amendoim</strong>
+          <span>250g • Salgada • 100% vegetal</span>
+        </div>
+      </div>
+
+      <div class="editorial-specimen">
+        <span class="ed-kicker">Despensa Solar • Forno Baixo</span>
+        <h2 class="ed-headline js-live-headline">Crocância de forno lento, sem letras miúdas.</h2>
+        <p class="ed-body">
+          Assada devagar para preservar castanhas-do-pará inteiras, tomate seco rubi, amendoim torrado e lascas de coco. Tudo visível pela janela em arco antes mesmo de abrir o pacote.
+        </p>
+        <div class="ed-accent-test">
+          Salgada • Tomate Seco &amp; Amendoim — Á, Ã, Ç, É, Ê, Ó
+        </div>
+        <div class="ed-btn-row">
+          <span class="ed-btn">Pedir no WhatsApp</span>
+          <span class="ed-link">Ver lâmina para empórios →</span>
+        </div>
+      </div>
+
+      <div class="tech-specimen">
+        <div class="tech-row">
+          <span>HEX #3F5E45 • VERDE FOLHA SECA</span>
+          <span>250g</span>
+        </div>
+        <div class="tech-allergen">
+          ALÉRGICOS: CONTÉM AVEIA E AMENDOIM. PODE CONTER CASTANHA-DO-PARÁ E OUTRAS CASTANHAS. CONTÉM GLÚTEN.
+        </div>
+        <div class="glyph-strip">
+          <span>Aa Bb Cc Çç Ee Éé Gg Qq Rr 0123456789</span>
+          <small>Display: Gloock (UNCUT.wtf) • Corpo: Overused Grotesk • Mono: DM Mono</small>
+        </div>
+      </div>
+    </article>
+
+    <!-- OPÇÃO 3: BASTELEUR + OVERUSED GROTESK + NEW HETERODOX MONO -->
+    <article class="board opt-3">
+      <header class="board-meta">
+        <div>
+          <strong>Opção 03 • Basteleur + Overused Grotesk + New Heterodox Mono</strong>
+          <small>Padaria autoral escultórica + etiqueta serifada</small>
+        </div>
+        <span class="board-tag">Autoral</span>
+      </header>
+
+      <div class="sleeve-specimen is-cacao">
+        <svg class="sleeve-emblem" viewBox="0 0 180 86" fill="none" aria-hidden="true">
+          <path d="M22 76 H158" stroke="#F7F1E5" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M56 76 A34 34 0 0 1 124 76 Z" fill="#F7F1E5"/>
+          <g stroke="#F7F1E5" stroke-width="2.4" stroke-linecap="round">
+            <line x1="90" y1="8" x2="90" y2="30"/>
+            <line x1="66" y1="15" x2="76" y2="33"/>
+            <line x1="114" y1="15" x2="104" y2="33"/>
+            <line x1="44" y1="30" x2="60" y2="43"/>
+            <line x1="136" y1="30" x2="120" y2="43"/>
+            <line x1="30" y1="52" x2="49" y2="57"/>
+            <line x1="150" y1="52" x2="131" y2="57"/>
+          </g>
+        </svg>
+        <p class="sleeve-wordmark">aura</p>
+        <span class="sleeve-subbrand">Granola</span>
+        <div class="sleeve-flavor">
+          <strong>Cacau 70% &amp; Coco Crocante</strong>
+          <span>250g • 100% vegetal</span>
+        </div>
+      </div>
+
+      <div class="editorial-specimen">
+        <span class="ed-kicker">Despensa Solar • Forno Baixo</span>
+        <h2 class="ed-headline js-live-headline">Crocância de forno lento, sem letras miúdas.</h2>
+        <p class="ed-body">
+          Assada devagar para preservar castanhas-do-pará inteiras, tomate seco rubi, amendoim torrado e lascas de coco. Tudo visível pela janela em arco antes mesmo de abrir o pacote.
+        </p>
+        <div class="ed-accent-test">
+          Salgada • Tomate Seco &amp; Amendoim — Á, Ã, Ç, É, Ê, Ó
+        </div>
+        <div class="ed-btn-row">
+          <span class="ed-btn">Pedir no WhatsApp</span>
+          <span class="ed-link">Ver lâmina para empórios →</span>
+        </div>
+      </div>
+
+      <div class="tech-specimen">
+        <div class="tech-row">
+          <span>HEX #2B211B • CAFÉ TORRADO</span>
+          <span>250g</span>
+        </div>
+        <div class="tech-allergen">
+          ALÉRGICOS: CONTÉM AVEIA E AMENDOIM. PODE CONTER CASTANHA-DO-PARÁ E OUTRAS CASTANHAS. CONTÉM GLÚTEN.
+        </div>
+        <div class="glyph-strip">
+          <span>Aa Bb Cc Çç Ee Éé Gg Qq Rr 0123456789</span>
+          <small>Display: Basteleur (UNCUT.wtf) • Corpo: Overused Grotesk • Mono: New Heterodox Mono</small>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const input = document.getElementById('phrase-input');
+    const targets = document.querySelectorAll('.js-live-headline');
+    input.addEventListener('input', () => {
+      const val = input.value.trim() || 'Crocância de forno lento, sem letras miúdas.';
+      targets.forEach((el) => { el.textContent = val; });
+    });
+  </script>
+</body>
+
+</html>

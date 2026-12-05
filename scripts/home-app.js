@@ -338,6 +338,7 @@
      ------------------------------------------------------------------------ */
   let activeApprovalBrand = 'aura';
   const activePostIndexByBrand = { aura: 2, brisa: 1, brasa: 1 };
+  let activeSlideIndex = 0;
   const postStatuses = {};
 
   Object.entries(data.approvalBrands).forEach(([brandKey, brand]) => {
@@ -353,6 +354,10 @@
   const detailTitleEl = document.getElementById('approval-detail-title');
   const detailSafeEl = document.getElementById('approval-safe-badge');
   const detailImgEl = document.getElementById('approval-detail-img');
+  const detailCarouselBarEl = document.getElementById('approval-carousel-bar');
+  const detailSlidePrevBtn = document.getElementById('approval-slide-prev');
+  const detailSlideNextBtn = document.getElementById('approval-slide-next');
+  const detailSlideCounterEl = document.getElementById('approval-slide-counter');
   const detailAssistantLabelEl = document.getElementById('approval-assistant-label');
   const detailCaptionEl = document.getElementById('approval-detail-caption');
   const detailRationaleEl = document.getElementById('approval-detail-rationale');
@@ -393,11 +398,13 @@
 
     feedGridEl.innerHTML = brand.posts.map((post, idx) => {
       const st = getStatusMeta(statuses[idx]);
+      const slideCount = Array.isArray(post.slides) ? post.slides.length : 1;
       return `
         <button type="button" class="feed-tile" data-feed-index="${idx}"
           aria-pressed="${String(idx === selectedIdx)}"
           aria-label="${escapeHtml(post.title)} — ${st.label}">
           <img src="${post.img}" alt="${escapeHtml(post.alt)}" loading="lazy">
+          ${slideCount > 1 ? `<span class="feed-tile-carousel">${slideCount} slides</span>` : ''}
           <span class="feed-tile-badge ${st.cls}">${st.label}</span>
         </button>
       `;
@@ -405,12 +412,21 @@
 
     const post = brand.posts[selectedIdx];
     const currentStatus = statuses[selectedIdx];
+    const slides = Array.isArray(post.slides) && post.slides.length ? post.slides : [post.img];
+    if (activeSlideIndex >= slides.length) activeSlideIndex = 0;
+
     if (detailMetaEl) detailMetaEl.textContent = `${post.schedule} • ${getStatusMeta(currentStatus).label}`;
     if (detailTitleEl) detailTitleEl.textContent = post.title;
     if (detailSafeEl) detailSafeEl.textContent = post.safeBadge;
     if (detailImgEl) {
-      detailImgEl.src = post.img;
-      detailImgEl.alt = post.alt;
+      detailImgEl.src = slides[activeSlideIndex];
+      detailImgEl.alt = slides.length > 1 ? `${post.alt} — Slide ${activeSlideIndex + 1} de ${slides.length}` : post.alt;
+    }
+    if (detailCarouselBarEl) {
+      detailCarouselBarEl.hidden = slides.length <= 1;
+      if (detailSlideCounterEl && slides.length > 1) {
+        detailSlideCounterEl.textContent = `Slide ${activeSlideIndex + 1} / ${slides.length}`;
+      }
     }
     if (detailAssistantLabelEl) detailAssistantLabelEl.textContent = `Legenda pronta • ${brand.assistantName}`;
     if (detailCaptionEl) detailCaptionEl.textContent = `"${post.caption}"`;
@@ -463,6 +479,7 @@
   approvalBrandBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeApprovalBrand = btn.dataset.approvalBrand;
+      activeSlideIndex = 0;
       if (approvalActionStatusEl) approvalActionStatusEl.textContent = '';
       renderApprovalHub();
       renderPhraseTester();
@@ -473,7 +490,26 @@
     const tile = e.target.closest('[data-feed-index]');
     if (!tile) return;
     activePostIndexByBrand[activeApprovalBrand] = Number(tile.dataset.feedIndex);
+    activeSlideIndex = 0;
     if (approvalActionStatusEl) approvalActionStatusEl.textContent = '';
+    renderApprovalHub();
+  });
+
+  detailSlidePrevBtn?.addEventListener('click', () => {
+    const brand = data.approvalBrands[activeApprovalBrand];
+    const post = brand?.posts[activePostIndexByBrand[activeApprovalBrand] || 0];
+    const slides = Array.isArray(post?.slides) && post.slides.length ? post.slides : [];
+    if (slides.length <= 1) return;
+    activeSlideIndex = (activeSlideIndex - 1 + slides.length) % slides.length;
+    renderApprovalHub();
+  });
+
+  detailSlideNextBtn?.addEventListener('click', () => {
+    const brand = data.approvalBrands[activeApprovalBrand];
+    const post = brand?.posts[activePostIndexByBrand[activeApprovalBrand] || 0];
+    const slides = Array.isArray(post?.slides) && post.slides.length ? post.slides : [];
+    if (slides.length <= 1) return;
+    activeSlideIndex = (activeSlideIndex + 1) % slides.length;
     renderApprovalHub();
   });
 
@@ -636,6 +672,13 @@
   leadActionBtn?.addEventListener('click', async () => {
     const msg = buildBriefingMessage();
     await copyText(msg);
+    if (!leadActionBtn.dataset.origLabel) {
+      leadActionBtn.dataset.origLabel = leadActionBtn.textContent;
+    }
+    leadActionBtn.textContent = 'Copiado ✓';
+    setTimeout(() => {
+      leadActionBtn.textContent = leadActionBtn.dataset.origLabel;
+    }, 1800);
     if (leadStatus) {
       leadStatus.textContent = 'Resumo copiado! Abrindo conversa direta no WhatsApp...';
     }

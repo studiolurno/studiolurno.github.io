@@ -1545,6 +1545,7 @@
 }
 
 .approval-detail-media {
+  position: relative;
   border: 1px solid rgba(248, 246, 248, 0.16);
   background-color: #0E0814;
   overflow: hidden;
@@ -1555,6 +1556,64 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+}
+
+.approval-carousel-bar {
+  position: absolute;
+  inset-inline: 0.5rem;
+  inset-block-end: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.3rem 0.45rem;
+  background: rgba(14, 8, 20, 0.86);
+  border: 1px solid rgba(248, 246, 248, 0.22);
+  backdrop-filter: blur(8px);
+}
+
+.approval-carousel-bar[hidden] {
+  display: none;
+}
+
+.approval-slide-btn {
+  appearance: none;
+  border: 1px solid rgba(248, 246, 248, 0.28);
+  background: rgba(248, 246, 248, 0.08);
+  color: #F8F6F8;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.approval-slide-btn:hover {
+  background: var(--marsala, #8E2C47);
+  border-color: transparent;
+}
+
+.approval-slide-counter {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #F8F6F8;
+}
+
+.feed-tile-carousel {
+  position: absolute;
+  inset-block-start: 0.35rem;
+  inset-inline-start: 0.35rem;
+  padding: 0.14rem 0.38rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+  color: #F8F6F8;
+  background: rgba(14, 8, 20, 0.82);
+  border: 1px solid rgba(248, 246, 248, 0.24);
+  pointer-events: none;
 }
 
 .approval-caption-stack {

@@ -581,14 +581,12 @@
 
   padCopyBtn?.addEventListener('click', async () => {
     const txt = approvalPosts[activePostIdx].caption;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(txt);
-      }
-    } catch {
-      // Fallback silencioso
+    if (window.LurnoPortal?.copyText) {
+      await window.LurnoPortal.copyText(txt);
+    } else if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(txt).catch(() => {});
     }
-    window.LurnoPortal?.showToast('Legenda copiada para a área de transferência');
+    window.LurnoPortal?.flashCopied(padCopyBtn);
   });
 
   renderApproval();

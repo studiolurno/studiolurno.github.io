@@ -61,7 +61,7 @@
             label: 'Identidade Visual do Zero',
             stageTitle: 'Origem • Identidade Visual do Zero',
             deliverables: 'Logotipo principal e variações para diferentes usos, paleta de cores, tipografia própria e direção visual pensada para destacar a sua marca (faixa de valor conforme a complexidade).',
-            scopeItem: 'Identidade completa com família de logotipos, paleta, fontes e direção de fotografia'
+            scopeItem: 'Identidade completa com família de logotipos, paleta, fontes e direção visual'
           },
           rebranding: {
             label: 'Rebranding Estratégico',
@@ -177,6 +177,12 @@
             title: 'Post 03 • Carrossel Transparência (4 slides)',
             schedule: 'Sex • 09h00',
             img: './aura-granola/canva-previews/v2/feed_03.png',
+            slides: [
+              './aura-granola/canva-previews/v2/feed_03.png',
+              './aura-granola/canva-previews/v2/feed_03_s2.png',
+              './aura-granola/canva-previews/v2/feed_03_s3.png',
+              './aura-granola/canva-previews/v2/feed_03_s4.png'
+            ],
             alt: 'Capa do carrossel de transparência e alergênicos Aura Granola',
             status: 'pending',
             safeBadge: 'Carrossel • Slide 2 Autônomo',
@@ -221,6 +227,12 @@
             title: 'Post 07 • Carrossel B2B Empórios (4 slides)',
             schedule: 'Seg • 14h00',
             img: './aura-granola/canva-previews/v2/feed_07.png',
+            slides: [
+              './aura-granola/canva-previews/v2/feed_07.png',
+              './aura-granola/canva-previews/v2/feed_07_s2.png',
+              './aura-granola/canva-previews/v2/feed_07_s3.png',
+              './aura-granola/canva-previews/v2/feed_07_s4.png'
+            ],
             alt: 'Capa do carrossel comercial B2B Aura Granola para empórios e cafeterias',
             status: 'approved',
             safeBadge: 'Pronto para Venda B2B',
@@ -289,6 +301,12 @@
             title: 'Post 03 • Carrossel Cadeia Fria (4 lâminas)',
             schedule: 'Sex • 11h30',
             img: './brisa-viva-kombucha/canva-previews/v3/feed_03.png',
+            slides: [
+              './brisa-viva-kombucha/canva-previews/v3/feed_03.png',
+              './brisa-viva-kombucha/canva-previews/v3/feed_03_s2.png',
+              './brisa-viva-kombucha/canva-previews/v3/feed_03_s3.png',
+              './brisa-viva-kombucha/canva-previews/v3/feed_03_s4.png'
+            ],
             alt: 'Capa do carrossel Guia de Cadeia Fria Brisa Viva Kombucha',
             status: 'pending',
             safeBadge: 'Carrossel • Slide 2 Autônomo',
@@ -333,6 +351,12 @@
             title: 'Post 07 • Carrossel B2B Empórios (4 lâminas)',
             schedule: 'Seg • 14h00',
             img: './brisa-viva-kombucha/canva-previews/v3/feed_07.png',
+            slides: [
+              './brisa-viva-kombucha/canva-previews/v3/feed_07.png',
+              './brisa-viva-kombucha/canva-previews/v3/feed_07_s2.png',
+              './brisa-viva-kombucha/canva-previews/v3/feed_07_s3.png',
+              './brisa-viva-kombucha/canva-previews/v3/feed_07_s4.png'
+            ],
             alt: 'Post 7 Carrossel comercial B2B com lineup de 4 garrafas Brisa Viva',
             status: 'approved',
             safeBadge: 'Pronto para Venda B2B',
@@ -370,9 +394,9 @@
         cycle: 'Curadoria Contínua • 9 posts 4:5 do mês',
         assistantName: 'Assistente Brasa',
         riskExample: '"Nosso Duplo Smash <span class="risk-mark">fit</span> é 100% <span class="risk-mark">sem glúten</span> com <span class="risk-mark">cheddar inglês</span> e maionese de ovo cru."',
-        riskReason: 'A cozinha e a parrilla são compartilhadas e não garantem ausência de glúten; a legislação também pede ovo pasteurizado (RDC 216) e queijo cheddar maturado de verdade.',
+        riskReason: 'A cozinha e a parrilla são compartilhadas e não garantem ausência de glúten; a legislação também pede ovo pasteurizado e queijo cheddar maturado de verdade.',
         safeExample: '"Costela e acém de 180g (in natura) selados na parrilla a 320 °C em lenha de macieira, com cheddar maturado fatiado e entrega térmica sem taxa."',
-        safeNote: 'Valoriza a técnica de fogo, o peso in natura declarado, as madeiras frutíferas e os avisos da RDC 727.',
+        safeNote: 'Valoriza a técnica de fogo, o peso in natura declarado, as madeiras frutíferas e os avisos de alergênicos.',
         posts: [
           {
             id: 'brasa-1',
@@ -401,6 +425,12 @@
             title: 'Post 03 • Carrossel Guia da Parrilla',
             schedule: 'Qui • 18h00',
             img: './brasa-nobre-burger/canva-previews/v2/feed_03.png',
+            slides: [
+              './brasa-nobre-burger/canva-previews/v2/feed_03.png',
+              './brasa-nobre-burger/canva-previews/v2/feed_03_s2.png',
+              './brasa-nobre-burger/canva-previews/v2/feed_03_s3.png',
+              './brasa-nobre-burger/canva-previews/v2/feed_03_s4.png'
+            ],
             alt: 'Capa de carrossel 4 segundos que definem a crosta Maillard',
             status: 'approved',
             safeBadge: 'Carrossel 4 Slides',
@@ -434,9 +464,9 @@
             title: 'Post 06 • Cardápio & Alergênicos',
             schedule: 'Dom • 18h00',
             img: './brasa-nobre-burger/canva-previews/v2/feed_06.png',
-            alt: 'Tabela editorial com os 5 cortes oficiais e aviso RDC 727',
+            alt: 'Tabela editorial com os 5 cortes oficiais e aviso de alergênicos',
             status: 'approved',
-            safeBadge: 'RDC 727 Transparente',
+            safeBadge: 'Alergênicos Claros',
             caption: 'Cinco cortes no cardápio, com o peso in natura declarado e avisos claros de glúten, lactose, ovo pasteurizado, mostarda e traços de soja.',
             rationale: 'Passa segurança para quem tem alergias sem inventar preços nem promessas médicas.'
           },
@@ -445,6 +475,12 @@
             title: 'Post 07 • Defumado 8h em Nogueira',
             schedule: 'Qua • 18h30',
             img: './brasa-nobre-burger/canva-previews/v2/feed_07.png',
+            slides: [
+              './brasa-nobre-burger/canva-previews/v2/feed_07.png',
+              './brasa-nobre-burger/canva-previews/v2/feed_07_s2.png',
+              './brasa-nobre-burger/canva-previews/v2/feed_07_s3.png',
+              './brasa-nobre-burger/canva-previews/v2/feed_07_s4.png'
+            ],
             alt: 'Carrossel 8 horas em lenha de nogueira do Defumado da Casa',
             status: 'approved',
             safeBadge: 'Pit Smoker 8h • 220g',

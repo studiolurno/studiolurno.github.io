@@ -135,13 +135,29 @@ window.LurnoPortal = (() => {
     }
   }
 
+  function flashCopied(triggerEl, label = 'Copiado ✓') {
+    if (!triggerEl) return;
+    const pill = triggerEl.querySelector('.swatch-copy-pill');
+    const target = pill || triggerEl;
+    if (!target.dataset.origCopyLabel) {
+      target.dataset.origCopyLabel = target.textContent;
+    }
+    target.textContent = label;
+    triggerEl.classList.add('is-copied');
+    clearTimeout(triggerEl._copyTimer);
+    triggerEl._copyTimer = setTimeout(() => {
+      target.textContent = target.dataset.origCopyLabel;
+      triggerEl.classList.remove('is-copied');
+    }, 1800);
+  }
+
   function initCopyHandlers() {
     document.addEventListener('click', async (e) => {
       const literalBtn = e.target.closest('[data-copy-value]');
       if (literalBtn) {
         const val = literalBtn.dataset.copyValue;
         await copyText(val);
-        showToast(`Copiado: ${val}`);
+        flashCopied(literalBtn);
         return;
       }
 
@@ -151,7 +167,7 @@ window.LurnoPortal = (() => {
         if (!el) return;
         const txt = (el.value !== undefined ? el.value : el.innerText).trim();
         await copyText(txt);
-        showToast('Conteúdo copiado para a área de transferência');
+        flashCopied(targetBtn);
       }
     });
   }
@@ -346,6 +362,8 @@ window.LurnoPortal = (() => {
       initMotionToggle();
       if (options.guardian) initGuardian(options.guardian);
     },
-    showToast
+    showToast,
+    copyText,
+    flashCopied
   };
 })();

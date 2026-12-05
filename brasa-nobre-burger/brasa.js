@@ -178,13 +178,13 @@
     },
     {
       id: 'post-06',
-      title: 'Tabela Completa & Alergênicos (RDC 727)',
+      title: 'Tabela Completa & Alergênicos',
       schedule: 'Post 06/09 • Domingo 18h',
       img: './canva-previews/v2/feed_06.png',
-      alt: 'Resumo noturno dos 5 cortes com pesos in natura e informações de alergênicos RDC 727',
+      alt: 'Resumo noturno dos 5 cortes com pesos in natura e informações de alergênicos',
       status: 'Aprovado',
       isCarousel: false,
-      caption: 'Todos os cinco cortes têm o peso in natura declarado, a madeira usada no preparo e os avisos de alergênicos conforme a RDC 727.\n\nSe você tiver qualquer restrição alimentar severa, avise a equipe antes do pedido, porque nossa parrilla, chapa e fritadeira são compartilhadas.',
+      caption: 'Todos os cinco cortes têm o peso in natura declarado, a madeira usada no preparo e os avisos de alergênicos em leitura clara.\n\nSe você tiver qualquer restrição alimentar severa, avise a equipe antes do pedido, porque nossa parrilla, chapa e fritadeira são compartilhadas.',
       rationale: 'Peça de segurança alimentar sem preços inventados.'
     },
     {
@@ -432,7 +432,7 @@
                 <span class="status-badge ${approved ? 'is-approved' : 'is-review'}">${st}</span>
               </div>
               <h3>${p.title}</h3>
-              <p class="approval-caption-preview">${p.rationale}</p>
+              <p class="approval-caption-preview">${p.caption}</p>
               <div class="approval-actions-row">
                 <button type="button" class="approval-mini-btn" data-toggle-status="${p.id}">
                   ${approved ? 'Solicitar Ajuste' : 'Aprovar Peça ✓'}
@@ -462,12 +462,15 @@
       });
 
       grid.querySelectorAll('[data-copy-caption]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const post = APPROVAL_POSTS.find((item) => item.id === btn.dataset.copyCaption);
           if (!post) return;
-          navigator.clipboard?.writeText(post.caption).then(() => {
-            if (window.LurnoPortal) window.LurnoPortal.showToast('Legenda segura copiada!');
-          });
+          if (window.LurnoPortal?.copyText) {
+            await window.LurnoPortal.copyText(post.caption);
+          } else {
+            await navigator.clipboard?.writeText(post.caption).catch(() => {});
+          }
+          window.LurnoPortal?.flashCopied(btn);
         });
       });
     }
@@ -546,17 +549,17 @@ TOM E REGRAS:
         guardian: {
           redTerms: [
             { pattern: /\b(100%\s*sem\s*gl[úu]ten|livre\s*de\s*alerg[êe]nicos|seguro\s*para\s*cel[íi]acos)\b/gi, label: 'alegação insegura em cozinha compartilhada' },
-            { pattern: /\b(ovo\s*cru|gema\s*crua|in\s*natura\s*na\s*maionese)\b/gi, label: 'ovo cru proibido pela Anvisa RDC 216' },
+            { pattern: /\b(ovo\s*cru|gema\s*crua|in\s*natura\s*na\s*maionese)\b/gi, label: 'ovo cru não permitido sem pasteurização' },
             { pattern: /\b(fit|emagrecedor|zero\s*calorias|low\s*carb\s*garantido)\b/gi, label: 'apelo nutricional/funcional enganoso' },
             { pattern: /\b(sem\s*a[çc][úu]car)\b/gi, label: 'conflita com cebola caramelizada, mel ou barbecue de rapadura' }
           ],
           yellowTerms: [
-            { pattern: /\b(maionese\s*(caseira|da\s*casa)|molho\s*caseiro)\b/gi, label: 'exige confirmar base com ovo pasteurizado (RDC 216)' },
+            { pattern: /\b(maionese\s*(caseira|da\s*casa)|molho\s*caseiro)\b/gi, label: 'exige confirmar base com ovo pasteurizado' },
             { pattern: /\b(cheddar\s*ingl[êe]s|cobertura\s*saborizada)\b/gi, label: 'exige usar cheddar maturado fatiado real' },
-            { pattern: /\b(melhor\s*da\s*cidade|o\s*maior|imperd[íi]vel|explos[ãa]o\s*de\s*sabores)\b/gi, label: 'superlativo ou clichê publicitário (CONAR)' }
+            { pattern: /\b(melhor\s*da\s*cidade|o\s*maior|imperd[íi]vel|explos[ãa]o\s*de\s*sabores)\b/gi, label: 'superlativo ou clichê publicitário' }
           ],
           redGuidance: 'Bloquear publicação antes do preparo/postagem. Em cozinha com parrilla e chapa compartilhadas, nunca prometa ausência de glúten/alergênicos nem use termos funcionais ou "sem açúcar" em blends com caramelização, mel ou rapadura.',
-          yellowGuidance: 'Atenção operacional antes de publicar: especifique explicitamente base pasteurizada (RDC 216), queijo real (cheddar maturado, gorgonzola legítimo ou gouda) e corte clichês genéricos.',
+          yellowGuidance: 'Atenção operacional antes de publicar: especifique explicitamente base pasteurizada, queijo real (cheddar maturado, gorgonzola legítimo ou gouda) e corte clichês genéricos.',
           greenGuidance: 'Texto maduro e aderente às fichas oficiais da Brasa Nobre Burger, com peso real, madeira de cocção e avisos transparentes.',
           safeRewrite: 'Sugestão segura: "Costela & acém 180g selados na parrilla a 320 °C sob lenha de macieira, com cheddar maturado fatiado e maionese defumada à base de ovo pasteurizado. Contém glúten e lactose (trigo/leite)."',
           samples: {

@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Granola — Prévia Atualizada de Campanha &amp; Identidade (Revisão Fê)</title>
+
+  <!-- Tipografia Oficial Aprovada (Opção 01): Young Serif + DM Sans + DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Young+Serif&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --oat: #F7F1E5;
+      --paper: #FFFBF4;
+      --kraft: #C8A67D;
+      --kraft-dark: #AE885C;
+      --terracotta: #9C4A2D;
+      --sage: #3F5E45;
+      --cacao: #2B211B;
+      --cacao-soft: #5A4A40;
+      --border: #E2D6C1;
+      --font-display: "Young Serif", Georgia, serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+      --font-mono: "DM Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #17120F;
+      color: var(--oat);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      padding: 2.5rem clamp(1rem, 3vw, 3rem) 5rem;
+      overflow-x: clip;
+    }
+
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3.75rem;
+    }
+
+    .wrap > section,
+    .wrap > header {
+      min-width: 0;
+    }
+
+    .studio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(247, 241, 229, 0.16);
+      padding-bottom: 1.6rem;
+    }
+
+    .kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #E2B370;
+      margin-bottom: 0.4rem;
+    }
+
+    .studio-head h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+      font-weight: 400;
+      line-height: 1.08;
+    }
+
+    .studio-head p {
+      margin: 0.55rem 0 0;
+      color: rgba(247, 241, 229, 0.76);
+      max-width: 68ch;
+      font-size: 0.94rem;
+      line-height: 1.58;
+    }
+
+    .approved-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(247, 241, 229, 0.08);
+      border: 1px solid rgba(247, 241, 229, 0.18);
+      color: var(--oat);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 400;
+    }
+
+    .section-head span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(247, 241, 229, 0.65);
+    }
+
+    /* ======================================================================
+       01 — FAMÍLIA VETORIAL UNIFICADA (100% FIEL À EMBALAGEM • INLINE SVG)
+       ====================================================================== */
+    .logo-quad {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 1020px) {
+      .logo-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .logo-quad { grid-template-columns: 1fr; }
+    }
+
+    .logo-card {
+      background: var(--paper);
+      color: var(--cacao);
+      border-radius: 10px;
+      padding: 1.7rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 240px;
+    }
+
+    .logo-card.is-sage { background: var(--sage); color: var(--oat); }
+    .logo-card.is-terracotta { background: var(--terracotta); color: var(--oat); }
+    .logo-card.is-cacao { background: var(--cacao); color: var(--oat); }
+
+    .logo-card svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: auto 0;
+    }
+
+    .logo-card small {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      text-align: center;
+    }
+
+    /* ======================================================================
+       02 — SOLUÇÕES VISUAIS DE ABERTURA DA EMBALAGEM (FAIXA + ZÍPER)
+       ====================================================================== */
+    .open-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    @media (max-width: 980px) {
+      .open-grid { grid-template-columns: 1fr; }
+    }
+
+    .open-card {
+      background: #231C17;
+      border: 1px solid rgba(247, 241, 229, 0.14);
+      border-radius: 10px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .open-card.is-rec {
+      border-color: rgba(226, 179, 112, 0.55);
+      background: #271E18;
+    }
+
+    .open-diagram {
+      background: var(--oat);
+      border-radius: 8px;
+      padding: 1.25rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 255px;
+    }
+
+    .pouch-mock {
+      width: 162px;
+      height: 222px;
+      background: linear-gradient(155deg, #CFAF88 0%, #BA966B 100%);
+      border-radius: 7px 7px 14px 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 28px rgba(43, 33, 27, 0.25);
+      border: 1px solid rgba(43, 33, 27, 0.18);
+    }
+
+    .pouch-tear {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      right: 0;
+      border-top: 1.5px dashed rgba(43, 33, 27, 0.55);
+      z-index: 6;
+    }
+
+    .pouch-tear::before,
+    .pouch-tear::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      width: 6px;
+      height: 6px;
+      background: var(--oat);
+      transform: rotate(45deg);
+    }
+
+    .pouch-tear::before { left: -3px; }
+    .pouch-tear::after { right: -3px; }
+
+    .pouch-zip {
+      position: absolute;
+      top: 30px;
+      left: 8px;
+      right: 8px;
+      height: 4px;
+      border-top: 1px solid rgba(43, 33, 27, 0.28);
+      border-bottom: 1px solid rgba(43, 33, 27, 0.28);
+      z-index: 5;
+    }
+
+    .pouch-band {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 8px 14px;
+      color: var(--oat);
+      z-index: 3;
+    }
+
+    .pouch-band.mode-direct { top: 0; background: var(--sage); }
+    .pouch-band.mode-tear { top: 0; background: var(--terracotta); }
+    .pouch-band.mode-below { top: 38px; background: var(--cacao); border-radius: 3px 3px 0 0; }
+
+    .pouch-band-top-cut {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      right: 0;
+      border-top: 2px dotted #FFFBF4;
+      z-index: 8;
+    }
+
+    .pouch-mini-emblem {
+      width: 56px;
+      height: auto;
+      color: var(--oat);
+      display: block;
+      margin: 22px auto 2px;
+    }
+
+    .pouch-band.mode-below .pouch-mini-emblem {
+      margin-top: 2px;
+    }
+
+    .pouch-mini-logo {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      line-height: 0.95;
+      margin-top: 0;
+    }
+
+    .pouch-mini-sub {
+      font-family: var(--font-sans);
+      font-size: 0.4rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .pouch-stage-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+
+    .pouch-callouts {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cacao-soft);
+    }
+
+    .pouch-callouts span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .pouch-callouts span::before {
+      content: "←";
+      color: var(--terracotta);
+    }
+
+    .pouch-mini-arch {
+      width: 78px;
+      height: 68px;
+      border-radius: 999px 999px 4px 4px;
+      background: radial-gradient(circle at 45% 40%, #C69049 0%, #7C5123 68%, #472A10 100%);
+      border: 2px solid rgba(247, 241, 229, 0.35);
+      margin-top: auto;
+    }
+
+    .open-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--oat);
+    }
+
+    .open-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.52;
+      color: rgba(247, 241, 229, 0.78);
+    }
+
+    .open-tag {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #E2B370;
+    }
+
+    /* ======================================================================
+       03 — AMOSTRA DO FEED 3×3 (3 PRIMEIROS POSTS 4:5)
+       ====================================================================== */
+    .feed-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 1040px) {
+      .feed-preview-grid { grid-template-columns: 1fr; max-width: 440px; }
+    }
+
+    .post-wrap { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .post-art {
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    .post-meta-caption {
+      font-size: 0.82rem;
+      color: rgba(247, 241, 229, 0.74);
+      line-height: 1.48;
+    }
+
+    .post-meta-caption strong {
+      color: #F3D2A2;
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .post-01 {
+      background: var(--oat);
+      color: var(--cacao);
+      padding: 1.5rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .p01-top-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .p01-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0.4rem 0;
+    }
+
+    .p01-split {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 4.2vw, 3.5rem);
+      line-height: 0.88;
+      letter-spacing: -0.025em;
+      color: var(--terracotta);
+      position: relative;
+      z-index: 3;
+    }
+
+    .p01-split.is-top { margin-bottom: -0.72rem; }
+    .p01-split.is-bottom { margin-top: -0.92rem; color: var(--cacao); }
+
+    .p01-arch {
+      width: 78%;
+      aspect-ratio: 1 / 0.92;
+      border-radius: 999px 999px 10px 10px;
+      overflow: hidden;
+      border: 4px solid var(--paper);
+      box-shadow: 0 16px 36px rgba(43, 33, 27, 0.18);
+      position: relative;
+      z-index: 2;
+    }
+
+    .p01-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .p01-foot {
+      font-size: 0.78rem;
+      color: var(--cacao-soft);
+      max-width: 28ch;
+      line-height: 1.4;
+    }
+
+    .post-02 {
+      background: var(--sage);
+      color: var(--oat);
+      padding: 1.5rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .p02-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .p02-header h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 2.4vw, 2.1rem);
+      line-height: 1.02;
+      font-weight: 400;
+      color: var(--oat);
+    }
+
+    .p02-sticker {
+      background: var(--oat);
+      color: var(--terracotta);
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+      border: 3px solid #FFFBF4;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transform: rotate(5deg);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .p02-photo-card {
+      background: var(--paper);
+      padding: 0.55rem 0.55rem 0.85rem;
+      border-radius: 6px;
+      transform: rotate(-1.6deg);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      margin: 0.65rem 0;
+    }
+
+    .p02-photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .p02-photo-bar {
+      margin-top: 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--cacao);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .p02-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      line-height: 1.42;
+      color: rgba(247, 241, 229, 0.92);
+    }
+
+    .p02-bottom strong {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F3D2A2;
+      white-space: nowrap;
+    }
+
+    .post-03 {
+      background: var(--paper);
+      color: var(--cacao);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .p03-head { text-align: center; }
+
+    .p03-head span {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .p03-head h3 {
+      margin: 0.25rem 0 0;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    .p03-silhouettes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      flex: 1;
+    }
+
+    .sil-tile {
+      border-radius: 6px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sil-tile.t1 { background: var(--terracotta); color: var(--oat); }
+    .sil-tile.t2 { background: var(--sage); color: var(--oat); }
+    .sil-tile.t3 { background: var(--cacao); color: var(--oat); }
+    .sil-tile.t4 { background: var(--kraft); color: var(--cacao); }
+
+    .sil-cutout-shape {
+      width: 68px;
+      height: 68px;
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      margin: auto 0;
+    }
+
+    .sil-cutout-shape.s-arch { border-radius: 999px 999px 6px 6px; }
+    .sil-cutout-shape.s-nut { border-radius: 62% 38% 58% 42% / 44% 56% 44% 56%; }
+    .sil-cutout-shape.s-leaf { border-radius: 4% 85% 8% 85%; }
+    .sil-cutout-shape.s-chip { border-radius: 42% 58% 68% 32% / 54% 40% 60% 46%; }
+
+    .sil-tile strong {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .p03-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cacao-soft);
+    }
+
+    /* ======================================================================
+       04 — STORY/REEL ACORDEÃO + LÂMINA B2B
+       ====================================================================== */
+    .campaign-split {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .campaign-split { grid-template-columns: 1fr; }
+    }
+
+    .reel-phone {
+      width: 100%;
+      max-width: 350px;
+      aspect-ratio: 9 / 16;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 6px solid #2A221D;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      display: flex;
+      background: var(--cacao);
+    }
+
+    .acc-col {
+      flex: 1;
+      transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      cursor: pointer;
+      border: 0;
+      padding: 1.2rem 0.65rem;
+      color: var(--oat);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .acc-col.c-mel { background: var(--terracotta); }
+    .acc-col.c-salgada { background: var(--sage); }
+    .acc-col.c-cacau { background: var(--cacao); }
+    .acc-col.is-open { flex: 4.2; padding: 1.5rem 1.2rem; }
+
+    .acc-vert-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      opacity: 0.88;
+      transition: all 0.45s ease;
+      margin: auto 0;
+    }
+
+    .acc-col.is-open .acc-vert-title {
+      writing-mode: horizontal-tb;
+      transform: rotate(0deg);
+      font-size: 1.6rem;
+      line-height: 1.06;
+      margin: 0.4rem 0 0;
+      opacity: 1;
+      white-space: normal;
+    }
+
+    .acc-tag {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .acc-detail {
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.35s ease 0.15s, max-height 0.45s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .acc-col.is-open .acc-detail { opacity: 1; max-height: 360px; margin-top: 0.75rem; }
+
+    .acc-photo-arch {
+      width: 165px;
+      height: 190px;
+      border-radius: 999px 999px 10px 10px;
+      overflow: hidden;
+      border: 3px solid rgba(247, 241, 229, 0.82);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .acc-photo-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .acc-photo-arch img.focus-mel { object-position: 18% 54%; transform: scale(1.75); }
+    .acc-photo-arch img.focus-cacau { object-position: 84% 54%; transform: scale(1.75); }
+
+    .acc-copy {
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: rgba(247, 241, 229, 0.92);
+      margin: 0;
+      max-width: 24ch;
+    }
+
+    .acc-hint {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 241, 229, 0.35);
+    }
+
+    /* Lâmina Comercial B2B */
+    .b2b-sheet {
+      background: var(--paper);
+      color: var(--cacao);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42);
+    }
+
+    .b2b-top {
+      background: var(--oat);
+      padding: 1.35rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .b2b-top-tag {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .b2b-body {
+      padding: 1.65rem 1.75rem;
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .b2b-body { grid-template-columns: 1fr; }
+    }
+
+    .b2b-photo {
+      width: 100%;
+      border-radius: 6px;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .b2b-copy h3 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 400;
+      line-height: 1.12;
+    }
+
+    .b2b-copy p {
+      margin: 0 0 1rem;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--cacao-soft);
+    }
+
+    .b2b-sku-list { display: grid; gap: 0.45rem; margin-bottom: 1rem; }
+
+    .b2b-sku-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.48rem 0.68rem;
+      background: var(--oat);
+      border-radius: 4px;
+      font-size: 0.78rem;
+    }
+
+    .sku-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 0.45rem;
+    }
+
+    .b2b-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+    }
+
+    .b2b-metrics div span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cacao-soft);
+    }
+
+    .b2b-metrics div strong { font-size: 0.84rem; color: var(--cacao); }
+
+    /* ======================================================================
+       05 — KIT FÍSICO DE PÓS-VENDA (FORMATO HORIZONTAL LIMPO + CORES E ELEMENTOS DA MARCA)
+       ====================================================================== */
+    .kit-grid {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 820px) {
+      .kit-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .sticker-box {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(200, 166, 125, 0.14) 0%, rgba(36, 28, 23, 0) 70%),
+        #241C17;
+      border: 1px solid rgba(247, 241, 229, 0.14);
+      border-radius: 10px;
+      padding: 1.65rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .sticker-ring {
+      width: 174px;
+      height: 174px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .sticker-box small {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(247, 241, 229, 0.78);
+      line-height: 1.45;
+    }
+
+    .thankyou-card {
+      background: var(--oat);
+      color: var(--cacao);
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38);
+      position: relative;
+    }
+
+    @media (max-width: 680px) {
+      .thankyou-card { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .ty-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Faixa cromática sutil dos 3 sabores no topo do cartão */
+    .ty-color-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      height: 6px;
+      width: 100%;
+    }
+
+    .ty-left-inner {
+      padding: 1.55rem 1.75rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.05rem;
+      flex: 1;
+    }
+
+    .ty-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(43, 33, 27, 0.12);
+    }
+
+    .ty-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    .ty-left h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 2vw, 1.62rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--cacao);
+    }
+
+    .ty-left p {
+      margin: 0.45rem 0 0;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--cacao-soft);
+      max-width: 50ch;
+    }
+
+    /* Pílulas coloridas dos 3 momentos de consumo (cor + textura sem pesar o layout) */
+    .ty-moments {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    @media (max-width: 520px) {
+      .ty-moments { grid-template-columns: 1fr; }
+    }
+
+    .ty-moment-chip {
+      border-radius: 6px;
+      padding: 0.6rem 0.68rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      border: 1px solid transparent;
+    }
+
+    .ty-moment-chip.m-mel {
+      background: rgba(156, 74, 45, 0.1);
+      border-color: rgba(156, 74, 45, 0.24);
+    }
+
+    .ty-moment-chip.m-salgada {
+      background: rgba(63, 94, 69, 0.11);
+      border-color: rgba(63, 94, 69, 0.26);
+    }
+
+    .ty-moment-chip.m-cacau {
+      background: rgba(43, 33, 27, 0.08);
+      border-color: rgba(43, 33, 27, 0.2);
+    }
+
+    .ty-moment-chip span {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--cacao);
+      font-weight: 500;
+    }
+
+    .ty-moment-chip span i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .ty-moment-chip strong {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--cacao);
+      line-height: 1.3;
+    }
+
+    .ty-care-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--sage);
+      padding-top: 0.65rem;
+      border-top: 1px dashed rgba(43, 33, 27, 0.18);
+    }
+
+    .ty-right {
+      background: var(--terracotta);
+      color: var(--oat);
+      padding: 1.55rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .qr-arch-card {
+      background: var(--paper);
+      border-radius: 999px 999px 10px 10px;
+      padding: 1rem 0.95rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 12px 26px rgba(43, 33, 27, 0.24);
+    }
+
+    .qr-svg {
+      width: 92px;
+      height: 92px;
+      display: block;
+    }
+
+    .ty-right-title {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--oat);
+      line-height: 1.4;
+    }
+
+    .ty-coupon-pill {
+      background: var(--sage);
+      color: var(--oat);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 241, 229, 0.28);
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1.65rem 0.9rem 3.5rem; }
+      .wrap { gap: 2.5rem; }
+      .studio-head h1 { font-size: 1.65rem; }
+      .section-head h2 { font-size: 1.25rem; }
+      .feed-preview-grid { max-width: 100%; }
+      .post-01, .post-02, .post-03 { padding: 1.15rem 1rem; }
+      .p01-split { font-size: 2.45rem; }
+      .p02-header { gap: 0.5rem; }
+      .p02-header h3 { font-size: 1.45rem; }
+      .p02-sticker { font-size: 0.52rem; padding: 0.35rem 0.5rem; }
+      .p02-bottom { font-size: 0.72rem; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+      .p03-head h3 { font-size: 1.35rem; }
+      .sil-tile { padding: 0.55rem 0.4rem; }
+      .sil-cutout-shape { width: 52px; height: 52px; }
+      .sil-tile strong { font-size: 0.52rem; letter-spacing: 0.06em; }
+      .campaign-split { grid-template-columns: minmax(0, 1fr); }
+      .reel-phone { max-width: 100%; }
+      .b2b-top { padding: 1rem 1.1rem; }
+      .b2b-top-tag { text-align: left; font-size: 0.62rem; }
+      .b2b-body { padding: 1.1rem; }
+      .b2b-sku-item { flex-wrap: wrap; font-size: 0.74rem; }
+      .b2b-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .b2b-metrics div strong { font-size: 0.76rem; }
+      .ty-left-inner { padding: 1.2rem; }
+      .pouch-stage-wrap { flex-direction: column; align-items: center; }
+      .pouch-callouts { flex-direction: row; padding-top: 0; gap: 0.75rem; }
+      .pouch-callouts span::before { content: "↑"; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- SÍMBOLO VETORIAL REUTILIZÁVEL (TRAÇADO 1:1 FIEL À EMBALAGEM ANEXADA • ZERO ELEMENTOS EXTRAS) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="aura-emblem-exact" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="33" y1="102.0" x2="187" y2="102.0"/>
+        <path d="M 82.0 102.0 A 28.0 28.0 0 0 1 138.0 102.0"/>
+        <line x1="83.86" y1="91.97" x2="37.18" y2="74.05"/>
+        <line x1="98.61" y1="76.42" x2="79.29" y2="33.03"/>
+        <line x1="121.39" y1="76.42" x2="140.71" y2="33.03"/>
+        <line x1="136.14" y1="91.97" x2="182.82" y2="74.05"/>
+        <g transform="rotate(0 110.0 102.0) translate(110.0 74.0)">
+          <line x1="0" y1="0" x2="0" y2="-9.0"/>
+          <path d="M 0 0 C 3.7 -3.1 4.1 -9.0 0 -13.4 C -4.1 -9.0 -3.7 -3.1 0 0 Z" transform="translate(0 -9.0) rotate(-39)"/>
+          <path d="M 0 0 C 3.7 -3.1 4.1 -9.0 0 -13.4 C -4.1 -9.0 -3.7 -3.1 0 0 Z" transform="translate(0 -9.0) rotate(39)"/>
+          <path d="M 0 0 C 3.7 -3.1 4.1 -9.0 0 -13.4 C -4.1 -9.0 -3.7 -3.1 0 0 Z" transform="translate(0 -21.2) rotate(-39)"/>
+          <path d="M 0 0 C 3.7 -3.1 4.1 -9.0 0 -13.4 C -4.1 -9.0 -3.7 -3.1 0 0 Z" transform="translate(0 -21.2) rotate(39)"/>
+          <path d="M 0 0 C 3.7 -3.1 4.1 -9.0 0 -13.4 C -4.1 -9.0 -3.7 -3.1 0 0 Z" transform="translate(0 -33.4) rotate(-39)"/>
+          <path d="M 0 0 C 3.7 -3.1 4.1 -9.0 0 -13.4 C -4.1 -9.0 -3.7 -3.1 0 0 Z" transform="translate(0 -33.4) rotate(39)"/>
+          <path d="M 0 0 C 3.5 -3.4 3.7 -9.6 0 -14.0 C -3.7 -9.6 -3.5 -3.4 0 0 Z" transform="translate(0 -44.0)"/>
+        </g>
+        <g transform="rotate(-48.5 110.0 102.0) translate(110.0 74.0)">
+          <line x1="0" y1="0" x2="0" y2="-8.01"/>
+          <path d="M 0 0 C 3.29 -2.76 3.65 -8.01 0 -11.93 C -3.65 -8.01 -3.29 -2.76 0 0 Z" transform="translate(0 -8.01) rotate(-39)"/>
+          <path d="M 0 0 C 3.29 -2.76 3.65 -8.01 0 -11.93 C -3.65 -8.01 -3.29 -2.76 0 0 Z" transform="translate(0 -8.01) rotate(39)"/>
+          <path d="M 0 0 C 3.29 -2.76 3.65 -8.01 0 -11.93 C -3.65 -8.01 -3.29 -2.76 0 0 Z" transform="translate(0 -18.87) rotate(-39)"/>
+          <path d="M 0 0 C 3.29 -2.76 3.65 -8.01 0 -11.93 C -3.65 -8.01 -3.29 -2.76 0 0 Z" transform="translate(0 -18.87) rotate(39)"/>
+          <path d="M 0 0 C 3.29 -2.76 3.65 -8.01 0 -11.93 C -3.65 -8.01 -3.29 -2.76 0 0 Z" transform="translate(0 -29.73) rotate(-39)"/>
+          <path d="M 0 0 C 3.29 -2.76 3.65 -8.01 0 -11.93 C -3.65 -8.01 -3.29 -2.76 0 0 Z" transform="translate(0 -29.73) rotate(39)"/>
+          <path d="M 0 0 C 3.12 -3.03 3.29 -8.54 0 -12.46 C -3.29 -8.54 -3.12 -3.03 0 0 Z" transform="translate(0 -39.16)"/>
+        </g>
+        <g transform="rotate(48.5 110.0 102.0) translate(110.0 74.0)">
+          <line x1="0" y1="0" x2="0" y2="-8.01"/>
+          <path d="M 0 0 C 3.29 -2.76 3.65 -8.01 0 -11.93 C -3.65 -8.01 -3.29 -2.76 0 0 Z" transform="translate(0 -8.01) rotate(-39)"/>
+          <path d="M 0 0 C 3.29 -2.76 3.65 -8.01 0 -11.93 C -3.65 -8.01 -3.29 -2.76 0 0 Z" transform="translate(0 -8.01) rotate(39)"/>
+          <path d="M 0 0 C 3.29 -2.76 3.65 -8.01 0 -11.93 C -3.65 -8.01 -3.29 -2.76 0 0 Z" transform="translate(0 -18.87) rotate(-39)"/>
+          <path d="M 0 0 C 3.29 -2.76 3.65 -8.01 0 -11.93 C -3.65 -8.01 -3.29 -2.76 0 0 Z" transform="translate(0 -18.87) rotate(39)"/>
+          <path d="M 0 0 C 3.29 -2.76 3.65 -8.01 0 -11.93 C -3.65 -8.01 -3.29 -2.76 0 0 Z" transform="translate(0 -29.73) rotate(-39)"/>
+          <path d="M 0 0 C 3.29 -2.76 3.65 -8.01 0 -11.93 C -3.65 -8.01 -3.29 -2.76 0 0 Z" transform="translate(0 -29.73) rotate(39)"/>
+          <path d="M 0 0 C 3.12 -3.03 3.29 -8.54 0 -12.46 C -3.29 -8.54 -3.12 -3.03 0 0 Z" transform="translate(0 -39.16)"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="wrap">
+    <header class="studio-head">
+      <div>
+        <span class="kicker">Aura Granola • Prévia Corrigida + Revisada pela Fê</span>
+        <h1>Emblema 1:1 com a Embalagem, Opção B Aprovada &amp; Kit Pós-Venda Refinado</h1>
+        <p>Traçamos o emblema exatamente como no seu anexo (semicírculo limpo vazio, 3 espigas vazadas saindo por fora do arco e 4 raios retos — zero elementos inventados), marcamos a <strong>Opção B (Rótulo-Lacre com Picote)</strong> como padrão aprovado e retomamos o formato horizontal limpo do Kit Pós-Venda enriquecido com cores e elementos da marca.</p>
+      </div>
+      <div class="approved-pills">
+        <span class="pill">Emblema 1:1 Traçado do Anexo</span>
+        <span class="pill">Embalagem: Opção B Aprovada</span>
+        <span class="pill">Young Serif + DM Sans + DM Mono</span>
+      </div>
+    </header>
+
+    <!-- 01: FAMÍLIA VETORIAL UNIFICADA (100% IDÊNTICA AO ANEXO DA EMBALAGEM) -->
+    <section>
+      <div class="section-head">
+        <h2>01 • Família Vetorial 1:1 com a Embalagem</h2>
+        <span>Semicírculo vazio • 3 espigas vazadas externas • 4 raios retos • Traço único</span>
+      </div>
+
+      <div class="logo-quad">
+        <div class="logo-card">
+          <svg viewBox="0 0 220 194" width="186" fill="none" aria-label="Assinatura Principal Escura">
+            <use href="#aura-emblem-exact"/>
+            <text x="110" y="152" text-anchor="middle" fill="currentColor" font-family="'Young Serif', Georgia, serif" font-size="56" letter-spacing="-0.02em">aura</text>
+            <text x="110" y="177" text-anchor="middle" fill="currentColor" font-family="'DM Sans', sans-serif" font-size="14" font-weight="600" letter-spacing="0.34em">GRANOLA</text>
+          </svg>
+          <small>Assinatura Principal • Fundo Claro</small>
+        </div>
+
+        <div class="logo-card is-sage">
+          <svg viewBox="0 0 220 194" width="186" fill="none" aria-label="Assinatura Principal sobre Verde Folha">
+            <use href="#aura-emblem-exact"/>
+            <text x="110" y="152" text-anchor="middle" fill="currentColor" font-family="'Young Serif', Georgia, serif" font-size="56" letter-spacing="-0.02em">aura</text>
+            <text x="110" y="177" text-anchor="middle" fill="currentColor" font-family="'DM Sans', sans-serif" font-size="14" font-weight="600" letter-spacing="0.34em">GRANOLA</text>
+          </svg>
+          <small>Versão Clara • Sobre Faixa de Sabor</small>
+        </div>
+
+        <div class="logo-card is-cacao">
+          <svg viewBox="0 0 120 120" width="128" fill="none" aria-label="Emblema Avatar Aura Granola">
+            <circle cx="60" cy="60" r="56" fill="#2B211B" stroke="#F7F1E5" stroke-opacity="0.28" stroke-width="1.5"/>
+            <g transform="translate(9, 15) scale(0.463)" style="color:#F7F1E5">
+              <use href="#aura-emblem-exact"/>
+            </g>
+            <text x="60" y="90" text-anchor="middle" fill="#F7F1E5" font-family="'Young Serif', Georgia, serif" font-size="22" letter-spacing="-0.01em">aura</text>
+          </svg>
+          <small>Emblema / Avatar / Favicon</small>
+        </div>
+
+        <div class="logo-card is-terracotta">
+          <svg viewBox="0 0 220 220" width="156" fill="none" aria-label="Selo Circular Aura Granola">
+            <defs>
+              <path id="sealOrbitInline" d="M 110,110 m -79,0 a 79,79 0 1,1 158,0 a 79,79 0 1,1 -158,0"/>
+            </defs>
+            <circle cx="110" cy="110" r="104" fill="#F7F1E5" stroke="#2B211B" stroke-width="2"/>
+            <circle cx="110" cy="110" r="95" fill="none" stroke="#2B211B" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="110" cy="110" r="62" fill="none" stroke="#2B211B" stroke-opacity="0.2" stroke-width="1"/>
+            <text fill="#2B211B" font-family="'DM Mono', monospace" font-size="9.2" font-weight="500" letter-spacing="0.22em" textLength="476">
+              <textPath href="#sealOrbitInline" startOffset="0%">PEQUENOS LOTES • FORNO LENTO • JANELA ABERTA •</textPath>
+            </text>
+            <g style="color:#2B211B" transform="translate(55, 62) scale(0.5)">
+              <use href="#aura-emblem-exact"/>
+            </g>
+            <text x="110" y="140" text-anchor="middle" fill="#2B211B" font-family="'Young Serif', Georgia, serif" font-size="27" letter-spacing="-0.02em">aura</text>
+            <text x="110" y="154" text-anchor="middle" fill="#2B211B" font-family="'DM Sans', sans-serif" font-size="8" font-weight="600" letter-spacing="0.32em">GRANOLA</text>
+          </svg>
+          <small>Selo Circular de Lote &amp; Lacre</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: SOLUÇÕES VISUAIS DE ABERTURA DA EMBALAGEM (OPÇÃO B APROVADA) -->
+    <section>
+      <div class="section-head">
+        <h2>02 • Solução de Produção da Embalagem (Opção B Aprovada)</h2>
+        <span>Padrão oficial escolhido: Rótulo-Lacre com picote serrilhado</span>
+      </div>
+
+      <div class="open-grid">
+        <article class="open-card">
+          <div class="open-diagram">
+            <div class="pouch-stage-wrap">
+              <div class="pouch-mock">
+                <div class="pouch-tear" title="Linha de rasgo"></div>
+                <div class="pouch-zip" title="Zíper hermético"></div>
+                <div class="pouch-band mode-direct">
+                  <div style="text-align:center;">
+                    <svg class="pouch-mini-emblem" viewBox="0 0 220 116" fill="none" aria-hidden="true"><use href="#aura-emblem-exact"/></svg>
+                    <div class="pouch-mini-logo">aura</div>
+                    <div class="pouch-mini-sub">GRANOLA</div>
+                  </div>
+                  <div class="pouch-mini-arch"></div>
+                </div>
+              </div>
+              <div class="pouch-callouts">
+                <span>Picote</span>
+                <span>Zíper</span>
+              </div>
+            </div>
+          </div>
+          <span class="open-tag">Opção A • Impressão Direta</span>
+          <h3>Faixa "Pintada" (Impressão Direta no Kraft)</h3>
+          <p>A faixa colorida é impressa diretamente no pouch (flexografia ou digital). Ao destacar o picote superior acima do zíper, sai apenas a tirinha fina do topo — a marca, a cor e o arco permanecem intactos.</p>
+        </article>
+
+        <article class="open-card is-rec">
+          <div class="open-diagram">
+            <div class="pouch-stage-wrap">
+              <div class="pouch-mock">
+                <div class="pouch-tear"></div>
+                <div class="pouch-zip"></div>
+                <div class="pouch-band mode-tear">
+                  <div class="pouch-band-top-cut"></div>
+                  <div style="text-align:center;">
+                    <svg class="pouch-mini-emblem" viewBox="0 0 220 116" fill="none" aria-hidden="true"><use href="#aura-emblem-exact"/></svg>
+                    <div class="pouch-mini-logo">aura</div>
+                    <div class="pouch-mini-sub">GRANOLA</div>
+                  </div>
+                  <div class="pouch-mini-arch"></div>
+                </div>
+              </div>
+              <div class="pouch-callouts">
+                <span>Serrilha</span>
+                <span>Zíper</span>
+              </div>
+            </div>
+          </div>
+          <span class="open-tag">Opção B • Aprovada (Padrão Oficial)</span>
+          <h3>Rótulo-Lacre com Picote Funcional</h3>
+          <p>Rótulo adesivo contínuo colado sobre o pouch kraft pronto, com picote serrilhado alinhado ao rasgo. O topo rasga na primeira abertura (garantia de inviolabilidade) e o corpo inteiro do rótulo segue colado.</p>
+        </article>
+
+        <article class="open-card">
+          <div class="open-diagram">
+            <div class="pouch-stage-wrap">
+              <div class="pouch-mock">
+                <div class="pouch-tear"></div>
+                <div class="pouch-zip"></div>
+                <div class="pouch-band mode-below">
+                  <div style="text-align:center;">
+                    <svg class="pouch-mini-emblem" viewBox="0 0 220 116" fill="none" aria-hidden="true"><use href="#aura-emblem-exact"/></svg>
+                    <div class="pouch-mini-logo">aura</div>
+                    <div class="pouch-mini-sub">GRANOLA</div>
+                  </div>
+                  <div class="pouch-mini-arch"></div>
+                </div>
+              </div>
+              <div class="pouch-callouts">
+                <span>Topo livre</span>
+                <span>Zíper</span>
+              </div>
+            </div>
+          </div>
+          <span class="open-tag">Opção C • Pequenos Lotes</span>
+          <h3>Faixa Começando Logo Abaixo do Zíper</h3>
+          <p>A faixa vertical começa imediatamente abaixo da trava do zíper e envolve a janela em arco até a base. O topo fica livre em kraft puro — zero interferência ao abrir em tiragens iniciais.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03: AMOSTRA DO NOVO FEED 3×3 (APROVADO) -->
+    <section>
+      <div class="section-head">
+        <h2>03 • Amostra do Novo Feed 3×3 (Aprovada)</h2>
+        <span>4:5 • Técnicas dos Reels 2 e 4</span>
+      </div>
+
+      <div class="feed-preview-grid">
+        <div class="post-wrap">
+          <article class="post-art post-01">
+            <div class="p01-top-meta"><span>AURA GRANOLA</span><span>FORNO BAIXO • 250G</span></div>
+            <div class="p01-stage">
+              <div class="p01-split is-top">forno</div>
+              <div class="p01-arch"><img src="./assets/aura_v2_lineup.jpg" alt="Linha completa Aura Granola"></div>
+              <div class="p01-split is-bottom">lento</div>
+            </div>
+            <div class="p01-foot">Três receitas em pequenos lotes. Você vê o ingrediente inteiro antes mesmo de abrir o pacote.</div>
+          </article>
+          <div class="post-meta-caption"><strong>Post 01 • Abertura (Texto Dividido + Arco)</strong></div>
+        </div>
+
+        <div class="post-wrap">
+          <article class="post-art post-02">
+            <div class="p02-header">
+              <h3>A granola saiu<br>do café da manhã.</h3>
+              <span class="p02-sticker">100% Vegetal<br>Salgada de Forno</span>
+            </div>
+            <div class="p02-photo-card">
+              <img src="./assets/aura_v2_salgada_mesa.jpg" alt="Aura Granola Salgada Tomate Seco e Amendoim">
+              <div class="p02-photo-bar"><span>Salgada • Tomate Seco &amp; Amendoim</span><span>250g</span></div>
+            </div>
+            <div class="p02-bottom">
+              <span>Crocância salgada com tomate seco rubi, amendoim torrado e azeite para saladas, bowls e sopas.</span>
+              <strong>AURA • MESA</strong>
+            </div>
+          </article>
+          <div class="post-meta-caption"><strong>Post 02 • Estreia da Salgada (Colagem + Sticker)</strong></div>
+        </div>
+
+        <div class="post-wrap">
+          <article class="post-art post-03">
+            <div class="p03-head">
+              <span>Janela Aberta • Sem Letras Miúdas</span>
+              <h3>O que entra no forno<br>aparece na frente.</h3>
+            </div>
+            <div class="p03-silhouettes">
+              <div class="sil-tile t1">
+                <div class="sil-cutout-shape s-nut"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><ellipse cx="18" cy="18" rx="11" ry="15" transform="rotate(28 18 18)" fill="#9C4A2D"/></svg></div>
+                <strong>Castanha Inteira</strong>
+              </div>
+              <div class="sil-tile t2">
+                <div class="sil-cutout-shape s-leaf"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="10" fill="#3F5E45"/></svg></div>
+                <strong>Tomate Seco &amp; Amendoim</strong>
+              </div>
+              <div class="sil-tile t3">
+                <div class="sil-cutout-shape s-chip"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><path d="M8 22 C10 10, 26 10, 28 22 Z" fill="#2B211B"/></svg></div>
+                <strong>Cacau 70% &amp; Coco</strong>
+              </div>
+              <div class="sil-tile t4">
+                <div class="sil-cutout-shape s-arch"><svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M8 28 V16 A10 10 0 0 1 28 16 V28 Z" fill="#9C4A2D"/></svg></div>
+                <strong>Janela em Arco</strong>
+              </div>
+            </div>
+            <div class="p03-foot"><span>Ingredientes inteiros</span><span>Alergênicos às claras</span></div>
+          </article>
+          <div class="post-meta-caption"><strong>Post 03 • Transparência (Silhuetas Negativas)</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: REEL / STORY INTERATIVO + LÂMINA B2B (COM NOVO LOGO FIEL) -->
+    <section>
+      <div class="section-head">
+        <h2>04 • Story / Reel Acordeão + Lâmina Comercial B2B (Aprovados)</h2>
+        <span>Logo da Lâmina B2B já atualizado para o vetor fiel</span>
+      </div>
+
+      <div class="campaign-split">
+        <div>
+          <div class="reel-phone" role="group" aria-label="Simulador de Story e Reel Acordeão Color-Block">
+            <button type="button" class="acc-col c-mel" data-acc="mel">
+              <span class="acc-tag">Manhã</span>
+              <span class="acc-vert-title">Mel &amp; Castanha</span>
+              <div class="acc-detail">
+                <div class="acc-photo-arch"><img src="./assets/aura_v2_mel_mesa.jpg" alt="Aura Granola Mel e Castanha-do-Pará"></div>
+                <p class="acc-copy">Aveia tostada lentamente, mel silvestre e castanhas-do-pará inteiras para o café da manhã sem pressa.</p>
+                <span class="acc-hint">250g • Forno baixo</span>
+              </div>
+            </button>
+            <button type="button" class="acc-col c-salgada is-open" data-acc="salgada">
+              <span class="acc-tag">Almoço</span>
+              <span class="acc-vert-title">Tomate Seco &amp; Amendoim</span>
+              <div class="acc-detail">
+                <div class="acc-photo-arch"><img src="./assets/aura_v2_salgada_mesa.jpg" alt="Aura Granola Salgada Tomate Seco e Amendoim"></div>
+                <p class="acc-copy">100% vegetal e salgada de forno: crocância para saladas, bowls e cremes quentes.</p>
+                <span class="acc-hint">250g • Salgada</span>
+              </div>
+            </button>
+            <button type="button" class="acc-col c-cacau" data-acc="cacau">
+              <span class="acc-tag">Lanche</span>
+              <span class="acc-vert-title">Cacau 70% &amp; Coco</span>
+              <div class="acc-detail">
+                <div class="acc-photo-arch"><img src="./assets/aura_v2_cacau_mesa.jpg" alt="Aura Granola Cacau 70% e Coco Crocante"></div>
+                <p class="acc-copy">Adoçada com pasta de tâmaras, nibs de cacau e lascas tostadas de coco para a pausa do café.</p>
+                <span class="acc-hint">250g • 100% vegetal</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <article class="b2b-sheet">
+          <div class="b2b-top">
+            <div style="display:flex; align-items:center; gap:0.85rem; color:#2B211B;">
+              <svg viewBox="0 0 220 116" width="76" fill="none" aria-hidden="true"><use href="#aura-emblem-exact"/></svg>
+              <div>
+                <div style="font-family:var(--font-display); font-size:1.75rem; line-height:0.9;">aura</div>
+                <div style="font-family:var(--font-sans); font-size:0.56rem; font-weight:700; letter-spacing:0.32em; margin-top:2px;">GRANOLA</div>
+              </div>
+            </div>
+            <div class="b2b-top-tag">LÂMINA COMERCIAL B2B<br>EMPÓRIOS, CAFETERIAS &amp; PADARIAS</div>
+          </div>
+          <div class="b2b-body">
+            <img class="b2b-photo" src="./assets/aura_v2_lineup.jpg" alt="Linha completa 3 sabores Aura Granola">
+            <div class="b2b-copy">
+              <h3>Prateleira que se explica do café da manhã ao almoço.</h3>
+              <p>Faixa vertical de leitura à distância + janela em arco solar que exibe os ingredientes inteiros e acelera a decisão de compra no ponto de venda.</p>
+              <div class="b2b-sku-list">
+                <div class="b2b-sku-item">
+                  <span><i class="sku-dot" style="background:#9C4A2D;"></i><strong>Mel &amp; Castanha-do-Pará</strong></span>
+                  <span style="font-family:var(--font-mono); font-size:0.7rem;">250g • Clássica</span>
+                </div>
+                <div class="b2b-sku-item">
+                  <span><i class="sku-dot" style="background:#3F5E45;"></i><strong>Salgada • Tomate Seco &amp; Amendoim</strong></span>
+                  <span style="font-family:var(--font-mono); font-size:0.7rem;">250g • Vegana</span>
+                </div>
+                <div class="b2b-sku-item">
+                  <span><i class="sku-dot" style="background:#2B211B;"></i><strong>Cacau 70% &amp; Coco Crocante</strong></span>
+                  <span style="font-family:var(--font-mono); font-size:0.7rem;">250g • Tâmaras</span>
+                </div>
+              </div>
+              <div class="b2b-metrics">
+                <div><span>Validade</span><strong>6 meses</strong></div>
+                <div><span>Caixa Fechada</span><strong>12 unidades</strong></div>
+                <div><span>Exposição</span><strong>Cafés &amp; Empórios</strong></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05: KIT FÍSICO DE PÓS-VENDA (FORMATO HORIZONTAL LIMPO + CORES E ELEMENTOS DA MARCA) -->
+    <section>
+      <div class="section-head">
+        <h2>05 • Kit Físico de Pós-Venda (Formato Horizontal + Cores &amp; Elementos)</h2>
+        <span>Adesivo de lacre 5×5cm + cartão de agradecimento 10×15cm com QR Code</span>
+      </div>
+
+      <div class="kit-grid">
+        <!-- Adesivo Circular de Lacre (esquerda) -->
+        <div class="sticker-box">
+          <div class="sticker-ring">
+            <svg viewBox="0 0 220 220" width="174" fill="none" aria-label="Adesivo de lacre Aura Granola">
+              <defs>
+                <path id="sealKitOrbit" d="M 110,110 m -79,0 a 79,79 0 1,1 158,0 a 79,79 0 1,1 -158,0"/>
+              </defs>
+              <circle cx="110" cy="110" r="104" fill="#F7F1E5" stroke="#2B211B" stroke-width="2"/>
+              <circle cx="110" cy="110" r="95" fill="none" stroke="#2B211B" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 4"/>
+              <circle cx="110" cy="110" r="62" fill="none" stroke="#2B211B" stroke-opacity="0.2" stroke-width="1"/>
+              <text fill="#2B211B" font-family="'DM Mono', monospace" font-size="9.2" font-weight="500" letter-spacing="0.22em" textLength="476">
+                <textPath href="#sealKitOrbit" startOffset="0%">PEQUENOS LOTES • FORNO LENTO • JANELA ABERTA •</textPath>
+              </text>
+              <g style="color:#2B211B" transform="translate(55, 62) scale(0.5)">
+                <use href="#aura-emblem-exact"/>
+              </g>
+              <text x="110" y="140" text-anchor="middle" fill="#2B211B" font-family="'Young Serif', Georgia, serif" font-size="27" letter-spacing="-0.02em">aura</text>
+              <text x="110" y="154" text-anchor="middle" fill="#2B211B" font-family="'DM Sans', sans-serif" font-size="8" font-weight="600" letter-spacing="0.32em">GRANOLA</text>
+            </svg>
+          </div>
+          <small>Adesivo de Lacre<br>5×5cm • Sacola &amp; Caixa</small>
+        </div>
+
+        <!-- Cartão Horizontal de Agradecimento & Recompra (direita) -->
+        <article class="thankyou-card" aria-label="Cartão de agradecimento e recompra Aura Granola">
+          <div class="ty-left">
+            <div class="ty-color-bar" aria-hidden="true">
+              <span style="background:#9C4A2D;"></span>
+              <span style="background:#3F5E45;"></span>
+              <span style="background:#2B211B;"></span>
+            </div>
+            <div class="ty-left-inner">
+              <div class="ty-brand-row">
+                <span class="ty-kicker">Obrigado por abrir a Aura</span>
+                <svg viewBox="0 0 220 116" width="54" fill="none" style="color:#2B211B;" aria-hidden="true"><use href="#aura-emblem-exact"/></svg>
+              </div>
+
+              <div>
+                <h3>Crocância feita para acompanhar o dia todo.</h3>
+                <p>Assamos cada fornada em pequenos lotes para que castanhas, sementes e lascas cheguem inteiras à sua mesa. Experimente nos três momentos do dia:</p>
+              </div>
+
+              <div class="ty-moments">
+                <div class="ty-moment-chip m-mel">
+                  <span><i style="background:#9C4A2D;"></i>Manhã</span>
+                  <strong>Mel &amp; Castanha no iogurte</strong>
+                </div>
+                <div class="ty-moment-chip m-salgada">
+                  <span><i style="background:#3F5E45;"></i>Almoço</span>
+                  <strong>Salgada na salada e sopas</strong>
+                </div>
+                <div class="ty-moment-chip m-cacau">
+                  <span><i style="background:#2B211B;"></i>Lanche</span>
+                  <strong>Cacau 70% na pausa do café</strong>
+                </div>
+              </div>
+
+              <div class="ty-care-bar">
+                <span>Feche bem o zíper hermético • Local seco</span>
+                <span style="border:1px dashed #9C4A2D; color:#9C4A2D; padding:0.2rem 0.5rem; border-radius:4px;">FORNADA Nº ___ • ASSADA EM ___/___</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ty-right">
+            <div class="qr-arch-card">
+              <svg class="qr-svg" viewBox="0 0 21 21" fill="#2B211B" shape-rendering="crispEdges" role="img" aria-label="QR Code de recompra no WhatsApp">
+                <path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2z"/>
+                <path d="M14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3z"/>
+                <path d="M0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z"/>
+                <rect x="8" y="0" width="1" height="1"/><rect x="10" y="0" width="2" height="1"/>
+                <rect x="9" y="2" width="2" height="1"/><rect x="12" y="2" width="1" height="2"/>
+                <rect x="8" y="4" width="2" height="1"/><rect x="11" y="4" width="1" height="2"/>
+                <rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/>
+                <rect x="0" y="8" width="2" height="1"/><rect x="3" y="8" width="2" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="8" y="8" width="3" height="2"/><rect x="12" y="8" width="2" height="1"/><rect x="15" y="8" width="2" height="1"/><rect x="19" y="8" width="2" height="1"/>
+                <rect x="1" y="10" width="2" height="1"/><rect x="4" y="10" width="3" height="1"/><rect x="10" y="10" width="2" height="2"/><rect x="14" y="10" width="2" height="1"/><rect x="17" y="10" width="2" height="2"/>
+                <rect x="0" y="12" width="1" height="1"/><rect x="2" y="12" width="2" height="1"/><rect x="5" y="12" width="3" height="1"/><rect x="9" y="12" width="1" height="2"/><rect x="12" y="12" width="3" height="1"/><rect x="16" y="12" width="1" height="2"/><rect x="19" y="12" width="2" height="1"/>
+                <rect x="8" y="14" width="2" height="2"/><rect x="11" y="14" width="2" height="1"/><rect x="14" y="14" width="2" height="2"/><rect x="18" y="14" width="3" height="1"/>
+                <rect x="10" y="16" width="2" height="2"/><rect x="13" y="16" width="1" height="2"/><rect x="16" y="16" width="3" height="1"/><rect x="20" y="16" width="1" height="2"/>
+                <rect x="8" y="18" width="1" height="3"/><rect x="11" y="19" width="3" height="2"/><rect x="15" y="18" width="2" height="2"/><rect x="18" y="19" width="3" height="2"/>
+              </svg>
+            </div>
+            <span class="ty-right-title">Aponte a câmera para<br>recomprar no WhatsApp</span>
+            <span class="ty-coupon-pill">Cupom 10% • FORNADA10</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.acc-col').forEach((col) => {
+      col.addEventListener('click', () => {
+        document.querySelectorAll('.acc-col').forEach((c) => c.classList.remove('is-open'));
+        col.classList.add('is-open');
+      });
+    });
+  </script>
+</body>
+
+</html>

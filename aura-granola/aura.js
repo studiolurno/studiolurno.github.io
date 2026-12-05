@@ -119,10 +119,10 @@
       img: './canva-previews/v2/feed_03_s4.png',
       alt: 'Prancha do Verso Diário de Fornada com número do lote, 145 graus e acabamento kraft fosco',
       focusClass: 'is-focus-verso',
-      tag: 'Verso do pacote • Diário de Fornada & RDC 727',
+      tag: 'Verso do pacote • Diário de Fornada & Alergênicos',
       kicker: '4 • Verso & Alergênicos',
       title: 'Diário de Fornada Sem Letras Miúdas',
-      body: 'O verso traz o número da fornada, a temperatura de torra (145 °C), a origem dos ingredientes e o quadro de alergênicos da RDC 727 em leitura limpa, protegendo quem compra e os empórios parceiros.'
+      body: 'O verso traz o número da fornada, a temperatura de torra (145 °C), a origem dos ingredientes e o quadro de alergênicos em leitura limpa, protegendo quem compra e os empórios parceiros.'
     }
   ];
 
@@ -350,14 +350,12 @@
 
   padCopyBtn?.addEventListener('click', async () => {
     const txt = approvalPosts[activePostIdx].caption;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(txt);
-      }
-    } catch {
-      // Fallback silencioso
+    if (window.LurnoPortal?.copyText) {
+      await window.LurnoPortal.copyText(txt);
+    } else if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(txt).catch(() => {});
     }
-    window.LurnoPortal?.showToast('Legenda copiada para a área de transferência');
+    window.LurnoPortal?.flashCopied(padCopyBtn);
   });
 
   renderApproval();
@@ -369,10 +367,10 @@
         { pattern: '(detox|desintoxic[\\p{L}]*)', label: 'termo "detox"' },
         { pattern: '(emagrec[\\p{L}]*|queima gordura|seca barriga)', label: 'promessa de emagrecimento' },
         { pattern: '(anti-?inflamat[óo]ri[\\p{L}]*|desinflama|cura|previne doen[çc]as?|glicemia|imunidade)', label: 'alegação terapêutica' },
-        { pattern: '(livre de alerg[êe]nicos|tire o aviso de amendoim|sem aviso de castanha)', label: 'omissão de alergênico obrigatório (RDC 727)' }
+        { pattern: '(livre de alerg[êe]nicos|tire o aviso de amendoim|sem aviso de castanha)', label: 'omissão de alergênico obrigatório' }
       ],
       yellowTerms: [
-        { pattern: '(sem a[çc][úu]car|zero a[çc][úu]car|sem adi[çc][ãa]o de a[çc][úu]cares?)', label: 'alegação de açúcar regulada (Anvisa IN 75/2020)' },
+        { pattern: '(sem a[çc][úu]car|zero a[çc][úu]car|sem adi[çc][ãa]o de a[çc][úu]cares?)', label: 'alegação de açúcar que exige laudo' },
         { pattern: '(sem gl[úu]ten|fonte de fibras|ric[oa] em prote[íi]na)', label: 'alegação nutricional dependente de laudo' }
       ],
       redGuidance: 'Alimentos comuns não podem prometer cura, ação detox, emagrecimento nem omitir alertas obrigatórios como aveia, amendoim e castanha-do-pará.',

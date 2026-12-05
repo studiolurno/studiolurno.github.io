@@ -1,0 +1,49 @@
+BRAND CONTEXT — AURA GRANOLA (FONTE ÚNICA DA VERDADE)
+Projeto Demonstrativo — Lurno Studio
+Arquitetura: Origem (Identidade Visual do Zero) + Portal Vivo da Marca + Site da Marca (Vitrine Narrativa)
+
+1. ESTRATÉGIA E TERRITÓRIO
+- Nome: Aura Granola (Alimentos Artesanais — marca demonstrativa Lurno Studio)
+- Território: Despensa Solar & Arquitetura da Manhã — acompanha o dia inteiro (Manhã, Almoço e Lanche).
+- Tese: Assada lentamente em forno baixo (145 C) em pequenos lotes, com janela frontal em arco solar e ingredientes inteiros visíveis antes de abrir o pacote.
+- Público: B2C (25 a 45 anos, empórios, cafeterias e pedido direto) + B2B (empórios, padarias artesanais e cafeterias).
+
+2. O QUE EVITAR (RESTRIÇÕES INEGOCIÁVEIS)
+- Proibido kraft genérico com adesivo retangular comum ou horários no rótulo (07h30/12h30/16h00).
+- Proibido repetir as fontes do Lurno Studio (Fraunces, Plus Jakarta Sans, IBM Plex Mono). Fontes exclusivas Aura: Young Serif + DM Sans + DM Mono.
+- Proibido alterar o emblema oficial 1:1 (semicírculo vazio, 3 espigas vazadas externas, 4 raios retos).
+- Proibido promessas terapêuticas (detox, emagrece, desinflama, cura, imunidade, livre de alergênicos).
+- Proibido afirmar "sem açúcar", "zero açúcar", "sem adição de açúcares", "sem glúten" ou "rico em fibras/proteína" sem laudo técnico (IN 75/2020 e RDC 429/2020).
+- Proibido clichês e vícios de IA ("No mundo atual...", "Não é só X, é Y", tríades de 3 frases iguais, falta de artigos/plurais, adjetivos forçados como "impacto real", excesso de travessão —, "explosão de sabores", "eleve ao próximo nível").
+- Proibido jargões técnicos na frente do cliente (Brand OS, SVG, Flagship Digital, Cérebro de IA).
+
+3. EMBALAGEM E PALETA OFICIAL
+- Embalagem: Stand-up pouch kraft natural encorpado + Opção B (Rótulo-Lacre adesivo contínuo color-block com picote serrilhado alinhado ao rasgo acima do zíper hermético + janela em arco solar + verso Story-First com Diário de Fornada).
+- Cores: Terracota Cacau #9C4A2D (Mel & Castanha) | Verde Folha Seca #3F5E45 (Salgada) | Café Torrado #2B211B (Cacau 70% & Texto) | Aveia Quente #F7F1E5 | Papel Mineral #FFFBF4 | Kraft #C8A67D | Mel Silvestre #C98A1C.
+- Fontes: Young Serif (Display) + DM Sans (Corpo/UI) + DM Mono (Fichas/Metadados).
+
+4. FICHAS TÉCNICAS OFICIAIS (3 SABORES — 250G)
+
+SABOR 01 — MEL & CASTANHA-DO-PARÁ (Manhã • #9C4A2D)
+- Ingredientes: Aveia em flocos, mel silvestre, castanha-do-pará inteira, semente de abóbora, óleo de coco, canela em pó e sal marinho.
+- Sensorial: Crocância 4/5 | Dulçor 3/5 | Torra 145 C | Iogurte natural, banana e frutas da estação.
+- Alergênicos (RDC 727): ALÉRGICOS: CONTÉM AVEIA E CASTANHA-DO-PARÁ. PODE CONTER TRIGO, CENTEIO, CEVADA, AMENDOIM E OUTRAS CASTANHAS. CONTÉM GLÚTEN.
+- Permitido: "Assada lentamente com mel silvestre e castanha-do-pará inteira."
+- Proibido: "Sem açúcar", "Zero açúcar", "Sem glúten", "Vegana".
+
+SABOR 02 — SALGADA • TOMATE SECO & AMENDOIM (Almoço • #3F5E45)
+- Ingredientes: Aveia em flocos grossos, amendoim torrado inteiro, tomate seco em lascas, semente de abóbora, semente de girassol, azeite de oliva extravirgem, alho desidratado, orégano, páprica defumada e sal marinho.
+- Sensorial: Crocância 5/5 | Salgado/Umami 4/5 | Torra 145 C | Saladas de folhas, abacate, bowls e sopas quentes.
+- Alergênicos (RDC 727): ALÉRGICOS: CONTÉM AVEIA E AMENDOIM. PODE CONTER TRIGO, CENTEIO, CEVADA E CASTANHAS. CONTÉM GLÚTEN.
+- Permitido: "100% Vegetal • Salgada de Forno", "Com tomate seco rubi, amendoim torrado inteiro e azeite extravirgem."
+- Proibido / Semáforo Amarelo: "Sem açúcar" / "Zero açúcar" (tomate seco possui açúcares naturais — exige laudo IN 75/2020), "Sem glúten", "Rica em proteína", "Emagrecedora".
+
+SABOR 03 — CACAU 70% & COCO CROCANTE (Lanche • #2B211B)
+- Ingredientes: Aveia em flocos, lascas de coco desidratado tostadas, nibs de cacau 70%, cacau em pó alcalino, pasta de tâmaras, óleo de coco, semente de girassol e sal marinho.
+- Sensorial: Crocância 4/5 | Intensidade Cacau 5/5 | Torra 145 C | Café coado, leite vegetal gelado ou pura na pausa da tarde.
+- Alergênicos (RDC 727): ALÉRGICOS: CONTÉM AVEIA. PODE CONTER TRIGO, CENTEIO, CEVADA, AMENDOIM E CASTANHAS. CONTÉM GLÚTEN.
+- Permitido: "100% Vegetal", "Adoçada apenas com pasta de tâmaras", "Com nibs de cacau 70% e lascas tostadas de coco."
+- Proibido / Semáforo Amarelo: "Zero açúcar", "Sem adição de açúcares" (depende de validação quantitativa IN 75/2020), "Detox", "Anti-inflamatória", "Controla glicemia".
+
+5. AVISO REGULATÓRIO OBRIGATÓRIO
+Triagem editorial preventiva baseada na ficha da marca. Não substitui revisão de nutricionista, engenheiro de alimentos ou assessoria jurídica regulatória.
