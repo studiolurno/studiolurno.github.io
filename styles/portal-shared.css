@@ -963,3 +963,7 @@ dialog.portal-lightbox::backdrop {
 .floating-wa-btn:active {
   transform: scale(0.97);
 }
+
+.story-stage {
+  cursor: pointer;
+}
