@@ -11,7 +11,7 @@
     origem: { minPrice: 600, maxPrice: 800, minWeeks: 2, maxWeeks: 3 },
     portal: { price: 650, minWeeks: 1, maxWeeks: 1 },
     vitrine: { price: 750, minWeeks: 1, maxWeeks: 2 },
-    curadoria: { monthlyPrice: 450 }
+    curadoria: { monthlyPrice: 490 }
   };
 
   function formatBRL(value) {
