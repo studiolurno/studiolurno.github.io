@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página não encontrada (404) — Lurno Studio</title>
+  <meta name="description" content="O endereço acessado não foi encontrado no Lurno Studio. Volte para a galeria principal ou entre em contato.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/svg+xml" href="./assets/simbolo-lurno.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,500..700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles/tokens.css?v=20261203-4">
+  <link rel="stylesheet" href="./styles/base.css?v=20261203-4">
+  <style>
+    .error-page {
+      min-height: 100svh;
+      background:
+        radial-gradient(circle at 80% 22%, rgba(223, 200, 162, 0.14), transparent 44%),
+        radial-gradient(circle at 18% 78%, rgba(142, 53, 74, 0.18), transparent 48%),
+        var(--bg-obsidian-plum);
+      color: var(--color-ink-on-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(2rem, 5vw, 4rem) var(--gutter);
+    }
+
+    .error-main {
+      max-width: 680px;
+      margin: auto 0;
+      padding: 3rem 0;
+    }
+
+    .error-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+      display: inline-block;
+      margin-bottom: 1.25rem;
+    }
+
+    .error-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0 0 1.25rem;
+      color: var(--color-ink-on-dark);
+    }
+
+    .error-title em {
+      font-style: italic;
+      color: var(--accent-champagne);
+      font-weight: 500;
+    }
+
+    .error-copy {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--color-ink-on-dark-muted);
+      margin: 0 0 2.25rem;
+      max-width: 52ch;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .error-link-muted {
+      color: var(--accent-champagne);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .error-footer {
+      border-top: 1px solid var(--border-dark);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-ink-on-dark-soft);
+    }
+
+    .error-footer a {
+      color: var(--color-ink-on-dark-muted);
+      text-decoration: none;
+    }
+
+    .error-footer a:hover {
+      color: var(--accent-champagne);
+    }
+  </style>
+</head>
+
+<body class="error-page">
+  <header>
+    <a href="./index.html" aria-label="Lurno Studio — Voltar ao início">
+      <img src="./assets/logo-lurno-horizontal-light.svg" alt="Lurno Studio" width="176" height="52">
+    </a>
+  </header>
+
+  <main class="error-main">
+    <span class="error-code">Erro 404 • Caminho não encontrado</span>
+    <h1 class="error-title">Essa página saiu de <em>exposição</em>.</h1>
+    <p class="error-copy">
+      O link que você tentou abrir pode ter mudado de lugar ou não existir mais. Você pode voltar para a página
+      principal do Lurno Studio ou falar comigo direto pelo WhatsApp.
+    </p>
+    <div class="error-actions">
+      <a class="btn btn-marsala" href="./index.html">Voltar para o Lurno Studio</a>
+      <a class="error-link-muted" href="./index.html#projetos">Ver projetos abertos →</a>
+    </div>
+  </main>
+
+  <footer class="error-footer">
+    <span>© 2026 Lurno Studio • Carla</span>
+    <span><a href="./privacidade.html">Privacidade &amp; Termos</a> · <a href="mailto:studiolurno@gmail.com">studiolurno@gmail.com</a></span>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Bloqueia pastas de rascunho e arquivos internos de prévia
+Disallow: /*/imagens-rascunho/
+Disallow: /*/canva-previews/
+Disallow: /aura-granola/previa-campanha.html
+Disallow: /aura-granola/previa-tipografia.html
+Disallow: /brisa-viva-kombucha/storyboard-video/
+
+Sitemap: https://studiolurno.github.io/sitemap.xml
