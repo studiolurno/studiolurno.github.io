@@ -24,6 +24,38 @@
     document.head.appendChild(script);
   }
 
+  // Helper seguro: dispara eventos apenas quando o usuário aceitou cookies e o GA4 carregou.
+  window.lurnoTrackEvent = function lurnoTrackEvent(eventName, params = {}) {
+    if (!eventName || typeof window.gtag !== 'function') return;
+    window.gtag('event', eventName, params);
+  };
+
+  // Rastreia cliques em links diretos de WhatsApp e portais demonstrativos sem poluir o HTML.
+  document.addEventListener('click', (event) => {
+    const link = event.target?.closest?.('a[href]');
+    if (!link) return;
+
+    const href = link.getAttribute('href') || '';
+    if (href.includes('wa.me/')) {
+      window.lurnoTrackEvent('whatsapp_floating_click', {
+        location: link.classList.contains('floating-wa-btn') ? 'floating_button' : 'inline_link'
+      });
+      return;
+    }
+
+    if (href.includes('portal-demo.html')) {
+      const brand = href.includes('aura-granola')
+        ? 'aura'
+        : href.includes('brisa-viva-kombucha')
+          ? 'brisa'
+          : href.includes('brasa-nobre-burger')
+            ? 'brasa'
+            : 'other';
+      const mode = href.includes('modo=portal') ? 'portal' : 'narrativa';
+      window.lurnoTrackEvent('demo_portal_click', { brand, mode });
+    }
+  });
+
   const savedConsent = (() => {
     try {
       return localStorage.getItem(CONSENT_KEY);

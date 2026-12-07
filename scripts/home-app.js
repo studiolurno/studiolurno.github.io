@@ -319,10 +319,15 @@
   moduleToggleBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.dataset.module;
-      if (modularState.selected.has(key)) modularState.selected.delete(key);
-      else modularState.selected.add(key);
+      const isAdding = !modularState.selected.has(key);
+      if (isAdding) modularState.selected.add(key);
+      else modularState.selected.delete(key);
       presetBtns.forEach((p) => p.setAttribute('aria-pressed', 'false'));
       renderBlueprint();
+      window.lurnoTrackEvent?.('blueprint_module_toggle', {
+        module: key,
+        action: isAdding ? 'add' : 'remove'
+      });
     });
   });
 
@@ -686,6 +691,10 @@
     const waUrl = waNumber
       ? `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`
       : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.lurnoTrackEvent?.('whatsapp_briefing_click', {
+      segment: leadSegment?.value || 'Marca Autoral',
+      has_brand_name: Boolean((leadBrand?.value || '').trim())
+    });
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   });
 
