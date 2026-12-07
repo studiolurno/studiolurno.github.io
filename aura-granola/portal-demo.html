@@ -422,67 +422,32 @@
             </div>
 
             <div class="aura-reels-col">
-              <!-- SIMULADOR INTERATIVO DE REEL ACORDEÃO 9:16 -->
-              <div class="reel-shell">
-                <div class="reel-shell-head">
-                  <span>Reel Acordeão • Toque nas colunas</span>
-                  <button type="button" class="reel-expand-link"
-                    data-lightbox-src="./canva-previews/v2/reel_capa_acordeao.png"
-                    data-lightbox-title="Capa Oficial do Reel Acordeão Color-Block (9:16)">Ampliar 9:16 ↗</button>
+              <!-- PLAYER INTERATIVO DE STORIES & STATUS 9:16 -->
+              <div class="story-player">
+                <div class="story-player-head">
+                  <span>Stories &amp; Status 9:16</span>
+                  <button type="button" id="story-expand-btn" class="story-expand-link"
+                    data-lightbox-src="./canva-previews/v2/story_01.png"
+                    data-lightbox-title="Story 01/04 — Enquete Zigue-Zague">Ampliar ↗</button>
                 </div>
 
-                <div class="reel-phone" role="group" aria-label="Prévia interativa do Reel Acordeão Color-Block">
-                  <button type="button" class="acc-col c-mel" data-reel-col="mel" aria-expanded="false">
-                    <span class="acc-tag">Manhã</span>
-                    <span class="acc-vert-title">Mel &amp; Castanha</span>
-                    <div class="acc-detail">
-                      <div class="acc-photo-arch"><img src="./assets/aura_v2_mel_mesa.jpg" alt="Mel e Castanha-do-Pará" loading="lazy"></div>
-                      <p class="acc-copy">Aveia tostada lentamente, mel silvestre e castanhas-do-pará inteiras.</p>
-                      <span class="acc-hint">250g • Forno baixo</span>
-                    </div>
-                  </button>
-
-                  <button type="button" class="acc-col c-salgada is-open" data-reel-col="salgada" aria-expanded="true">
-                    <span class="acc-tag">Almoço</span>
-                    <span class="acc-vert-title">Tomate Seco &amp; Amendoim</span>
-                    <div class="acc-detail">
-                      <div class="acc-photo-arch"><img src="./assets/aura_v2_salgada_mesa.jpg" alt="Salgada Tomate Seco e Amendoim" loading="lazy"></div>
-                      <p class="acc-copy">100% vegetal e salgada de forno para saladas, bowls e cremes quentes.</p>
-                      <span class="acc-hint">250g • Salgada</span>
-                    </div>
-                  </button>
-
-                  <button type="button" class="acc-col c-cacau" data-reel-col="cacau" aria-expanded="false">
-                    <span class="acc-tag">Lanche</span>
-                    <span class="acc-vert-title">Cacau 70% &amp; Coco</span>
-                    <div class="acc-detail">
-                      <div class="acc-photo-arch"><img src="./assets/aura_v2_cacau_mesa.jpg" alt="Cacau 70% e Coco Crocante" loading="lazy"></div>
-                      <p class="acc-copy">Nibs de cacau, lascas de coco tostado e pasta de tâmaras.</p>
-                      <span class="acc-hint">250g • 100% vegetal</span>
-                    </div>
-                  </button>
+                <div class="story-stage" title="Toque à esquerda para voltar ou à direita para avançar">
+                  <div class="story-prog-row">
+                    <button type="button" class="story-prog-btn" aria-pressed="true" aria-label="Story 1"></button>
+                    <button type="button" class="story-prog-btn" aria-pressed="false" aria-label="Story 2"></button>
+                    <button type="button" class="story-prog-btn" aria-pressed="false" aria-label="Story 3"></button>
+                    <button type="button" class="story-prog-btn" aria-pressed="false" aria-label="Story 4"></button>
+                  </div>
+                  <img id="story-stage-img" src="./canva-previews/v2/story_01.png"
+                    alt="Story 1 Enquete Aura Granola" width="216" height="384">
                 </div>
-              </div>
 
-              <!-- 4 STORIES 9:16 PRONTOS -->
-              <div class="stories-strip-card">
-                <div class="stories-strip-head">
-                  <strong>4 Stories &amp; Status (9:16)</strong>
-                  <span>Clique para abrir</span>
-                </div>
-                <div class="stories-strip-4">
-                  <button type="button" class="story-thumb" data-lightbox-src="./canva-previews/v2/story_01.png" data-lightbox-title="Story 1 (9:16) — Enquete Zigue-Zague">
-                    <img src="./canva-previews/v2/story_01.png" alt="Story 1 Enquete Aura Granola" width="216" height="384" loading="lazy">
-                  </button>
-                  <button type="button" class="story-thumb" data-lightbox-src="./canva-previews/v2/story_02.png" data-lightbox-title="Story 2 (9:16) — Destaque Salgada de Forno">
-                    <img src="./canva-previews/v2/story_02.png" alt="Story 2 Salgada Aura Granola" width="216" height="384" loading="lazy">
-                  </button>
-                  <button type="button" class="story-thumb" data-lightbox-src="./canva-previews/v2/story_03.png" data-lightbox-title="Story 3 (9:16) — Raio-X da Embalagem">
-                    <img src="./canva-previews/v2/story_03.png" alt="Story 3 Raio-X Embalagem Aura Granola" width="216" height="384" loading="lazy">
-                  </button>
-                  <button type="button" class="story-thumb" data-lightbox-src="./canva-previews/v2/story_04.png" data-lightbox-title="Story 4 (9:16) — Cardápio Rápido WhatsApp Status">
-                    <img src="./canva-previews/v2/story_04.png" alt="Story 4 Cardápio Rápido Aura Granola" width="216" height="384" loading="lazy">
-                  </button>
+                <div class="story-ctrl-row">
+                  <span id="story-counter">01 / 04 • Enquete Zigue-Zague</span>
+                  <div class="story-nav-group">
+                    <button type="button" id="story-prev" class="story-step-btn" aria-label="Story anterior">←</button>
+                    <button type="button" id="story-next" class="story-step-btn" aria-label="Próximo story">→</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -916,6 +881,13 @@
   <script defer src="../scripts/portal-core.js?v=20261205-2"></script>
   <script defer src="./aura.js?v=20261205-2"></script>
   <script defer src="../scripts/analytics-consent.js?v=20261206-1"></script>
+  <a class="floating-wa-btn"
+    href="https://wa.me/5521975706391?text=Oi%20Carla!%20Vim%20pelo%20site%20do%20Lurno%20Studio%20e%20quero%20mais%20detalhes%20dos%20servi%C3%A7os."
+    target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp com o Lurno Studio">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.25.7-1.43 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.13.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/>
+    </svg>
+  </a>
 </body>
 
 </html>

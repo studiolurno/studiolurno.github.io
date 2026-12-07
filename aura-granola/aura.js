@@ -84,7 +84,60 @@
   }
 
   bindAccordionGroup('[data-moment]');
-  bindAccordionGroup('[data-reel-col]');
+  /* 2B. PLAYER DE STORIES & STATUS (AUTO-AVANÇO + TOQUE NOS CANTOS) */
+  (function initAuraStories() {
+    const STORIES = [
+      { img: './canva-previews/v2/story_01.png', label: 'Enquete Zigue-Zague', alt: 'Story 1 Enquete Aura Granola' },
+      { img: './canva-previews/v2/story_02.png', label: 'Destaque Salgada de Forno', alt: 'Story 2 Salgada Aura Granola' },
+      { img: './canva-previews/v2/story_03.png', label: 'Raio-X da Embalagem', alt: 'Story 3 Raio-X Embalagem Aura Granola' },
+      { img: './canva-previews/v2/story_04.png', label: 'Cardápio Rápido WhatsApp Status', alt: 'Story 4 Cardápio Rápido Aura Granola' },
+    ];
+    const imgEl = document.getElementById('story-stage-img');
+    const stageEl = imgEl?.closest('.story-stage');
+    const counterEl = document.getElementById('story-counter');
+    const progBtns = document.querySelectorAll('.story-prog-btn');
+    const prevBtn = document.getElementById('story-prev');
+    const nextBtn = document.getElementById('story-next');
+    const expandBtn = document.getElementById('story-expand-btn');
+    if (!imgEl) return;
+
+    let current = 0;
+    let timer = null;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function updateStory(nextIdx) {
+      current = (nextIdx + STORIES.length) % STORIES.length;
+      const item = STORIES[current];
+      imgEl.src = item.img;
+      imgEl.alt = item.alt;
+      if (counterEl) counterEl.textContent = `0${current + 1} / 0${STORIES.length} • ${item.label}`;
+      if (expandBtn) {
+        expandBtn.dataset.lightboxSrc = item.img;
+        expandBtn.dataset.lightboxTitle = `Story 0${current + 1}/04 — ${item.label}`;
+      }
+      progBtns.forEach((b, i) => b.setAttribute('aria-pressed', i === current ? 'true' : 'false'));
+    }
+
+    function resetTimer() {
+      if (timer) clearInterval(timer);
+      if (!prefersReduced) timer = setInterval(() => updateStory(current + 1), 4500);
+    }
+
+    progBtns.forEach((b, i) => b.addEventListener('click', (e) => { e.stopPropagation(); updateStory(i); resetTimer(); }));
+    prevBtn?.addEventListener('click', () => { updateStory(current - 1); resetTimer(); });
+    nextBtn?.addEventListener('click', () => { updateStory(current + 1); resetTimer(); });
+    stageEl?.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      const rect = stageEl.getBoundingClientRect();
+      updateStory(e.clientX - rect.left < rect.width * 0.35 ? current - 1 : current + 1);
+      resetTimer();
+    });
+    stageEl?.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
+    stageEl?.addEventListener('mouseleave', resetTimer);
+
+    updateStory(0);
+    resetTimer();
+  })();
 
   /* 3. RAIO-X EDITORIAL COM TROCA VISUAL REAL (SEM PINOS ALEATÓRIOS) */
   const raioxPoints = [

@@ -932,3 +932,34 @@ dialog.portal-lightbox::backdrop {
     font-size: 0.64rem;
   }
 }
+
+
+/* Botão flutuante de WhatsApp do Lurno Studio nos portais e sites narrativos */
+.floating-wa-btn {
+  position: fixed;
+  inset-block-end: max(1.25rem, env(safe-area-inset-bottom));
+  inset-inline-end: 1.25rem;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 52px;
+  block-size: 52px;
+  padding: 0;
+  border-radius: 50%;
+  background: #8E354A;
+  color: #F8F6F8;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(22, 13, 30, 0.34);
+  border: 1px solid rgba(223, 200, 162, 0.36);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.floating-wa-btn:hover {
+  background: #75293B;
+  transform: translateY(-2px);
+}
+
+.floating-wa-btn:active {
+  transform: scale(0.97);
+}

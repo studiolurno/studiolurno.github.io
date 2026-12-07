@@ -362,9 +362,29 @@
     if (storyCap) storyCap.textContent = st.cap;
   }
 
-  storySegs.forEach((s) => s.addEventListener('click', () => setStory(Number(s.dataset.storyIdx))));
-  document.getElementById('story-prev-btn')?.addEventListener('click', () => setStory(activeStoryIdx - 1));
-  document.getElementById('story-next-btn')?.addEventListener('click', () => setStory(activeStoryIdx + 1));
+  let storyTimer = null;
+  const storyStage = storyImg?.closest('.story-stage');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resetStoryTimer() {
+    if (storyTimer) clearInterval(storyTimer);
+    if (!prefersReducedMotion && storyImg) {
+      storyTimer = setInterval(() => setStory(activeStoryIdx + 1), 4500);
+    }
+  }
+
+  storySegs.forEach((s) => s.addEventListener('click', (e) => { e.stopPropagation(); setStory(Number(s.dataset.storyIdx)); resetStoryTimer(); }));
+  document.getElementById('story-prev-btn')?.addEventListener('click', () => { setStory(activeStoryIdx - 1); resetStoryTimer(); });
+  document.getElementById('story-next-btn')?.addEventListener('click', () => { setStory(activeStoryIdx + 1); resetStoryTimer(); });
+  storyStage?.addEventListener('click', (e) => {
+    if (e.target.closest('button')) return;
+    const rect = storyStage.getBoundingClientRect();
+    setStory(e.clientX - rect.left < rect.width * 0.35 ? activeStoryIdx - 1 : activeStoryIdx + 1);
+    resetStoryTimer();
+  });
+  storyStage?.addEventListener('mouseenter', () => { if (storyTimer) clearInterval(storyTimer); });
+  storyStage?.addEventListener('mouseleave', resetStoryTimer);
+  resetStoryTimer();
 
   /* 5. PROVADOR TIPOGRÁFICO: ALTERNAR GLOOCK / INSTRUMENT SERIF ITÁLICO */
   const fontToggleBtn = document.getElementById('bv-font-mode-btn');

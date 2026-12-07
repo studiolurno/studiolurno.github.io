@@ -362,6 +362,9 @@
     if (!imgEl) return;
 
     let current = 0;
+    let timer = null;
+    const stageEl = imgEl.closest('.story-stage');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function updateStory(nextIdx) {
       current = (nextIdx + STORIES.length) % STORIES.length;
@@ -377,12 +380,26 @@
       pillBtns.forEach((b, i) => b.setAttribute('aria-pressed', i === current ? 'true' : 'false'));
     }
 
-    progBtns.forEach((b, i) => b.addEventListener('click', () => updateStory(i)));
-    pillBtns.forEach((b, i) => b.addEventListener('click', () => updateStory(i)));
-    if (prevBtn) prevBtn.addEventListener('click', () => updateStory(current - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => updateStory(current + 1));
+    function resetTimer() {
+      if (timer) clearInterval(timer);
+      if (!prefersReduced) timer = setInterval(() => updateStory(current + 1), 4500);
+    }
+
+    progBtns.forEach((b, i) => b.addEventListener('click', (e) => { e.stopPropagation(); updateStory(i); resetTimer(); }));
+    pillBtns.forEach((b, i) => b.addEventListener('click', () => { updateStory(i); resetTimer(); }));
+    if (prevBtn) prevBtn.addEventListener('click', () => { updateStory(current - 1); resetTimer(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { updateStory(current + 1); resetTimer(); });
+    stageEl?.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      const rect = stageEl.getBoundingClientRect();
+      updateStory(e.clientX - rect.left < rect.width * 0.35 ? current - 1 : current + 1);
+      resetTimer();
+    });
+    stageEl?.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
+    stageEl?.addEventListener('mouseleave', resetTimer);
 
     updateStory(0);
+    resetTimer();
   }
 
   function initApprovalPortal() {

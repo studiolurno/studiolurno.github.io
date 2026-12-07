@@ -522,20 +522,9 @@
             <h2 id="practice-heading">Experimente o sistema funcionando <em>na prática</em>.</h2>
             <p>
               Teste os recursos interativos do portal aqui mesmo: navegue pela grade 3×3, folheie os carrosséis, aprove
-              ou peça ajustes nas legendas, simule a revisão automática no <strong>Assistente Inteligente</strong> e
-              explore os sabores da Brisa Viva no palco em camadas.
+              ou peça ajustes nas legendas e simule a revisão automática no <strong>Assistente Inteligente</strong>.
             </p>
           </div>
-        </div>
-
-        <!-- Abas Interativas do Ato 04 -->
-        <div class="practice-tablist" role="tablist" aria-label="Escolher demonstração interativa">
-          <button type="button" class="practice-tab" role="tab" id="tab-practice-approval" aria-selected="true" tabindex="0">
-            <span class="practice-tab-num">01</span> Central de Aprovação &amp; Assistente Inteligente
-          </button>
-          <button type="button" class="practice-tab" role="tab" id="tab-practice-stage" aria-selected="false" tabindex="-1">
-            <span class="practice-tab-num">02</span> Palco em Camadas • Sabores Brisa Viva
-          </button>
         </div>
 
         <div class="practice-panels">
@@ -637,91 +626,6 @@
                     <small id="assistant-safe-note"></small>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ABA 2: PALCO DE SABORES EM CAMADAS Z — BRISA VIVA (4 RÓTULOS ATUAIS VERIFICADOS) -->
-          <div class="practice-panel" role="tabpanel" aria-labelledby="tab-practice-stage" hidden="until-found">
-            <div id="zstage-shell" class="zstage-shell">
-              <div id="zstage-viewport" class="zstage-viewport">
-                <div class="zstage-top-hud">
-                  <span id="zstage-pill" class="zstage-pill">Sabor 01 / 04 • Hibisco &amp; Frutas Vermelhas</span>
-                  <span class="zstage-pill">Brisa Viva • 350 ml • Servir 1 °C a 8 °C</span>
-                </div>
-
-                <div class="zstage-center">
-                  <div class="zstage-halo" aria-hidden="true"></div>
-                  <div id="zstage-giant-type" class="zstage-giant-type" aria-hidden="true">HIBISCO</div>
-                  <div class="zstage-bottle-wrap">
-                    <img id="zstage-product-cutout" class="zstage-product-cutout"
-                      src="./assets/cutouts/brisa_v2_hibisco.png"
-                      alt="Garrafa gelada Brisa Viva Kombucha sabor Hibisco e Frutas Vermelhas 350 ml" loading="lazy">
-                    <div class="zstage-bottle-shadow" aria-hidden="true"></div>
-                  </div>
-                </div>
-
-                <div class="zstage-bottom-hud">
-                  <div class="zstage-copy-hud">
-                    <strong id="zstage-headline">Rubi de flor de hibisco com acidez limpa e final seco.</strong>
-                    <p id="zstage-copy"></p>
-                    <div class="zstage-hud-controls">
-                      <div class="zstage-nav-arrows" role="group" aria-label="Navegar entre os sabores">
-                        <button type="button" id="zstage-prev-btn" class="zstage-arrow-btn" aria-label="Sabor anterior">←</button>
-                        <button type="button" id="zstage-next-btn" class="zstage-arrow-btn" aria-label="Próximo sabor">→</button>
-                      </div>
-                      <a id="zstage-link" class="editorial-link" href="./brisa-viva-kombucha/portal-demo.html">Abrir projeto completo →</a>
-                    </div>
-                  </div>
-
-                  <div class="zstage-photo-specs" aria-label="Ficha de Direção Visual">
-                    <div class="zstage-spec-item">
-                      <span>Iluminação</span>
-                      <strong id="zstage-spec-lighting">Contraluz rubi no vidro</strong>
-                    </div>
-                    <div class="zstage-spec-item">
-                      <span>Atmosfera</span>
-                      <strong id="zstage-spec-atmo">Botânica Translúcida</strong>
-                    </div>
-                    <div class="zstage-spec-item">
-                      <span>Notas Sensoriais</span>
-                      <strong id="zstage-spec-notes">Floral seco &amp; frutas vermelhas</strong>
-                    </div>
-                    <div class="zstage-spec-item">
-                      <span>Tipografia Exclusiva</span>
-                      <strong id="zstage-spec-type">Gloock + Instrument Serif</strong>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Trilho Lateral HUD: 4 Sabores Padronizados da Brisa Viva -->
-              <div class="zstage-rail" role="group" aria-label="Alternar sabor da Brisa Viva no palco">
-                <div class="zstage-rail-label">Sabores • 350 ml</div>
-
-                <button type="button" class="zstage-scene-btn" data-zstage-scene="hibisco" aria-pressed="true" style="--flavor-dot:#F43F5E;">
-                  <span class="zstage-scene-top"><i class="zstage-flavor-dot"></i>01 • Rubi</span>
-                  <strong>Hibisco</strong>
-                  <small>&amp; Frutas Vermelhas</small>
-                </button>
-
-                <button type="button" class="zstage-scene-btn" data-zstage-scene="maracuja" aria-pressed="false" style="--flavor-dot:#F59E0B;">
-                  <span class="zstage-scene-top"><i class="zstage-flavor-dot"></i>02 • Solar</span>
-                  <strong>Maracujá</strong>
-                  <small>&amp; Cúrcuma</small>
-                </button>
-
-                <button type="button" class="zstage-scene-btn" data-zstage-scene="gengibre" aria-pressed="false" style="--flavor-dot:#84CC16;">
-                  <span class="zstage-scene-top"><i class="zstage-flavor-dot"></i>03 • Cítrico</span>
-                  <strong>Gengibre</strong>
-                  <small>&amp; Limão Siciliano</small>
-                </button>
-
-                <button type="button" class="zstage-scene-btn" data-zstage-scene="chaverde" aria-pressed="false" style="--flavor-dot:#10B981;">
-                  <span class="zstage-scene-top"><i class="zstage-flavor-dot"></i>04 • Herbal</span>
-                  <strong>Chá Verde</strong>
-                  <small>&amp; Hortelã</small>
-                </button>
               </div>
             </div>
           </div>
