@@ -162,6 +162,7 @@
   const blueprintStagesEl = document.getElementById('blueprint-stages');
   const blueprintSummaryEl = document.getElementById('blueprint-summary');
   const blueprintPriceEl = document.getElementById('blueprint-price');
+  const blueprintComboNoteEl = document.getElementById('blueprint-combo-note');
   const blueprintRecurringEl = document.getElementById('blueprint-recurring');
   const blueprintScopeEl = document.getElementById('blueprint-closed-scope-list');
   const blueprintHorizonEl = document.getElementById('blueprint-horizon');
@@ -262,13 +263,33 @@
       `;
     }
 
+    const hasCombo = modularState.selected.has('origem')
+      && modularState.selected.has('portal')
+      && modularState.selected.has('vitrine');
+    const discountRate = hasCombo ? (data.pricing.comboDiscountRate || 0.1) : 0;
+    const finalMinPrice = Math.round(totalMinPrice * (1 - discountRate));
+    const finalMaxPrice = Math.round(totalMaxPrice * (1 - discountRate));
+
     let priceText = 'Sob consulta';
     if (totalMinPrice > 0) {
-      priceText = totalMinPrice === totalMaxPrice
-        ? data.formatBRL(totalMinPrice)
-        : `${data.formatBRL(totalMinPrice)} a ${data.formatBRL(totalMaxPrice)}`;
+      priceText = finalMinPrice === finalMaxPrice
+        ? data.formatBRL(finalMinPrice)
+        : `${data.formatBRL(finalMinPrice)} a ${data.formatBRL(finalMaxPrice)}`;
     } else if (monthlyTotal > 0) {
       priceText = `${data.formatBRL(monthlyTotal)}/mês`;
+    }
+
+    let comboNoteText = '';
+    if (hasCombo) {
+      const fullRange = totalMinPrice === totalMaxPrice
+        ? data.formatBRL(totalMinPrice)
+        : `${data.formatBRL(totalMinPrice)} a ${data.formatBRL(totalMaxPrice)}`;
+      comboNoteText = `Combo Módulos I + II + III (10% OFF) • de ${fullRange}`;
+    } else {
+      const comboCount = ['origem', 'portal', 'vitrine'].filter((k) => modularState.selected.has(k)).length;
+      if (comboCount > 0 && comboCount < 3) {
+        comboNoteText = 'Selecione Origem + Portal Vivo + Site para ganhar 10% no combo';
+      }
     }
 
     const recurringText = (totalMinPrice > 0 && monthlyTotal > 0)
@@ -278,13 +299,19 @@
         : 'Valores transparentes e sem taxas ocultas');
 
     const timelineText = formatWeeksRange(totalMinWeeks, totalMaxWeeks, monthlyTotal > 0);
+    const estimateLabelBase = hasCombo ? `${priceText} (Combo 10% OFF)` : priceText;
     modularState.lastEstimateLabel = (totalMinPrice > 0 && monthlyTotal > 0)
-      ? `${priceText} + ${data.formatBRL(monthlyTotal)}/mês`
-      : priceText;
+      ? `${estimateLabelBase} + ${data.formatBRL(monthlyTotal)}/mês`
+      : estimateLabelBase;
     modularState.lastTimelineLabel = timelineText;
 
     if (blueprintSummaryEl) blueprintSummaryEl.textContent = getArchitectureSummaryText();
     if (blueprintPriceEl) blueprintPriceEl.textContent = priceText;
+    if (blueprintComboNoteEl) {
+      blueprintComboNoteEl.textContent = comboNoteText;
+      blueprintComboNoteEl.hidden = !comboNoteText;
+      blueprintComboNoteEl.classList.toggle('is-active', hasCombo);
+    }
     if (blueprintRecurringEl) blueprintRecurringEl.textContent = recurringText;
     if (blueprintHorizonEl) blueprintHorizonEl.textContent = timelineText;
     if (blueprintRefEl) blueprintRefEl.textContent = inferReferenceCase();

@@ -8,10 +8,11 @@
      TABELA DE VALORES E PRAZOS — EDITE APENAS AQUI QUANDO QUISER REAJUSTAR
      ------------------------------------------------------------------------ */
   const PRICING = {
-    origem: { minPrice: 600, maxPrice: 800, minWeeks: 2, maxWeeks: 3 },
-    portal: { price: 650, minWeeks: 1, maxWeeks: 1 },
-    vitrine: { price: 750, minWeeks: 1, maxWeeks: 2 },
-    curadoria: { monthlyPrice: 490 }
+    origem: { minPrice: 1200, maxPrice: 1500, minWeeks: 2, maxWeeks: 3 },
+    portal: { price: 900, minWeeks: 1, maxWeeks: 1 },
+    vitrine: { price: 950, minWeeks: 1, maxWeeks: 2 },
+    curadoria: { monthlyPrice: 750 },
+    comboDiscountRate: 0.1
   };
 
   function formatBRL(value) {
@@ -108,8 +109,8 @@
         priceLabel: `${formatBRL(PRICING.curadoria.monthlyPrice)}/mês`,
         timeLabel: 'Ciclo mensal',
         stageTitle: 'Curadoria Contínua • Acompanhamento Mensal',
-        deliverables: 'Todo mês: feed organizado para aprovação em cliques, atualização de catálogo ou cardápio e ajustes no Assistente Inteligente. Você manda fotos ou um áudio curto pelo WhatsApp.',
-        scopeItem: 'Acompanhamento mensal sem contrato de fidelidade: você manda uma foto ou um áudio e aprova em minutos'
+        deliverables: 'Todo mês: 12 artes (9 prontas para o feed + 3 modelos editáveis no Canva para Stories/Status) + 2 Reels, organizados na Central de Aprovação, além de atualização de catálogo ou cardápio e ajustes no Assistente Inteligente.',
+        scopeItem: '12 artes/mês (9 feed + 3 Stories/Status editáveis) + 2 Reels, sem contrato de fidelidade'
       }
     },
 

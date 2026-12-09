@@ -1086,6 +1086,18 @@
   color: #FFFFFF;
 }
 
+.blueprint-combo-note {
+  margin-block-start: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-on-dark-muted);
+}
+
+.blueprint-combo-note.is-active {
+  color: var(--accent-champagne);
+}
+
 .blueprint-investment-recurring {
   font-family: var(--font-mono);
   font-size: 0.76rem;
