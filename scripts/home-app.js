@@ -172,8 +172,10 @@
   // Sincroniza etiquetas de preço e prazo diretamente da tabela centralizada em brand-preview-data.js
   Object.entries(data.modulesCatalog).forEach(([key, mod]) => {
     const priceTag = document.querySelector(`[data-module-price="${key}"]`);
+    const fullPriceTag = document.querySelector(`[data-module-full-price="${key}"]`);
     const timeTag = document.querySelector(`[data-module-time="${key}"]`);
     if (priceTag) priceTag.textContent = mod.priceLabel;
+    if (fullPriceTag && mod.fullPriceLabel) fullPriceTag.textContent = mod.fullPriceLabel;
     if (timeTag) timeTag.textContent = mod.timeLabel;
   });
 
@@ -229,9 +231,12 @@
 
     let totalMinPrice = 0;
     let totalMaxPrice = 0;
+    let fullMinPrice = 0;
+    let fullMaxPrice = 0;
     let totalMinWeeks = 0;
     let totalMaxWeeks = 0;
     let monthlyTotal = 0;
+    let fullMonthlyTotal = 0;
     const scopeItems = [];
 
     const stagesHtml = activeOrder.map((key, idx) => {
@@ -239,9 +244,12 @@
       const info = key === 'origem' ? mod.subVariants[modularState.originMode] : mod;
       totalMinPrice += mod.minPrice || 0;
       totalMaxPrice += mod.maxPrice || 0;
+      fullMinPrice += mod.fullMinPrice || 0;
+      fullMaxPrice += mod.fullMaxPrice || 0;
       totalMinWeeks += mod.minWeeks || 0;
       totalMaxWeeks += mod.maxWeeks || 0;
       if (mod.monthlyPrice) monthlyTotal += mod.monthlyPrice;
+      if (mod.fullMonthlyPrice) fullMonthlyTotal += mod.fullMonthlyPrice;
       scopeItems.push(info.scopeItem);
 
       return `
@@ -266,43 +274,41 @@
     const hasCombo = modularState.selected.has('origem')
       && modularState.selected.has('portal')
       && modularState.selected.has('vitrine');
-    const discountRate = hasCombo ? (data.pricing.comboDiscountRate || 0.1) : 0;
-    const finalMinPrice = Math.round(totalMinPrice * (1 - discountRate));
-    const finalMaxPrice = Math.round(totalMaxPrice * (1 - discountRate));
+    const janDiscountRate = hasCombo ? (data.pricing.comboDiscountRate || 0.1) : 0;
+    const janMinPrice = Math.round(fullMinPrice * (1 - janDiscountRate));
+    const janMaxPrice = Math.round(fullMaxPrice * (1 - janDiscountRate));
 
     let priceText = 'Sob consulta';
     if (totalMinPrice > 0) {
-      priceText = finalMinPrice === finalMaxPrice
-        ? data.formatBRL(finalMinPrice)
-        : `${data.formatBRL(finalMinPrice)} a ${data.formatBRL(finalMaxPrice)}`;
+      priceText = totalMinPrice === totalMaxPrice
+        ? data.formatBRL(totalMinPrice)
+        : `${data.formatBRL(totalMinPrice)} a ${data.formatBRL(totalMaxPrice)}`;
     } else if (monthlyTotal > 0) {
       priceText = `${data.formatBRL(monthlyTotal)}/mês`;
     }
 
     let comboNoteText = '';
-    if (hasCombo) {
-      const fullRange = totalMinPrice === totalMaxPrice
-        ? data.formatBRL(totalMinPrice)
-        : `${data.formatBRL(totalMinPrice)} a ${data.formatBRL(totalMaxPrice)}`;
-      comboNoteText = `Combo Módulos I + II + III (10% OFF) • de ${fullRange}`;
-    } else {
-      const comboCount = ['origem', 'portal', 'vitrine'].filter((k) => modularState.selected.has(k)).length;
-      if (comboCount > 0 && comboCount < 3) {
-        comboNoteText = 'Selecione Origem + Portal Vivo + Site para ganhar 10% no combo';
-      }
+    if (fullMinPrice > 0) {
+      const janRange = janMinPrice === janMaxPrice
+        ? data.formatBRL(janMinPrice)
+        : `${data.formatBRL(janMinPrice)} a ${data.formatBRL(janMaxPrice)}`;
+      comboNoteText = hasCombo
+        ? `Condição até 31/12 • Tabela jan/2027 (já c/ 10% no combo): ${janRange}`
+        : `Condição até 31/12 • Tabela jan/2027: ${janRange}`;
+    } else if (fullMonthlyTotal > 0) {
+      comboNoteText = `Condição até 31/12 • Tabela jan/2027: ${data.formatBRL(fullMonthlyTotal)}/mês`;
     }
 
     const recurringText = (totalMinPrice > 0 && monthlyTotal > 0)
-      ? `+ ${data.formatBRL(monthlyTotal)}/mês (Curadoria Contínua)`
+      ? `+ ${data.formatBRL(monthlyTotal)}/mês (Curadoria Contínua • jan/2027: ${data.formatBRL(fullMonthlyTotal)}/mês)`
       : (totalMinPrice === 0 && monthlyTotal > 0
         ? 'Assinatura mensal sem contrato de fidelidade'
-        : 'Valores transparentes e sem taxas ocultas');
+        : 'Condição vigente até 31 de dezembro');
 
     const timelineText = formatWeeksRange(totalMinWeeks, totalMaxWeeks, monthlyTotal > 0);
-    const estimateLabelBase = hasCombo ? `${priceText} (Combo 10% OFF)` : priceText;
     modularState.lastEstimateLabel = (totalMinPrice > 0 && monthlyTotal > 0)
-      ? `${estimateLabelBase} + ${data.formatBRL(monthlyTotal)}/mês`
-      : estimateLabelBase;
+      ? `${priceText} + ${data.formatBRL(monthlyTotal)}/mês (condição dez/2026)`
+      : (totalMinPrice > 0 || monthlyTotal > 0 ? `${priceText} (condição dez/2026)` : priceText);
     modularState.lastTimelineLabel = timelineText;
 
     if (blueprintSummaryEl) blueprintSummaryEl.textContent = getArchitectureSummaryText();
@@ -310,7 +316,7 @@
     if (blueprintComboNoteEl) {
       blueprintComboNoteEl.textContent = comboNoteText;
       blueprintComboNoteEl.hidden = !comboNoteText;
-      blueprintComboNoteEl.classList.toggle('is-active', hasCombo);
+      blueprintComboNoteEl.classList.toggle('is-active', Boolean(comboNoteText));
     }
     if (blueprintRecurringEl) blueprintRecurringEl.textContent = recurringText;
     if (blueprintHorizonEl) blueprintHorizonEl.textContent = timelineText;

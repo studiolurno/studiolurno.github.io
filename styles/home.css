@@ -949,6 +949,13 @@
   margin-block-start: 0.25rem;
 }
 
+.module-full-price {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-ink-soft);
+  text-decoration: line-through;
+}
+
 .module-price-tag {
   display: inline-flex;
   align-items: center;

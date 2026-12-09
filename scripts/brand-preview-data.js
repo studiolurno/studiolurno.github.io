@@ -8,10 +8,10 @@
      TABELA DE VALORES E PRAZOS — EDITE APENAS AQUI QUANDO QUISER REAJUSTAR
      ------------------------------------------------------------------------ */
   const PRICING = {
-    origem: { minPrice: 1200, maxPrice: 1500, minWeeks: 2, maxWeeks: 3 },
-    portal: { price: 900, minWeeks: 1, maxWeeks: 1 },
-    vitrine: { price: 950, minWeeks: 1, maxWeeks: 2 },
-    curadoria: { monthlyPrice: 750 },
+    origem: { minPrice: 600, maxPrice: 800, fullMinPrice: 1200, fullMaxPrice: 1500, minWeeks: 2, maxWeeks: 3 },
+    portal: { price: 650, fullPrice: 900, minWeeks: 1, maxWeeks: 1 },
+    vitrine: { price: 750, fullPrice: 950, minWeeks: 1, maxWeeks: 2 },
+    curadoria: { monthlyPrice: 490, fullMonthlyPrice: 750 },
     comboDiscountRate: 0.1
   };
 
@@ -53,9 +53,12 @@
         title: 'Origem',
         minPrice: PRICING.origem.minPrice,
         maxPrice: PRICING.origem.maxPrice,
+        fullMinPrice: PRICING.origem.fullMinPrice,
+        fullMaxPrice: PRICING.origem.fullMaxPrice,
         minWeeks: PRICING.origem.minWeeks,
         maxWeeks: PRICING.origem.maxWeeks,
         priceLabel: `${formatBRL(PRICING.origem.minPrice)} a ${formatBRL(PRICING.origem.maxPrice)}`,
+        fullPriceLabel: `de ${formatBRL(PRICING.origem.fullMinPrice)} a ${formatBRL(PRICING.origem.fullMaxPrice)}`,
         timeLabel: `${PRICING.origem.minWeeks} a ${PRICING.origem.maxWeeks} semanas`,
         subVariants: {
           zero: {
@@ -77,9 +80,12 @@
         title: 'Portal Vivo da Marca',
         minPrice: PRICING.portal.price,
         maxPrice: PRICING.portal.price,
+        fullMinPrice: PRICING.portal.fullPrice,
+        fullMaxPrice: PRICING.portal.fullPrice,
         minWeeks: PRICING.portal.minWeeks,
         maxWeeks: PRICING.portal.maxWeeks,
         priceLabel: `${formatBRL(PRICING.portal.price)} fixo`,
+        fullPriceLabel: `de ${formatBRL(PRICING.portal.fullPrice)}`,
         timeLabel: `${PRICING.portal.minWeeks} semana`,
         stageTitle: 'Portal Vivo • Central da Marca + Assistente Inteligente',
         deliverables: 'Link próprio com cores copiáveis em um clique, fotos recortadas, artes editáveis no Canva e um Assistente Inteligente ajustado ao seu jeito de falar.',
@@ -90,9 +96,12 @@
         title: 'Site da Marca (Vitrine Narrativa)',
         minPrice: PRICING.vitrine.price,
         maxPrice: PRICING.vitrine.price,
+        fullMinPrice: PRICING.vitrine.fullPrice,
+        fullMaxPrice: PRICING.vitrine.fullPrice,
         minWeeks: PRICING.vitrine.minWeeks,
         maxWeeks: PRICING.vitrine.maxWeeks,
         priceLabel: `${formatBRL(PRICING.vitrine.price)} fixo`,
+        fullPriceLabel: `de ${formatBRL(PRICING.vitrine.fullPrice)}`,
         timeLabel: `${PRICING.vitrine.minWeeks} a ${PRICING.vitrine.maxWeeks} semanas`,
         stageTitle: 'Site da Marca • Vitrine Narrativa',
         deliverables: 'Página de apresentação para quem ainda não tem site: mostra os seus produtos com boas fotos, conta a história da marca e leva o cliente direto para o WhatsApp (sem loja virtual nem carrinho).',
@@ -103,10 +112,14 @@
         title: 'Curadoria Contínua',
         minPrice: 0,
         maxPrice: 0,
+        fullMinPrice: 0,
+        fullMaxPrice: 0,
         monthlyPrice: PRICING.curadoria.monthlyPrice,
+        fullMonthlyPrice: PRICING.curadoria.fullMonthlyPrice,
         minWeeks: 0,
         maxWeeks: 0,
         priceLabel: `${formatBRL(PRICING.curadoria.monthlyPrice)}/mês`,
+        fullPriceLabel: `de ${formatBRL(PRICING.curadoria.fullMonthlyPrice)}/mês`,
         timeLabel: 'Ciclo mensal',
         stageTitle: 'Curadoria Contínua • Acompanhamento Mensal',
         deliverables: 'Todo mês: 12 artes (9 prontas para o feed + 3 modelos editáveis no Canva para Stories/Status) + 2 Reels, organizados na Central de Aprovação, além de atualização de catálogo ou cardápio e ajustes no Assistente Inteligente.',
